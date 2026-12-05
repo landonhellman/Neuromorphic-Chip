@@ -1,0 +1,71 @@
+/*
+ * tb.act -- check nnchip against model.py, bit for bit.
+ *
+ * Input files (written by:  python3 model.py --dump vectors.txt --act-dir act)
+ *   _infile_.0  initial weights            -> WIN
+ *   _infile_.1  positions x                -> X
+ *   _infile_.2  forces F                   -> F
+ *   _infile_.3  expected predictions       <- Y
+ *   _infile_.4  expected weights per step  <- WOUT
+ * Each file: first line = number of values, then one value per line
+ * (16-bit two's complement written as unsigned).
+ */
+import sim::file;
+import "nn.act";
+
+/* send every value in file FID on channel O */
+template<pint FID>
+defproc feeder (chan!(int<WB>) O)
+{
+  int<32> r, n;
+  int<64> v;
+  chp {
+    r := sim::file::openr(FID);
+    n := int(sim::file::read(r), 32);
+    *[ n > 0 -> v := sim::file::read(r); O!int(v, WB); n := n - 1 ]
+  }
+}
+
+/* compare every value received on I with file FID.
+   GROUP values make one step (for error messages). */
+template<pint FID, GROUP>
+defproc checker (chan?(int<WB>) I)
+{
+  int<32> r, n, k, errs;
+  int<64> v;
+  int<WB> got;
+  chp {
+    r := sim::file::openr(FID);
+    n := int(sim::file::read(r), 32);
+    k := 0; errs := 0;
+    *[ k < n ->
+        I?got;
+        v := sim::file::read(r);
+        [ got = int(v, WB) -> skip
+       [] else ->
+            errs := errs + 1;
+            [ errs < 10 ->
+                log ("MISMATCH file ", FID, " step ", k / GROUP,
+                     " item ", k % GROUP, ": expected ", v, " got ", got)
+           [] else -> skip
+            ]
+        ];
+        k := k + 1
+     ];
+    [ errs = 0 -> log ("PASS file ", FID, ": all ", n, " values match model.py")
+   [] else     -> log ("FAIL file ", FID, ": ", errs, " of ", n, " values differ")
+    ]
+  }
+}
+
+defproc tb ()
+{
+  nnchip<true> c;
+
+  feeder<0> wf(c.WIN);
+  feeder<1> xf(c.X);
+  feeder<2> ff(c.F);
+
+  checker<3, 1>       yc(c.Y);
+  checker<4, NH*NU+NH+NU> wc(c.WOUT);
+}

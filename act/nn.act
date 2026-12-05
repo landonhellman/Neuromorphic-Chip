@@ -1,0 +1,206 @@
+/*
+ * nn.act -- CHP reference spec for the on-chip learning chip.
+ *
+ * This is model.py's Net + run_net, written as one CHP process. It must
+ * match model.py bit for bit (checked by tb.act against vectors.txt).
+ *
+ * Number format: 16-bit two's complement, Q4.12 (4096 = 1.0).
+ * ACT ints are unsigned, so signed behavior is done explicitly below:
+ * sign extension, signed compare, arithmetic shift, saturation.
+ *
+ * Every arithmetic op is round-half-up then saturate, exactly like Fx in
+ * model.py. These functions are what the datapath blocks must implement.
+ */
+
+pint WB  = 16;      // word width
+pint FRB = 12;      // fraction bits
+pint NX  = 3;       // position inputs: x[t], 4(x[t]-x[t-1]), 4(x[t-1]-x[t-2])
+pint NF  = 2;       // force inputs:    F[t], F[t-1]
+pint NU  = NX + NF + 1;   // + constant 1 (bias)   = 6
+pint NH  = 4;       // hidden neurons
+pint LR  = 3;       // learning rate = 2^-LR
+pint DIFF_SHIFT = 2;
+
+pint ONE  = 4096;   //  1.0
+pint MONE = 61440;  // -1.0  (0xF000)
+pint SMAX = 32767;  // 0x7FFF
+pint SMIN = 32768;  // 0x8000
+
+/* ---------------------------------------------------------------------- */
+/*  Signed helpers                                                          */
+/* ---------------------------------------------------------------------- */
+
+function ext32 (int<16> a) : int<32>
+{
+  chp {
+    [ a{15} = 1 -> self := int(a,32) | 0xffff0000
+   [] else      -> self := int(a,32)
+    ]
+  }
+}
+
+/* clamp a signed 32-bit value into signed 16 bits */
+function sat32 (int<32> v) : int<16>
+{
+  chp {
+    [ v{31..15} = 0 | v{31..15} = 0x1ffff -> self := v{15..0}
+   [] else ->
+       [ v{31} = 0 -> self := SMAX
+      [] else      -> self := SMIN
+       ]
+    ]
+  }
+}
+
+/* arithmetic shift right of a signed 32-bit value */
+template<pint S>
+function asr32 (int<32> v) : int<32>
+{
+  chp {
+    [ v{31} = 1 -> self := (v >> S) | (((1 << S) - 1) << (32 - S))
+   [] else      -> self := v >> S
+    ]
+  }
+}
+
+/* signed a < b: flip the sign bits, then compare unsigned */
+function slt (int<16> a, b) : bool
+{
+  chp {
+    self := (a ^ 0x8000) < (b ^ 0x8000)
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/*  Datapath operations  (model.py: Fx.add / sub / mul / shr)               */
+/* ---------------------------------------------------------------------- */
+
+function fadd (int<16> a, b) : int<16>
+{
+  chp {
+    self := sat32(ext32(a) + ext32(b))
+  }
+}
+
+function fsub (int<16> a, b) : int<16>
+{
+  chp {
+    self := sat32(ext32(a) - ext32(b))
+  }
+}
+
+/* (a*b + 2^(FRB-1)) >> FRB, then saturate */
+function fmul (int<16> a, b) : int<16>
+{
+  int<32> p;
+  chp {
+    p := ext32(a) * ext32(b) + (1 << (FRB - 1));
+    self := sat32(asr32<FRB>(p))
+  }
+}
+
+/* learning-rate scaling: (a + 2^(S-1)) >> S  -- wires plus a rounding add */
+template<pint S>
+function fshr (int<16> a) : int<16>
+{
+  chp {
+    self := asr32<S>(ext32(a) + (1 << (S - 1))){15..0}
+  }
+}
+
+/* scaled difference input: sat( sat(a-b) * 2^DIFF_SHIFT ) */
+function fdiff (int<16> a, b) : int<16>
+{
+  chp {
+    self := sat32(ext32(fsub(a, b)) << DIFF_SHIFT)
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/*  The chip                                                                */
+/* ---------------------------------------------------------------------- */
+/*
+ * Ports
+ *   WIN  : initial weights, loaded once: W (NH x NU, row-major), V (NH), D (NU)
+ *   X    : positions. First x[0], x[1], x[2] (warm-up), then one per step:
+ *          the actual x[t+1] that the last prediction was for.
+ *   F    : forces. First F[1] (warm-up), then F[t] once per step.
+ *   Y    : prediction of x[t+1], sent before x[t+1] arrives on X.
+ *   WOUT : (DEBUG only) all weights after each learning step, same order as WIN.
+ *
+ * Per step:  F?f -> build inputs -> forward -> Y!y -> X?x_next -> learn
+ */
+template<pbool DEBUG>
+defproc nnchip (chan?(int<WB>) WIN, X, F; chan!(int<WB>) Y, WOUT)
+{
+  /* learned parameters */
+  int<WB> W[NH*NU], V[NH], D[NU];
+
+  /* current example and values saved for backprop */
+  int<WB> u[NU], z[NH], h[NH], dl[NH];
+  bool m[NH];                      // hidden unit not clipped: -1 < z < 1
+
+  /* history and scratch */
+  int<WB> x, x1, x2, f, fp, xn, y, acc, g;
+
+  chp {
+    /* -- load untrained starting weights from the host -- */
+    (;k:NH*NU: WIN?W[k]);
+    (;k:NH:    WIN?V[k]);
+    (;k:NU:    WIN?D[k]);
+
+    /* -- warm-up: enough history for the first input vector -- */
+    X?x2; X?x1; F?fp; X?x;
+
+    *[
+      F?f;
+
+      /* -- input vector -- */
+      u[0] := x;
+      u[1] := fdiff(x, x1);
+      u[2] := fdiff(x1, x2);
+      u[3] := f;
+      u[4] := fp;
+      u[5] := ONE;
+
+      /* -- forward pass: one hidden neuron at a time -- */
+      (;j:NH:
+         acc := 0;
+         (;i:NU: acc := fadd(acc, fmul(W[j*NU+i], u[i])));
+         z[j] := acc;
+         [ slt(acc, MONE) -> h[j] := MONE
+        [] slt(ONE, acc)  -> h[j] := ONE
+        [] else           -> h[j] := acc
+         ];
+         m[j] := slt(MONE, acc) & slt(acc, ONE)
+      );
+
+      /* -- output: hidden path, then direct (skip) path -- */
+      y := 0;
+      (;j:NH: y := fadd(y, fmul(V[j], h[j])));
+      (;i:NU: y := fadd(y, fmul(D[i], u[i])));
+      Y!y;
+
+      /* -- learn once the actual next position arrives -- */
+      X?xn;
+      g := fshr<LR>(fsub(y, xn));                  // lr * error
+
+      /* hidden deltas use the OLD output weights, so compute them first */
+      (;j:NH: [ m[j] -> dl[j] := fmul(g, V[j]) [] else -> dl[j] := 0 ]);
+
+      (;j:NH: V[j] := fsub(V[j], fmul(g, h[j])));
+      (;i:NU: D[i] := fsub(D[i], fmul(g, u[i])));
+      (;j:NH: (;i:NU: W[j*NU+i] := fsub(W[j*NU+i], fmul(dl[j], u[i]))));
+
+      [ DEBUG ->
+          (;k:NH*NU: WOUT!W[k]);
+          (;k:NH:    WOUT!V[k]);
+          (;k:NU:    WOUT!D[k])
+     [] else -> skip
+      ];
+
+      /* -- shift history -- */
+      x2 := x1; x1 := x; x := xn; fp := f
+    ]
+  }
+}
