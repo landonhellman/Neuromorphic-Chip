@@ -1,19 +1,17 @@
 /*
- * tb.act -- check nnchip against model.py, bit for bit.
+ * tb.act -- check the engine against model.py, bit for bit.
  *
- * Input files (written by:  python3 model.py --dump vectors.txt --act-dir act)
- *   _infile_.0  initial weights            -> WIN
- *   _infile_.1  positions x                -> X
- *   _infile_.2  forces F                   -> F
- *   _infile_.3  expected predictions       <- Y
- *   _infile_.4  expected weights per step  <- WOUT
+ * Files, written by:  python3 model.py --dump vectors.txt --act-dir act
+ *   _infile_.0  everything the PC sends on IN (inputs, weights, actuals)
+ *   _infile_.1  everything the engine must send on OUT
+ *               (per sample: prediction, then 89 updated weights)
  * Each file: first line = number of values, then one value per line
- * (16-bit two's complement written as unsigned).
+ * (18-bit two's complement written as unsigned).
  */
 import sim::file;
 import "nn.act";
 
-/* send every value in file FID on channel O */
+/* plays the PC: send every value in file FID on O */
 template<pint FID>
 defproc feeder (chan!(int<WB>) O)
 {
@@ -26,8 +24,7 @@ defproc feeder (chan!(int<WB>) O)
   }
 }
 
-/* compare every value received on I with file FID.
-   GROUP values make one step (for error messages). */
+/* compare each value received on I with file FID; GROUP values = one sample */
 template<pint FID, GROUP>
 defproc checker (chan?(int<WB>) I)
 {
@@ -42,30 +39,27 @@ defproc checker (chan?(int<WB>) I)
         I?got;
         v := sim::file::read(r);
         [ got = int(v, WB) -> skip
-       [] else ->
+       [] got != int(v, WB) ->
             errs := errs + 1;
             [ errs < 10 ->
-                log ("MISMATCH file ", FID, " step ", k / GROUP,
-                     " item ", k % GROUP, ": expected ", v, " got ", got)
-           [] else -> skip
+                log ("MISMATCH sample ", k / GROUP, " token ", k % GROUP,
+                     " (0 = prediction, 1.. = updated weights): expected ",
+                     v, " got ", got)
+           [] errs >= 10 -> skip
             ]
         ];
         k := k + 1
      ];
-    [ errs = 0 -> log ("PASS file ", FID, ": all ", n, " values match model.py")
-   [] else     -> log ("FAIL file ", FID, ": ", errs, " of ", n, " values differ")
+    [ errs = 0  -> log ("PASS: all ", n, " outputs (", n / GROUP,
+                        " samples) match model.py")
+   [] errs != 0 -> log ("FAIL: ", errs, " of ", n, " outputs differ")
     ]
   }
 }
 
 defproc tb ()
 {
-  nnchip<true> c;
-
-  feeder<0> wf(c.WIN);
-  feeder<1> xf(c.X);
-  feeder<2> ff(c.F);
-
-  checker<3, 1>       yc(c.Y);
-  checker<4, NH*NU+NH+NU> wc(c.WOUT);
+  engine e;
+  feeder<0> pc(e.IN);
+  checker<1, 1 + NW> chk(e.OUT);
 }
