@@ -1,0 +1,170 @@
+import globals;
+import "primitives.act";
+
+// 4-bit nibble rotate-ring datapath (32-bit ACC, 32-bit A, 16-bit B)
+export defproc datapath (
+  bool? _rst;
+  bool? in_d[4];
+  bool? mode_in;
+  bool! out_d[4];
+
+  bool? acc7_s0, acc7_s1;
+  bool? a7_s0,   a7_s1;
+  bool? pre_c0,  pre_c1;
+  bool? b3_sel_in;
+  bool? tmp_s0,  tmp_s1;
+  bool? add_sub;
+  bool? cy_init;
+  bool? sh_init;
+  bool? b_last_nib;
+  bool? emit_last;
+  bool? relu_en;
+
+  bool? wr_m_r;     bool! wr_m_a;
+  bool? wr_tmp_r;   bool! wr_tmp_a;
+  bool? rot_acc_r;  bool! rot_acc_a;
+  bool? rot_a_r;    bool! rot_a_a;
+  bool? rot_b_r;    bool! rot_b_a;
+  bool? cap_emit_r; bool! cap_emit_a;
+
+  bool! b_lsb;
+  bool! mode_q
+)
+{
+  bool mode, _mode, m_clk;
+  pulse_ack u_pm(_rst, wr_m_r, m_clk, wr_m_a);
+  reg1_raw  u_reg_m(m_clk, mode_in, mode);
+  INVX1     u_nmode(mode, _mode);
+  mode_q = mode;
+
+  // Shared shift pulses for ACC, A, and B
+  bool r8_req, r8_ack, p_sav, p[8];
+  call2       u_c8(_rst, rot_acc_r, rot_acc_a, rot_a_r, rot_a_a, r8_req, r8_ack);
+  pulse_rot48 u_rot(_rst, rot_b_r, rot_b_a, r8_req, r8_ack, p_sav, p);
+
+  bool acc_clk[8], a_clk[8], b_clk[4];
+  AND2X1 gac[8], ga[8], gb[4];
+  (i:8:
+    gac[i].A = p[i]; gac[i].B = rot_acc_r; gac[i].Y = acc_clk[i];
+    ga[i].A  = p[i]; ga[i].B  = rot_a_r;   ga[i].Y  = a_clk[i];
+  )
+  (i:4:
+    gb[i].A  = p[i]; gb[i].B  = rot_b_r;   gb[i].Y  = b_clk[i];
+  )
+
+  bool acc0[4], acc1[4], acc2[4], acc3[4], acc4[4], acc5[4], acc6[4], acc7[4];
+  bool a0[4],   a1[4],   a2[4],   a3[4],   a4[4],   a5[4],   a6[4],   a7[4];
+  bool b0[4],   b1[4],   b2[4],   b3[4],   tmp[4];
+  bool cy, cy_t, sh_cy, sh_t;
+
+  // Snapshot ACC0 or A0 before p[0] shifts
+  bool sav_d[4], sav[4];
+  mux2_4   u_savm(a0, acc0, rot_acc_r, sav_d);
+  reg4_raw u_sav(p_sav, sav_d, sav);
+
+  // ACC[0..7] (acc7_s: 00=tmp, 01=sav, 10=a0)
+  bool acc7_m0[4], acc7_d[4];
+  mux2_4 u_ac7m0(tmp, sav, acc7_s0, acc7_m0);
+  mux2_4 u_ac7m1(acc7_m0, a0, acc7_s1, acc7_d);
+
+  reg4_raw u_acc0(acc_clk[0], acc1,   acc0);
+  reg4_raw u_acc1(acc_clk[1], acc2,   acc1);
+  reg4_raw u_acc2(acc_clk[2], acc3,   acc2);
+  reg4_raw u_acc3(acc_clk[3], acc4,   acc3);
+  reg4_raw u_acc4(acc_clk[4], acc5,   acc4);
+  reg4_raw u_acc5(acc_clk[5], acc6,   acc5);
+  reg4_raw u_acc6(acc_clk[6], acc7,   acc6);
+  reg4_raw u_acc7(acc_clk[7], acc7_d, acc7);
+  reg1_raw u_cy  (acc_clk[7], cy_t,   cy);
+
+  // A[0..7] (a7_s: 00=tmp, 01=in_d, 10=pre_const, 11=sav)
+  bool se_lo, pre_const[4], a7_m0[4], a7_m1[4], a7_d[4];
+  AND2X1 u_selo(a7[3], pre_c1, se_lo);
+  pre_const[0] = se_lo; pre_const[1] = se_lo; pre_const[2] = se_lo;
+  mux2_1 u_pc3(pre_c0, a7[3], pre_c1, pre_const[3]);
+  mux2_4 u_a7m0(tmp, in_d, a7_s0, a7_m0);
+  mux2_4 u_a7m1(pre_const, sav, a7_s0, a7_m1);
+  mux2_4 u_a7m2(a7_m0, a7_m1, a7_s1, a7_d);
+
+  reg4_raw u_a0  (a_clk[0], a1,   a0);
+  reg4_raw u_a1  (a_clk[1], a2,   a1);
+  reg4_raw u_a2  (a_clk[2], a3,   a2);
+  reg4_raw u_a3  (a_clk[3], a4,   a3);
+  reg4_raw u_a4  (a_clk[4], a5,   a4);
+  reg4_raw u_a5  (a_clk[5], a6,   a5);
+  reg4_raw u_a6  (a_clk[6], a7,   a6);
+  reg4_raw u_a7  (a_clk[7], a7_d, a7);
+  reg1_raw u_shcy(a_clk[7], sh_t, sh_cy);
+
+  // B[0..3] (b3_sel_in: 1=in_d, 0=tmp)
+  bool b3_d[4];
+  mux2_4   u_b3d(tmp, in_d, b3_sel_in, b3_d);
+  reg4_raw u_b0(b_clk[0], b1,   b0);
+  reg4_raw u_b1(b_clk[1], b2,   b1);
+  reg4_raw u_b2(b_clk[2], b3,   b2);
+  reg4_raw u_b3(b_clk[3], b3_d, b3);
+  b_lsb = b0[0];
+
+  // 4-bit adder, 1-bit shifts, and TMP latch (24-inv ALU matched delay)
+  bool add_cin, add_s[4], add_cout;
+  mux2_1   u_cin(cy, add_sub, cy_init, add_cin);
+  add4_sub u_alu(acc0, a0, add_sub, add_cin, add_s, add_cout);
+
+  bool a_sh_in, a_sh[4];
+  mux2_1 u_asi(sh_cy, Reset, sh_init, a_sh_in);
+  a_sh[0] = a_sh_in; a_sh[1] = a0[0]; a_sh[2] = a0[1]; a_sh[3] = a0[2];
+
+  bool b_sh_in, b_sh[4];
+  mux2_1 u_bsi(b1[0], b0[3], b_last_nib, b_sh_in);
+  b_sh[0] = b0[1]; b_sh[1] = b0[2]; b_sh[2] = b0[3]; b_sh[3] = b_sh_in;
+
+  bool tmp_m0[4], tmp_d[4], wr_tmp_del, tmp_clk;
+  mux2_4        u_tm0(add_s, a_sh, tmp_s0, tmp_m0);
+  mux2_4        u_tm1(tmp_m0, b_sh, tmp_s1, tmp_d);
+  delay_inv<12> u_alu_del(wr_tmp_r, wr_tmp_del);
+  pulse_ack     u_ptmp(_rst, wr_tmp_del, tmp_clk, wr_tmp_a);
+  reg4_raw      u_tmp(tmp_clk, tmp_d, tmp);
+  reg1_raw      u_cyt(tmp_clk, add_cout, cy_t);
+  reg1_raw      u_sht(tmp_clk, a0[3], sh_t);
+
+  // EMIT: overflow detect, 16-bit saturation, and ReLU
+  bool d27, d28, d29, d30, o2728, o2930, ovf_12, ovf_comb;
+  xor_1    ux27(acc6[3], acc7[3], d27);
+  xor_1    ux28(acc7[0], acc7[3], d28);
+  xor_1    ux29(acc7[1], acc7[3], d29);
+  xor_1    ux30(acc7[2], acc7[3], d30);
+  OR2X1    uo0(d27, d28, o2728);
+  OR2X1    uo1(d29, d30, o2930);
+  OR2X1    uo2(o2728, o2930, ovf_12);
+  mux2_1_s uov(ovf_12, d30, mode, _mode, ovf_comb);
+
+  bool raw_sgn, res_sgn, kill_comb;
+  mux2_1_s urs0(acc6[3], acc7[2], mode, _mode, raw_sgn);
+  mux2_1   urs1(raw_sgn, acc7[3], ovf_comb, res_sgn);
+  AND2X1   ukc(relu_en, res_sgn, kill_comb);
+
+  bool cap_clk, ovf_r, _ovf_r, sgn_r, _sgn_r, kill_r, _kill_r;
+  pulse_ack u_pcap(_rst, cap_emit_r, cap_clk, cap_emit_a);
+  reg1_raw  u_fovf (cap_clk, ovf_comb,  ovf_r);
+  reg1_raw  u_fsgn (cap_clk, acc7[3],   sgn_r);
+  reg1_raw  u_fkill(cap_clk, kill_comb, kill_r);
+
+  INVX1 iov(ovf_r, _ovf_r);
+  INVX1 isg(sgn_r, _sgn_r);
+  INVX1 ikl(kill_r, _kill_r);
+
+  bool raw_n[4], sat_n[4], sat_b3;
+  mux2_1_s un0(acc3[0], acc3[3], mode, _mode, raw_n[0]);
+  mux2_1_s un1(acc3[1], acc4[0], mode, _mode, raw_n[1]);
+  mux2_1_s un2(acc3[2], acc4[1], mode, _mode, raw_n[2]);
+  mux2_1_s un3(acc3[3], acc4[2], mode, _mode, raw_n[3]);
+
+  mux2_1   usb3(_sgn_r, sgn_r, emit_last, sat_b3);
+  mux2_1_s us0(raw_n[0], _sgn_r, ovf_r, _ovf_r, sat_n[0]);
+  mux2_1_s us1(raw_n[1], _sgn_r, ovf_r, _ovf_r, sat_n[1]);
+  mux2_1_s us2(raw_n[2], _sgn_r, ovf_r, _ovf_r, sat_n[2]);
+  mux2_1_s us3(raw_n[3], sat_b3, ovf_r, _ovf_r, sat_n[3]);
+
+  AND2X1 uo_relu[4];
+  (i:4: uo_relu[i].A = sat_n[i]; uo_relu[i].B = _kill_r; uo_relu[i].Y = out_d[i];)
+}

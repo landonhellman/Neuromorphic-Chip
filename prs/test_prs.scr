@@ -1,0 +1,17 @@
+random 8 12
+mode reset
+set Reset 1
+cycle
+mode run
+cycle
+status X
+set Reset 0
+cycle
+status X
+mode reset
+set Reset 1
+cycle
+mode run
+set Reset 0
+cycle
+status X

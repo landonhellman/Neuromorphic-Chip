@@ -1,0 +1,47 @@
+import globals;
+import std::channel;
+import "datapath.act";
+import "control.act";
+
+open std::channel;
+
+// Top-level 18-pin chip: OP (0..4), IN (4b LE nibbles), OUT (4b LE nibbles), Reset
+export defproc backprop_core (bd?<3> OP; bd?<4> IN; bd!<4> OUT)
+{
+  bool _rst;
+  INVX1 u_nrst(Reset, _rst);
+
+  bool acc7_s0, acc7_s1, a7_s0, a7_s1, pre_c0, pre_c1;
+  bool b3_sel_in, tmp_s0, tmp_s1;
+  bool add_sub, cy_init, sh_init, b_last_nib, emit_last;
+
+  bool wr_m_r, wr_m_a, wr_tmp_r, wr_tmp_a;
+  bool rot_acc_r, rot_acc_a, rot_a_r, rot_a_a, rot_b_r, rot_b_a;
+  bool cap_emit_r, cap_emit_a;
+  bool b_lsb, mode_q;
+
+  datapath dp(
+    _rst, IN.d, OP.d[0], OUT.d,
+    acc7_s0, acc7_s1, a7_s0, a7_s1, pre_c0, pre_c1,
+    b3_sel_in, tmp_s0, tmp_s1,
+    add_sub, cy_init, sh_init, b_last_nib, emit_last, OP.d[2],
+    wr_m_r, wr_m_a, wr_tmp_r, wr_tmp_a,
+    rot_acc_r, rot_acc_a, rot_a_r, rot_a_a, rot_b_r, rot_b_a,
+    cap_emit_r, cap_emit_a,
+    b_lsb, mode_q
+  );
+
+  control ctrl(
+    _rst,
+    OP.r, OP.a, OP.d,
+    IN.r, IN.a,
+    OUT.r, OUT.a,
+    b_lsb, mode_q,
+    acc7_s0, acc7_s1, a7_s0, a7_s1, pre_c0, pre_c1,
+    b3_sel_in, tmp_s0, tmp_s1,
+    add_sub, cy_init, sh_init, b_last_nib, emit_last,
+    wr_m_r, wr_m_a, wr_tmp_r, wr_tmp_a,
+    rot_acc_r, rot_acc_a, rot_a_r, rot_a_a, rot_b_r, rot_b_a,
+    cap_emit_r, cap_emit_a
+  );
+}

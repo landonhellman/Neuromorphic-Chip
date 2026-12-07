@@ -1,0 +1,228 @@
+import globals;
+import std::cells;
+import std::channel;
+
+open std::cells;
+open std::channel;
+
+export defproc c2_r (bool? _rst, a, b; bool! y)
+{
+  bool y_raw;
+  MAJ3X1 m(a, b, y, y_raw);
+  AND2X1 g(y_raw, _rst, y);
+}
+
+// 4-phase sequencer: pr -> (ar; br) -> pa
+export defproc seq2 (bool? _rst, pr; bool! pa; bool! ar; bool? aa; bool! br; bool? ba)
+{
+  bool _pr, _aa, s_x, pr_ba, x, s_pa, x_or_pa, pr_x;
+
+  INVX1  ipr(pr, _pr);
+  INVX1  iaa(aa, _aa);
+  NOR2X1 ax(_pr, _aa, s_x);
+  OR2X1  ox(pr, ba, pr_ba);
+  c2_r   ux(_rst, s_x, pr_ba, x);
+
+  AND2X1 apa(x, ba, s_pa);
+  c2_r   upa(_rst, s_pa, x, pa);
+
+  OR2X1  ga0(x, pa, x_or_pa);
+  NOR2X1 ga1(_pr, x_or_pa, ar);
+
+  AND2X1 gb0(pr, x, pr_x);
+  AND2X1 gb1(pr_x, _aa, br);
+}
+
+export defproc seq3 (bool? _rst, pr; bool! pa;
+                     bool! ar; bool? aa;
+                     bool! br; bool? ba;
+                     bool! cr; bool? ca)
+{
+  bool mr, ma;
+  seq2 u0(_rst, pr, pa, ar, aa, mr, ma);
+  seq2 u1(_rst, mr, ma, br, ba, cr, ca);
+}
+
+export defproc seq4 (bool? _rst, pr; bool! pa;
+                     bool! ar; bool? aa;
+                     bool! br; bool? ba;
+                     bool! cr; bool? ca;
+                     bool! dr; bool? da)
+{
+  bool mr, ma;
+  seq2 u0(_rst, pr, pa, ar, aa, mr, ma);
+  seq3 u1(_rst, mr, ma, br, ba, cr, ca, dr, da);
+}
+
+export defproc call2 (bool? _rst, ar; bool! aa; bool? br; bool! ba; bool! sr; bool? sa)
+{
+  OR2X1 o(ar, br, sr);
+  c2_r  ca(_rst, ar, sa, aa);
+  c2_r  cb(_rst, br, sa, ba);
+}
+
+export defproc call9 (bool? _rst, r[9]; bool! a[9]; bool! sr; bool? sa)
+{
+  bool o01, o23, o45, o67, o03, o47, o07;
+  OR2X1 u0(r[0], r[1], o01);
+  OR2X1 u1(r[2], r[3], o23);
+  OR2X1 u2(r[4], r[5], o45);
+  OR2X1 u3(r[6], r[7], o67);
+  OR2X1 u4(o01,  o23,  o03);
+  OR2X1 u5(o45,  o67,  o47);
+  OR2X1 u6(o03,  o47,  o07);
+  OR2X1 u7(o07,  r[8], sr);
+
+  c2_r uc[9];
+  (i:9: uc[i]._rst = _rst; uc[i].a = r[i]; uc[i].b = sa; uc[i].y = a[i];)
+}
+
+export defproc cond_br (bool? pr; bool! pa; bool? cond;
+                        bool! tr; bool? ta; bool! fr; bool? fa)
+{
+  bool _cond;
+  INVX1  ic(cond, _cond);
+  AND2X1 gt(pr, cond, tr);
+  AND2X1 gf(pr, _cond, fr);
+  OR2X1  go(ta, fa, pa);
+}
+
+export template<pint N>
+defproc delay_inv (bool? in; bool! out)
+{
+  { N >= 1 : "N >= 1" };
+  INVX1 iv[2*N];
+  iv[0].A = in;
+  (i:2*N-1: iv[i+1].A = iv[i].Y;)
+  out = iv[2*N-1].Y;
+}
+
+export defproc mux2_1_s (bool? d0, d1, s, _s; bool! y)
+{
+  bool n0, n1;
+  NAND2X1 a0(d0, _s, n0);
+  NAND2X1 a1(d1, s, n1);
+  NAND2X1 ao(n0, n1, y);
+}
+
+export defproc mux2_1 (bool? d0, d1, s; bool! y)
+{
+  bool _s;
+  INVX1    is(s, _s);
+  mux2_1_s m(d0, d1, s, _s, y);
+}
+
+export defproc mux2_4 (bool? d0[4], d1[4], s; bool! y[4])
+{
+  bool _s, n0[4], n1[4];
+  INVX1   is(s, _s);
+  NAND2X1 a0[4], a1[4], ao[4];
+  (i:4:
+    a0[i].A = d0[i]; a0[i].B = _s;    a0[i].Y = n0[i];
+    a1[i].A = d1[i]; a1[i].B = s;     a1[i].Y = n1[i];
+    ao[i].A = n0[i]; ao[i].B = n1[i]; ao[i].Y = y[i];
+  )
+}
+
+export defproc xor_1 (bool? a, b; bool! y)
+{
+  bool _a, _b, n0, n1;
+  INVX1   ia(a, _a);
+  INVX1   ib(b, _b);
+  NAND2X1 g0(a, _b, n0);
+  NAND2X1 g1(_a, b, n1);
+  NAND2X1 go(n0, n1, y);
+}
+
+export defproc reg1_raw (bool? clk, d; bool! q)
+{
+  bool _q;
+  LATCHINV l(clk, d, q, _q);
+  NOR2X1   nx(_q, Reset, q);
+  spec { hazard(_q) }
+}
+
+export defproc reg4_raw (bool? clk; bool? d[4]; bool! q[4])
+{
+  reg1_raw r[4];
+  (i:4: r[i].clk = clk; r[i].d = d[i]; r[i].q = q[i];)
+}
+
+// Non-overlapping edge pulse: 7-inv clk pulse, 2-inv gap before next+
+export defproc pulse_stage (bool? in; bool! clk, next)
+{
+  bool _in, e;
+  INVX1 pw[7], gap[2];
+
+  INVX1 ii(in, _in);
+  pw[0].A = _in;
+  (i:6: pw[i+1].A = pw[i].Y;)
+  e = pw[6].Y;
+
+  NOR2X1 uc(_in, e, clk);
+  gap[0].A = e;
+  gap[1].A = gap[0].Y;
+  next = gap[1].Y;
+}
+
+export defproc pulse_ack (bool? _rst, req; bool! clk, ack)
+{
+  bool g;
+  AND2X1      ug(req, _rst, g);
+  pulse_stage us(g, clk, ack);
+}
+
+export defproc pulse_2stage (bool? _rst, req; bool! c0, c1, ack)
+{
+  bool g, mid;
+  AND2X1      ug(req, _rst, g);
+  pulse_stage u0(g,   c0, mid);
+  pulse_stage u1(mid, c1, ack);
+}
+
+// Shared pulse chain: r4 fires p[0..3]; r8 fires p_sav then p[0..7]
+export defproc pulse_rot48 (bool? _rst;
+                            bool? r4; bool! a4;
+                            bool? r8; bool! a8;
+                            bool! p_sav;
+                            bool! p[8])
+{
+  bool r8_g, r4_g, g_sav, s0, s4, g[8];
+  AND2X1 ur8(r8, _rst, r8_g);
+  AND2X1 ur4(r4, _rst, r4_g);
+
+  pulse_stage u_sav(r8_g, p_sav, g_sav);
+
+  OR2X1 us0(g_sav, r4_g, s0);
+  pulse_stage u0(s0,   p[0], g[0]);
+  pulse_stage u1(g[0], p[1], g[1]);
+  pulse_stage u2(g[1], p[2], g[2]);
+  pulse_stage u3(g[2], p[3], g[3]);
+  c2_r ua4(_rst, r4, g[3], a4);
+
+  AND2X1 us4(g[3], r8_g, s4);
+  pulse_stage u4(s4,   p[4], g[4]);
+  pulse_stage u5(g[4], p[5], g[5]);
+  pulse_stage u6(g[5], p[6], g[6]);
+  pulse_stage u7(g[6], p[7], g[7]);
+  c2_r ua8(_rst, g[3], g[7], a8);
+}
+
+export defproc add4_sub (bool? a[4], b[4], sub, cin; bool! s[4], cout)
+{
+  bool _sub, b_eff[4], _b[4], n0[4], n1[4], cy[5];
+  INVX1   is(sub, _sub);
+  INVX1   ib[4];
+  NAND2X1 g0[4], g1[4], go[4];
+  FAX1    fa[4];
+  cy[0] = cin;
+  (i:4:
+    ib[i].A = b[i];  ib[i].Y = _b[i];
+    g0[i].A = b[i];  g0[i].B = _sub;  g0[i].Y = n0[i];
+    g1[i].A = _b[i]; g1[i].B = sub;   g1[i].Y = n1[i];
+    go[i].A = n0[i]; go[i].B = n1[i]; go[i].Y = b_eff[i];
+    fa[i].A = a[i];  fa[i].B = b_eff[i]; fa[i].C = cy[i];
+    fa[i].YC = cy[i+1]; fa[i].YS = s[i];
+  )
+  cout = cy[4];
+}

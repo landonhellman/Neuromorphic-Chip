@@ -1,0 +1,97 @@
+magic
+tech scmos
+timestamp 1794281858
+<< nwell >>
+rect 2 18 37 50
+<< pwell >>
+rect 2 1 37 18
+<< ntransistor >>
+rect 14 7 16 12
+rect 23 7 25 12
+<< ptransistor >>
+rect 14 24 16 44
+rect 23 24 25 44
+<< ndiffusion >>
+rect 13 7 14 12
+rect 16 7 17 12
+rect 22 7 23 12
+rect 25 7 26 12
+<< pdiffusion >>
+rect 8 29 14 44
+rect 13 24 14 29
+rect 16 24 23 44
+rect 25 29 31 44
+rect 25 24 26 29
+<< ndcontact >>
+rect 8 7 13 12
+rect 17 7 22 12
+rect 26 7 31 12
+<< pdcontact >>
+rect 8 24 13 29
+rect 26 24 31 29
+<< polysilicon >>
+rect 10 48 16 50
+rect 14 44 16 48
+rect 23 44 25 48
+rect 14 12 16 24
+rect 23 12 25 24
+rect 14 4 16 7
+rect 23 4 25 7
+<< polycontact >>
+rect 4 48 10 54
+rect 23 48 29 54
+<< metal1 >>
+rect 0 52 4 53
+rect 2 48 4 52
+rect 10 51 11 54
+rect 16 51 23 54
+rect 29 48 39 52
+rect 7 24 8 29
+rect 7 23 11 24
+rect 5 20 11 23
+rect 26 22 31 24
+rect 18 20 31 22
+rect 18 18 25 20
+rect 18 12 21 18
+rect 30 18 31 20
+rect 5 7 8 12
+rect 31 7 35 12
+<< m2contact >>
+rect -3 47 2 52
+rect 39 47 44 52
+rect 0 18 5 23
+rect 25 15 30 20
+rect 0 7 5 12
+rect 35 7 40 12
+<< metal2 >>
+rect 2 47 19 51
+rect 6 38 19 47
+rect 24 47 39 51
+rect 24 37 35 47
+rect -3 27 43 31
+rect 0 23 5 27
+rect 9 20 23 23
+rect 9 15 25 20
+rect 9 12 23 15
+rect 0 4 5 7
+rect 35 4 40 7
+rect -3 0 43 4
+<< labels >>
+rlabel ndiffusion 26 8 26 8 3 GND
+rlabel pdiffusion 26 25 26 25 3 Y
+rlabel polysilicon 24 22 24 22 3 B
+rlabel ndiffusion 17 8 17 8 3 Y
+rlabel polysilicon 15 22 15 22 3 A
+rlabel ndcontact 9 8 9 8 3 GND
+rlabel pdcontact 9 25 9 25 3 Vdd
+rlabel metal2 13 44 13 44 3 A
+port 5 e
+rlabel metal2 30 44 30 44 3 B
+port 3 e
+rlabel metal2 38 29 38 29 7 Vdd
+port 7 w power default
+rlabel metal2 38 2 38 2 8 GND
+port 8 nw ground default
+rlabel metal2 16 18 16 18 1 Y
+port 9 n signal output
+<< end >>
