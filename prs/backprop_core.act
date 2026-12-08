@@ -5,43 +5,57 @@ import "control.act";
 
 open std::channel;
 
-// Top-level 18-pin chip: OP (0..4), IN (4b LE nibbles), OUT (4b LE nibbles), Reset
+// Top-level 18-pin asynchronous backpropagation engine:
+//   OP  (3b + r/a): 0=PRELOAD_Q12, 1=PRELOAD_Q15, 2=MAC, 3=EMIT_LINEAR, 4=EMIT_RELU
+//   IN  (4b + r/a): 16-bit signed Q12 input sent as 4 little-endian nibbles
+//   OUT (4b + r/a): 16-bit signed Q12 output sent as 4 little-endian nibbles
+//   Reset (1b):     active-high global reset
 export defproc backprop_core (bd?<3> OP; bd?<4> IN; bd!<4> OUT)
 {
-  bool _rst;
-  INVX1 u_nrst(Reset, _rst);
+  // Active-low reset shared by both datapath and controller.
+  bool nReset;
+  INVX1 invert_reset(Reset, nReset);
 
-  bool acc7_s0, acc7_s1, a7_s0, a7_s1, pre_c0, pre_c1;
-  bool b3_sel_in, tmp_s0, tmp_s1;
-  bool add_sub, cy_init, sh_init, b_last_nib, emit_last;
+  // Control -> datapath select flags.
+  bool acc_from_sav, acc_from_a0;
+  bool a_from_in, a_from_const, a_from_sav;
+  bool const_is_round, const_is_signext;
+  bool b_from_in;
+  bool tmp_from_shift_a, tmp_from_shift_b;
+  bool add_sub, nib_first, nib_last;
 
-  bool wr_m_r, wr_m_a, wr_tmp_r, wr_tmp_a;
-  bool rot_acc_r, rot_acc_a, rot_a_r, rot_a_a, rot_b_r, rot_b_a;
-  bool cap_emit_r, cap_emit_a;
+  // Control -> datapath 4-phase action handshakes.
+  a1of1 wr_mode, wr_tmp, rot_acc, rot_a, rot_b, cap_emit;
+
+  // Datapath -> control status bits.
   bool b_lsb, mode_q;
 
+  // Datapath: OP.d[0] selects Q12/Q15 mode during PRELOAD; OP.d[2] enables ReLU during EMIT.
   datapath dp(
-    _rst, IN.d, OP.d[0], OUT.d,
-    acc7_s0, acc7_s1, a7_s0, a7_s1, pre_c0, pre_c1,
-    b3_sel_in, tmp_s0, tmp_s1,
-    add_sub, cy_init, sh_init, b_last_nib, emit_last, OP.d[2],
-    wr_m_r, wr_m_a, wr_tmp_r, wr_tmp_a,
-    rot_acc_r, rot_acc_a, rot_a_r, rot_a_a, rot_b_r, rot_b_a,
-    cap_emit_r, cap_emit_a,
+    nReset, IN.d, OP.d[0], OUT.d,
+    acc_from_sav, acc_from_a0,
+    a_from_in, a_from_const, a_from_sav,
+    const_is_round, const_is_signext,
+    b_from_in,
+    tmp_from_shift_a, tmp_from_shift_b,
+    add_sub, nib_first, nib_last, OP.d[2],
+    wr_mode, wr_tmp, rot_acc, rot_a, rot_b, cap_emit,
     b_lsb, mode_q
   );
 
+  // Controller: decodes OP and orchestrates all handshakes and selects.
   control ctrl(
-    _rst,
+    nReset,
     OP.r, OP.a, OP.d,
     IN.r, IN.a,
     OUT.r, OUT.a,
     b_lsb, mode_q,
-    acc7_s0, acc7_s1, a7_s0, a7_s1, pre_c0, pre_c1,
-    b3_sel_in, tmp_s0, tmp_s1,
-    add_sub, cy_init, sh_init, b_last_nib, emit_last,
-    wr_m_r, wr_m_a, wr_tmp_r, wr_tmp_a,
-    rot_acc_r, rot_acc_a, rot_a_r, rot_a_a, rot_b_r, rot_b_a,
-    cap_emit_r, cap_emit_a
+    acc_from_sav, acc_from_a0,
+    a_from_in, a_from_const, a_from_sav,
+    const_is_round, const_is_signext,
+    b_from_in,
+    tmp_from_shift_a, tmp_from_shift_b,
+    add_sub, nib_first, nib_last,
+    wr_mode, wr_tmp, rot_acc, rot_a, rot_b, cap_emit
   );
 }

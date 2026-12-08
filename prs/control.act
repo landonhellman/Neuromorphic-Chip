@@ -1,329 +1,371 @@
-import globals;
 import "primitives.act";
 
-// 4-phase while-loop: repeats br/ba until done_q = 1
-export defproc loop_do (bool? _rst, pr; bool! pa; bool? done_q; bool! br; bool? ba)
+// =========================================================================
+// Helper Control Blocks: loop_do, cnt3_step, cnt4_step, recv_step
+// =========================================================================
+
+// 4-phase do-while loop: repeats body until done=1 when body.a rises.
+export defproc loop_do (bool? nReset; a1of1? parent; bool? done; a1of1! body)
 {
-  bool _pr, _ba, _dn, ex, _ex, cy, _cy, pr_ba, s_ex, s_cy, pr_nc;
+  bool n_parent_r, n_body_a, n_done;
+  bool body_acked, set_exit, exiting, n_exiting;
+  bool set_next, next_iter, n_next_iter, req_ready;
 
-  INVX1  ipr(pr, _pr);
-  INVX1  iba(ba, _ba);
-  INVX1  idn(done_q, _dn);
-  NOR2X1 apb(_pr, _ba, pr_ba);
+  INVX1  inv_pr(parent.r, n_parent_r);
+  INVX1  inv_ba(body.a,   n_body_a);
+  INVX1  inv_dn(done,     n_done);
+  NOR2X1 chk_ba(n_parent_r, n_body_a, body_acked);
 
-  AND2X1 aex(pr_ba, done_q, s_ex);
-  c2_r   uex(_rst, s_ex, pr, ex);
-  INVX1  iex(ex, _ex);
+  // If done=1 when body finishes, latch exiting=1 until parent lowers parent.r.
+  AND2X1   g_set_exit(body_acked, done, set_exit);
+  c2_reset reg_exit  (nReset, set_exit, parent.r, exiting);
+  INVX1    inv_exit  (exiting, n_exiting);
 
-  AND2X1 acy(pr_ba, _dn, s_cy);
-  c2_r   ucy(_rst, s_cy, ba, cy);
-  INVX1  icy(cy, _cy);
+  // If done=0 when body finishes, pulse next_iter=1 to reset body.r/body.a before repeating.
+  AND2X1   g_set_next(body_acked, n_done, set_next);
+  c2_reset reg_next  (nReset, set_next, body.a, next_iter);
+  INVX1    inv_next  (next_iter, n_next_iter);
 
-  AND2X1 gb0(pr, _cy, pr_nc);
-  AND2X1 gb1(pr_nc, _ex, br);
-  AND2X1 gp (ex, _ba, pa);
+  // Fire body while parent asks and neither resetting nor exiting; ack parent after body.a=0.
+  AND2X1 drv_b0(parent.r,  n_next_iter, req_ready);
+  AND2X1 drv_b1(req_ready, n_exiting,   body.r);
+  AND2X1 drv_pa(exiting,   n_body_a,    parent.a);
 }
 
-// 3-bit nibble counter (0..3 if lim4, else 0..7)
-export defproc cnt3_step (bool? _rst, lim4, step_r; bool! step_a;
-                          bool! q[3], is_zero, is_last)
+// 3-bit nibble counter: counts 0..3 if count_to_4=1, else 0..7, then wraps to 0.
+export defproc cnt3_step (bool? nReset, count_to_4; a1of1? step;
+                          bool! count[3], is_zero, is_last)
 {
-  bool t[3], nxt[3], c1, c2, inc[3];
-  bool _q0, _q1, _q2, q01, last4, last8, _last, z01, c_t, c_m;
+  bool master[3], next_val[3], inc[3], c1, c2;
+  bool n0, n1, n2, low_11, last4, last8, n_last;
+  bool clk_master, clk_slave;
 
-  INVX1  iq0(q[0], _q0); INVX1 iq1(q[1], _q1); INVX1 iq2(q[2], _q2);
-  AND2X1 uz0(_q0, _q1, z01);
-  AND2X1 uz1(z01, _q2, is_zero);
+  // Detect count == 0 and count == last (3 or 7).
+  INVX1  i0(count[0], n0); INVX1 i1(count[1], n1); INVX1 i2(count[2], n2);
+  and3   chk_zero(n0, n1, n2, is_zero);
 
-  AND2X1 uq01(q[0], q[1], q01);
-  AND2X1 ul4(_q2, q01, last4);
-  AND2X1 ul8(q[2], q01, last8);
-  mux2_1 ulast(last8, last4, lim4, is_last);
-  INVX1  inlast(is_last, _last);
+  AND2X1 chk_low11(count[0], count[1], low_11);
+  AND2X1 chk_last4(n2,       low_11,   last4);
+  AND2X1 chk_last8(count[2], low_11,   last8);
+  mux2_1 pick_last(last8, last4, count_to_4, is_last);
+  INVX1  inv_last (is_last, n_last);
 
-  inc[0] = _q0;
-  c1 = q[0];
-  xor_1  ux1(q[1], c1, inc[1]);
-  AND2X1 uc2(q[1], c1, c2);
-  xor_1  ux2(q[2], c2, inc[2]);
+  // Next value = (is_last ? 0 : count + 1).
+  inc[0] = n0;
+  c1     = count[0];
+  xor_1  add_b1(count[1], c1, inc[1]);
+  AND2X1 cry_b2(count[1], c1, c2);
+  xor_1  add_b2(count[2], c2, inc[2]);
 
-  AND2X1 un0(inc[0], _last, nxt[0]);
-  AND2X1 un1(inc[1], _last, nxt[1]);
-  AND2X1 un2(inc[2], _last, nxt[2]);
+  AND2X1 wrap0(inc[0], n_last, next_val[0]);
+  AND2X1 wrap1(inc[1], n_last, next_val[1]);
+  AND2X1 wrap2(inc[2], n_last, next_val[2]);
 
-  pulse_2stage up(_rst, step_r, c_t, c_m, step_a);
-  reg1_raw ut0(c_t, nxt[0], t[0]); reg1_raw um0(c_m, t[0], q[0]);
-  reg1_raw ut1(c_t, nxt[1], t[1]); reg1_raw um1(c_m, t[1], q[1]);
-  reg1_raw ut2(c_t, nxt[2], t[2]); reg1_raw um2(c_m, t[2], q[2]);
+  // Master-slave update via two non-overlapping pulses.
+  pulse_2stage step_pulses(nReset, step, clk_master, clk_slave);
+  latch1 m0(clk_master, next_val[0], master[0]); latch1 s0(clk_slave, master[0], count[0]);
+  latch1 m1(clk_master, next_val[1], master[1]); latch1 s1(clk_slave, master[1], count[1]);
+  latch1 m2(clk_master, next_val[2], master[2]); latch1 s2(clk_slave, master[2], count[2]);
 }
 
-// 4-bit outer counter (0..2 if lim3, else 0..15)
-export defproc cnt4_step (bool? _rst, lim3, step_r; bool! step_a;
+// 4-bit outer counter: counts 0..2 if count_to_3=1, else 0..15, then wraps to 0.
+export defproc cnt4_step (bool? nReset, count_to_3; a1of1? step;
                           bool! is_15, is_zero)
 {
-  bool q[4], t[4], nxt[4], inc[4], c1, c2, c3;
-  bool _q0, _q1, _q2, _q3, q01, q23, z01, z23, last3, _last, is_last;
-  bool a01, a23, c_t, c_m;
+  bool count[4], master[4], next_val[4], inc[4], c1, c2, c3;
+  bool n0, n1, n2, n3, lo11, hi11, z_lo, z_hi, hi00, lo10, last3, is_last, n_last;
+  bool clk_master, clk_slave;
 
-  INVX1  iq0(q[0], _q0); INVX1 iq1(q[1], _q1);
-  INVX1  iq2(q[2], _q2); INVX1 iq3(q[3], _q3);
-  AND2X1 uz0(_q0, _q1, z01);
-  AND2X1 uz1(_q2, _q3, z23);
-  AND2X1 uz2(z01, z23, is_zero);
+  // Detect count == 0, count == 15 (sign bit of MAC), and count == 2 (for 3x shift).
+  INVX1  i0(count[0], n0); INVX1 i1(count[1], n1);
+  INVX1  i2(count[2], n2); INVX1 i3(count[3], n3);
+  AND2X1 chk_z0(n0, n1, z_lo);
+  AND2X1 chk_z1(n2, n3, z_hi);
+  AND2X1 chk_zero(z_lo, z_hi, is_zero);
 
-  AND2X1 uq01(q[0], q[1], q01);
-  AND2X1 uq23(q[2], q[3], q23);
-  AND2X1 ul15(q01, q23, is_15);
+  AND2X1 chk_lo11(count[0], count[1], lo11);
+  AND2X1 chk_hi11(count[2], count[3], hi11);
+  AND2X1 chk_15  (lo11, hi11, is_15);
 
-  AND2X1 ul3a(_q3, _q2, a23);
-  AND2X1 ul3b(q[1], _q0, a01);
-  AND2X1 ul3(a23, a01, last3);
-  mux2_1 ulast(is_15, last3, lim3, is_last);
-  INVX1  inlast(is_last, _last);
+  AND2X1 chk_hi00(n3, n2, hi00);
+  AND2X1 chk_lo10(count[1], n0, lo10);
+  AND2X1 chk_last3(hi00, lo10, last3);
+  mux2_1 pick_last(is_15, last3, count_to_3, is_last);
+  INVX1  inv_last (is_last, n_last);
 
-  inc[0] = _q0;
-  c1 = q[0];
-  xor_1  ux1(q[1], c1, inc[1]);
-  AND2X1 uc2(q[1], c1, c2);
-  xor_1  ux2(q[2], c2, inc[2]);
-  AND2X1 uc3(q[2], c2, c3);
-  xor_1  ux3(q[3], c3, inc[3]);
+  // Next value = (is_last ? 0 : count + 1).
+  inc[0] = n0;
+  c1     = count[0];
+  xor_1  add_b1(count[1], c1, inc[1]);
+  AND2X1 cry_b2(count[1], c1, c2);
+  xor_1  add_b2(count[2], c2, inc[2]);
+  AND2X1 cry_b3(count[2], c2, c3);
+  xor_1  add_b3(count[3], c3, inc[3]);
 
-  AND2X1 un0(inc[0], _last, nxt[0]);
-  AND2X1 un1(inc[1], _last, nxt[1]);
-  AND2X1 un2(inc[2], _last, nxt[2]);
-  AND2X1 un3(inc[3], _last, nxt[3]);
+  AND2X1 wrap0(inc[0], n_last, next_val[0]);
+  AND2X1 wrap1(inc[1], n_last, next_val[1]);
+  AND2X1 wrap2(inc[2], n_last, next_val[2]);
+  AND2X1 wrap3(inc[3], n_last, next_val[3]);
 
-  pulse_2stage up(_rst, step_r, c_t, c_m, step_a);
-  reg1_raw ut0(c_t, nxt[0], t[0]); reg1_raw um0(c_m, t[0], q[0]);
-  reg1_raw ut1(c_t, nxt[1], t[1]); reg1_raw um1(c_m, t[1], q[1]);
-  reg1_raw ut2(c_t, nxt[2], t[2]); reg1_raw um2(c_m, t[2], q[2]);
-  reg1_raw ut3(c_t, nxt[3], t[3]); reg1_raw um3(c_m, t[3], q[3]);
+  // Master-slave update via two non-overlapping pulses.
+  pulse_2stage step_pulses(nReset, step, clk_master, clk_slave);
+  latch4       reg_master (clk_master, next_val, master);
+  latch4       reg_slave  (clk_slave,  master,   count);
 }
 
-// Passive 4-phase receive helper: [pr & in_r] -> act -> in_a -> pa
-export defproc recv_step (bool? _rst, pr; bool! pa;
-                          bool? in_r; bool! in_a;
-                          bool! act_r; bool? act_a)
+// Safe 4-phase passive input receiver:
+//   1. Wait for both parent.r=1 and in_ch.r=1.
+//   2. Run act (latches IN.d into A or B) while in_ch.a stays 0.
+//   3. Complete in_ch.a+ / in_ch.r- / in_ch.a- (locks out a fast next in_ch.r+).
+//   4. Acknowledge parent.a.
+export defproc recv_step (bool? nReset; a1of1? parent, in_ch; a1of1! act)
 {
-  bool _pr, _act_a, _ina, _x, _y, _pa;
-  bool start, s_x, pr_or_ina, x, t0, t1, s_ina, inr_or_ny;
-  bool s_y, y, s_pa, pr_nx;
+  bool n_parent_r, n_act_a, n_in_a, n_act_done, n_in_acked, n_parent_a;
+  bool both_ready, set_done, hold_done, act_done;
+  bool act_finished, can_ack_in, set_in_a, hold_in_a;
+  bool set_in_acked, in_acked, set_parent_a, req_not_done;
 
-  INVX1  ipr(pr, _pr);
-  INVX1  iaa(act_a, _act_a);
-  INVX1  iina(in_a, _ina);
-  AND2X1 ust(pr, in_r, start);
+  INVX1  inv_pr (parent.r, n_parent_r);
+  INVX1  inv_aa (act.a,    n_act_a);
+  INVX1  inv_ina(in_ch.a,  n_in_a);
+  AND2X1 chk_go (parent.r, in_ch.r, both_ready);
 
-  NOR2X1 asx(_pr, _act_a, s_x);
-  OR2X1  ox(pr, in_a, pr_or_ina);
-  c2_r   ux(_rst, s_x, pr_or_ina, x);
-  INVX1  ix(x, _x);
+  // Phase 1 -> 2: record act_done=1 when act finishes.
+  NOR2X1   g_set_done (n_parent_r, n_act_a, set_done);
+  OR2X1    g_hold_done(parent.r, in_ch.a, hold_done);
+  c2_reset reg_done   (nReset, set_done, hold_done, act_done);
+  INVX1    inv_done   (act_done, n_act_done);
 
-  AND2X1 ga0(start, _x, pr_nx);
-  AND2X1 ga1(pr_nx, _pa, act_r);
+  // Fire act once both parent and IN are ready.
+  AND2X1 drv_act0(both_ready,   n_act_done, req_not_done);
+  AND2X1 drv_act1(req_not_done, n_parent_a, act.r);
 
-  AND2X1 gi0(x, _act_a, t0);
-  AND2X1 gi1(t0, _y, t1);
-  AND2X1 gi2(t1, in_r, s_ina);
-  OR2X1  oina(in_r, _y, inr_or_ny);
-  c2_r   uina(_rst, s_ina, inr_or_ny, in_a);
+  // Phase 2 -> 3: raise in_ch.a after act finishes, hold until in_ch.r=0 and in_acked=1.
+  AND2X1   g_fin    (act_done,     n_act_a,    act_finished);
+  AND2X1   g_can_ack(act_finished, n_in_acked, can_ack_in);
+  AND2X1   g_set_ina(can_ack_in,   in_ch.r,    set_in_a);
+  OR2X1    g_hld_ina(in_ch.r,      n_in_acked, hold_in_a);
+  c2_reset reg_ina  (nReset, set_in_a, hold_in_a, in_ch.a);
 
-  NOR2X1 asy(_x, _ina, s_y);
-  c2_r   uy(_rst, s_y, t0, y);
-  INVX1  iy(y, _y);
+  // Lock in_acked=1 so a fast host raising in_ch.r again cannot re-trigger in_ch.a.
+  NOR2X1   g_set_y(n_act_done, n_in_a, set_in_acked);
+  c2_reset reg_y  (nReset, set_in_acked, act_finished, in_acked);
+  INVX1    inv_y  (in_acked, n_in_acked);
 
-  AND2X1 apa(y, _ina, s_pa);
-  c2_r   upa(_rst, s_pa, y, pa);
-  INVX1  ipa(pa, _pa);
+  // Phase 4: ack parent only after in_ch.a has dropped back to 0.
+  AND2X1   g_set_pa(in_acked, n_in_a, set_parent_a);
+  c2_reset reg_pa  (nReset, set_parent_a, in_acked, parent.a);
+  INVX1    inv_pa  (parent.a, n_parent_a);
 }
 
-// Controller: OP=0/1 PRELOAD, OP=2 MAC, OP=3/4 EMIT
+// =========================================================================
+// Main Chip Controller: OP=0/1 PRELOAD, OP=2 MAC, OP=3/4 EMIT
+// =========================================================================
 export defproc control (
-  bool? _rst;
-  bool? op_r;  bool! op_a;  bool? op_d[3];
-  bool? in_r;  bool! in_a;
-  bool! out_r; bool? out_a;
+  bool?  nReset;
+  bool?  op_r;  bool! op_a;  bool? op_d[3];
+  bool?  in_r;  bool! in_a;
+  bool!  out_r; bool? out_a;
 
-  bool? b_lsb;
-  bool? mode_q;
+  bool?  b_lsb, mode_q;
 
-  bool! acc7_s0, acc7_s1;
-  bool! a7_s0,   a7_s1;
-  bool! pre_c0,  pre_c1;
-  bool! b3_sel_in;
-  bool! tmp_s0,  tmp_s1;
-  bool! add_sub;
-  bool! cy_init;
-  bool! sh_init;
-  bool! b_last_nib;
-  bool! emit_last;
+  bool!  acc_from_sav, acc_from_a0;
+  bool!  a_from_in, a_from_const, a_from_sav;
+  bool!  const_is_round, const_is_signext;
+  bool!  b_from_in;
+  bool!  tmp_from_shift_a, tmp_from_shift_b;
+  bool!  add_sub, nib_first, nib_last;
 
-  bool! wr_m_r;     bool? wr_m_a;
-  bool! wr_tmp_r;   bool? wr_tmp_a;
-  bool! rot_acc_r;  bool? rot_acc_a;
-  bool! rot_a_r;    bool? rot_a_a;
-  bool! rot_b_r;    bool? rot_b_a;
-  bool! cap_emit_r; bool? cap_emit_a
+  a1of1! wr_mode, wr_tmp, rot_acc, rot_a, rot_b, cap_emit
 )
 {
-  // Opcode decode (4-inv op_r delay lets OP.d settle first)
-  bool _op0, _op1, _op2, is_pre, is_mac, is_emit, p10, m0;
-  INVX1  io0(op_d[0], _op0);
-  INVX1  io1(op_d[1], _op1);
-  INVX1  io2(op_d[2], _op2);
-  AND2X1 upre(_op2, _op1, is_pre);
-  AND2X1 um0(_op2, op_d[1], m0);
-  AND2X1 umac(m0, _op0, is_mac);
-  AND2X1 up10(op_d[1], op_d[0], p10);
-  OR2X1  uemit(op_d[2], p10, is_emit);
+  // Wrap raw external IN/OUT handshake wires as a1of1 channels for clean wiring.
+  a1of1 in_hs, out_hs;
+  in_hs.r = in_r;    in_a     = in_hs.a;
+  out_r   = out_hs.r; out_hs.a = out_a;
 
-  bool op_r_d, pre_r, pre_a, mac_r, mac_a, emit_r, emit_a, op_a01;
-  delay_inv<2> u_opdel(op_r, op_r_d);
-  AND2X1 gd0(op_r_d, is_pre,  pre_r);
-  AND2X1 gd1(op_r_d, is_mac,  mac_r);
-  AND2X1 gd2(op_r_d, is_emit, emit_r);
-  OR2X1  go0(pre_a, mac_a, op_a01);
-  OR2X1  go1(op_a01, emit_a, op_a);
+  // -----------------------------------------------------------------------
+  // Section 1: Opcode Decode (4-inv delay on op_r lets op_d settle first)
+  // -----------------------------------------------------------------------
+  bool n_op0, n_op1, n_op2, is_op3, is_preload, is_mac, is_emit, op_r_delayed;
+  a1of1 cmd_preload, cmd_mac, cmd_emit;
 
-  // Counters
-  bool ni[3], ni_zero, ni_last, ni_lim4, c3_r, c3_a;
-  cnt3_step u_cnt3(_rst, ni_lim4, c3_r, c3_a, ni, ni_zero, ni_last);
+  INVX1  inv_op0(op_d[0], n_op0);
+  INVX1  inv_op1(op_d[1], n_op1);
+  INVX1  inv_op2(op_d[2], n_op2);
+  AND2X1 dec_pre (n_op2, n_op1, is_preload);          // OP = 0 or 1
+  and3   dec_mac (n_op2, op_d[1], n_op0, is_mac);     // OP = 2
+  AND2X1 dec_op3 (op_d[1], op_d[0], is_op3);
+  OR2X1  dec_emit(op_d[2], is_op3, is_emit);          // OP = 3 or 4
 
-  bool si_15, si_zero, si_lim3, c4_r, c4_a;
-  cnt4_step u_cnt4(_rst, si_lim3, c4_r, c4_a, si_15, si_zero);
+  delay_inv<2> op_setup_delay(op_r, op_r_delayed);
+  AND2X1 go_pre (op_r_delayed, is_preload, cmd_preload.r);
+  AND2X1 go_mac (op_r_delayed, is_mac,     cmd_mac.r);
+  AND2X1 go_emit(op_r_delayed, is_emit,    cmd_emit.r);
+  or3    merge_op_ack(cmd_preload.a, cmd_mac.a, cmd_emit.a, op_a);
 
-  bool _ni0, _ni1, _ni2, ni_lt3, ni_eq2, ni_eq7, ni_lt4, n01, ni_pre_in, _ni_pre_in;
-  INVX1   in0(ni[0], _ni0); INVX1 in1(ni[1], _ni1); INVX1 in2(ni[2], _ni2);
-  ni_lt4 = _ni2;
-  NAND2X1 un01(ni[0], ni[1], n01);
-  AND2X1  ult3(_ni2, n01, ni_lt3);
-  bool e2a, e7a;
-  AND2X1  ue2a(_ni2, ni[1], e2a);  AND2X1 ue2(e2a, _ni0, ni_eq2);
-  AND2X1  ue7a(ni[2], ni[1], e7a); AND2X1 ue7(e7a, ni[0], ni_eq7);
-  NOR2X1  upin(ni_lt3, ni_eq7, ni_pre_in);
-  INVX1   inpin(ni_pre_in, _ni_pre_in);
+  // -----------------------------------------------------------------------
+  // Section 2: Counters & Nibble Position Flags
+  // -----------------------------------------------------------------------
+  bool  nib[3], nib_is_zero, nib_is_last, nib_count_to_4;
+  a1of1 inc_nib;
+  cnt3_step nib_counter(nReset, nib_count_to_4, inc_nib, nib, nib_is_zero, nib_is_last);
 
-  // PRELOAD: wr_m ; load A ; [if M: 3x shift A] ; copy A -> ACC
-  bool pre_load_r, pre_load_a, pre_sh3_r, pre_sh3_a, pre_copy_r, pre_copy_a;
-  seq4 u_pre_seq(_rst, pre_r, pre_a,
-                 wr_m_r, wr_m_a, pre_load_r, pre_load_a,
-                 pre_sh3_r, pre_sh3_a, pre_copy_r, pre_copy_a);
+  bool  outer_is_15, outer_is_zero, outer_count_to_3;
+  a1of1 inc_outer;
+  cnt4_step outer_counter(nReset, outer_count_to_3, inc_outer, outer_is_15, outer_is_zero);
 
-  bool sh3_go_r, sh3_go_a, sh3_skip_r, sh3_skip_a;
-  bool sh3_br, sh3_ba, sh3_sha_r, sh3_sha_a, sh3_c4r, sh3_c4a;
-  cond_br      u_c_sh3  (pre_sh3_r, pre_sh3_a, mode_q, sh3_go_r, sh3_go_a, sh3_skip_r, sh3_skip_a);
-  delay_inv<1> u_sh3_nop(sh3_skip_r, sh3_skip_a);
-  loop_do      u_l_sh3  (_rst, sh3_go_r, sh3_go_a, si_zero, sh3_br, sh3_ba);
-  seq2         u_s_sh3  (_rst, sh3_br, sh3_ba, sh3_sha_r, sh3_sha_a, sh3_c4r, sh3_c4a);
+  // Nibble index flags (nib = 0..7):
+  //   nib_is_0_to_3 : nib in {0..3}  (MAC load-A input nibbles)
+  //   nib_is_0_to_2 : nib in {0..2}  (PRELOAD low constants: 0x0, 0x0, 0x8)
+  //   nib_is_2      : nib == 2       (PRELOAD +2048 rounding nibble 0x8)
+  //   nib_is_3_to_6 : nib in {3..6}  (PRELOAD 16-bit input nibbles)
+  bool n_nib0, n_nib1, n_nib2, nib_not_3_or_7;
+  bool nib_is_0_to_3, nib_is_0_to_2, nib_is_2, nib_is_3_to_6, nib_not_3_to_6;
+  INVX1   inv_n0(nib[0], n_nib0);
+  INVX1   inv_n1(nib[1], n_nib1);
+  INVX1   inv_n2(nib[2], n_nib2);
+  nib_is_0_to_3 = n_nib2;
+  NAND2X1 chk_not_3_7(nib[0], nib[1], nib_not_3_or_7);
+  AND2X1  chk_0_to_2 (n_nib2, nib_not_3_or_7, nib_is_0_to_2);
+  and3    chk_is_2   (n_nib2, nib[1], n_nib0, nib_is_2);
+  NOR2X1  chk_3_to_6 (nib_is_0_to_2, nib_is_last, nib_is_3_to_6);
+  INVX1   inv_3_to_6 (nib_is_3_to_6, nib_not_3_to_6);
 
-  // MAC: load A ; load B ; 16x (if b_lsb: add ; shift A ; shift B ; cnt4)
-  bool mac_load_a_r, mac_load_a_a, mac_load_b_r, mac_load_b_a, mac_loop_r, mac_loop_a;
-  seq3 u_mac_seq(_rst, mac_r, mac_a,
-                 mac_load_a_r, mac_load_a_a, mac_load_b_r, mac_load_b_a, mac_loop_r, mac_loop_a);
+  // -----------------------------------------------------------------------
+  // Section 3: The 3 Opcode Programs (PRELOAD, MAC, EMIT)
+  // -----------------------------------------------------------------------
 
-  bool ml_br, ml_ba, ml_add_r, ml_add_a, ml_sha_r, ml_sha_a, shb_r, shb_a, ml_c4r, ml_c4a;
-  bool add_r, add_a, ml_nop_r, ml_nop_a;
-  loop_do      u_l_mac  (_rst, mac_loop_r, mac_loop_a, si_zero, ml_br, ml_ba);
-  seq4         u_s_mac  (_rst, ml_br, ml_ba,
-                         ml_add_r, ml_add_a, ml_sha_r, ml_sha_a, shb_r, shb_a, ml_c4r, ml_c4a);
-  cond_br      u_c_add  (ml_add_r, ml_add_a, b_lsb, add_r, add_a, ml_nop_r, ml_nop_a);
-  delay_inv<1> u_add_nop(ml_nop_r, ml_nop_a);
+  // PRELOAD (OP=0 or 1):
+  //   1. Latch mode bit M = OP.d[0]
+  //   2. Load A = (IN << 12) + 2048  (8 nibbles)
+  //   3. If M=1, shift A left 3 times (3x: shift_a ; outer_counter++)
+  //   4. Copy A -> ACC               (8 nibbles)
+  a1of1 pre_load_a, pre_shift3, pre_copy_acc;
+  seq4  preload_seq(nReset, cmd_preload, wr_mode, pre_load_a, pre_shift3, pre_copy_acc);
 
-  // EMIT: cap_emit ; send 4 nibbles ; restore 4 nibbles
-  bool emit_send_r, emit_send_a, emit_rest_r, emit_rest_a;
-  seq3 u_em_seq(_rst, emit_r, emit_a,
-                cap_emit_r, cap_emit_a, emit_send_r, emit_send_a, emit_rest_r, emit_rest_a);
+  a1of1   sh3_run, sh3_skip, sh3_body, sh3_shift_a, sh3_inc4;
+  cond_br sh3_if_m1(pre_shift3, mode_q, sh3_run, sh3_skip);
+  nop_ack sh3_nop  (sh3_skip);
+  loop_do sh3_loop (nReset, sh3_run, outer_is_zero, sh3_body);
+  seq2    sh3_step (nReset, sh3_body, sh3_shift_a, sh3_inc4);
 
-  bool sha_r, sha_a;
-  call2 u_call_sha(_rst, sh3_sha_r, sh3_sha_a, ml_sha_r, ml_sha_a, sha_r, sha_a);
-  call2 u_call_c4 (_rst, sh3_c4r,   sh3_c4a,   ml_c4r,   ml_c4a,   c4_r,  c4_a);
+  // MAC (OP=2):
+  //   1. Load A = sign_extend(IN)    (8 nibbles)
+  //   2. Load B = IN                 (4 nibbles)
+  //   3. Repeat 16 times:
+  //        if (B[0] == 1) ACC = ACC +/- A   (subtract on bit 15)
+  //        A = A << 1 ; B = B >>> 1 ; outer_counter++
+  a1of1 mac_load_a, mac_load_b, mac_loop_hs;
+  seq3  mac_seq(nReset, cmd_mac, mac_load_a, mac_load_b, mac_loop_hs);
 
-  // Shared nibble-loop engine (all 9 nibble ops share 1 loop_do + seq4 + cnt3)
-  bool nb_req[9], nb_ack[9], nb_r, nb_a;
-  nb_req[0] = pre_load_r;   pre_load_a   = nb_ack[0];
-  nb_req[1] = pre_copy_r;   pre_copy_a   = nb_ack[1];
-  nb_req[2] = mac_load_a_r; mac_load_a_a = nb_ack[2];
-  nb_req[3] = mac_load_b_r; mac_load_b_a = nb_ack[3];
-  nb_req[4] = add_r;        add_a        = nb_ack[4];
-  nb_req[5] = sha_r;        sha_a        = nb_ack[5];
-  nb_req[6] = shb_r;        shb_a        = nb_ack[6];
-  nb_req[7] = emit_send_r;  emit_send_a  = nb_ack[7];
-  nb_req[8] = emit_rest_r;  emit_rest_a  = nb_ack[8];
-  call9 u_nb_call(_rst, nb_req, nb_ack, nb_r, nb_a);
+  a1of1   mac_body, mac_maybe_add, mac_add, mac_skip_add, mac_shift_a, mac_shift_b, mac_inc4;
+  loop_do mac_loop  (nReset, mac_loop_hs, outer_is_zero, mac_body);
+  seq4    mac_step  (nReset, mac_body, mac_maybe_add, mac_shift_a, mac_shift_b, mac_inc4);
+  cond_br mac_if_lsb(mac_maybe_add, b_lsb, mac_add, mac_skip_add);
+  nop_ack mac_nop   (mac_skip_add);
 
-  bool nb_br, nb_ba, step1_r, step1_a, step2_r, step2_a, step3_r, step3_a;
-  loop_do u_nb_loop(_rst, nb_r, nb_a, ni_zero, nb_br, nb_ba);
-  seq4    u_nb_seq (_rst, nb_br, nb_ba, step1_r, step1_a, step2_r, step2_a, step3_r, step3_a, c3_r, c3_a);
+  // EMIT (OP=3 linear, OP=4 ReLU):
+  //   1. Snapshot overflow and sign flags
+  //   2. Send 4 output nibbles on OUT (rotates ACC 4 times)
+  //   3. Rotate ACC 4 more times so ACC returns to its original alignment
+  a1of1 emit_send, emit_restore;
+  seq3  emit_seq(nReset, cmd_emit, cap_emit, emit_send, emit_restore);
 
-  bool do_tmp0, do_tmp, do_racc0, do_racc1, do_racc;
-  OR2X1 udt0(add_r,       sha_r,       do_tmp0);
-  OR2X1 udt1(do_tmp0,     shb_r,       do_tmp);
-  OR2X1 udr0(pre_copy_r,  add_r,       do_racc0);
-  OR2X1 udr1(emit_send_r, emit_rest_r, do_racc1);
-  OR2X1 udr2(do_racc0,    do_racc1,    do_racc);
+  // PRELOAD and MAC share shift_a and the 4-bit outer counter.
+  a1of1 shift_a;
+  call2 share_shift_a(nReset, sh3_shift_a, mac_shift_a, shift_a);
+  call2 share_cnt4   (nReset, sh3_inc4,    mac_inc4,    inc_outer);
 
-  bool pre_in_en, pre_con_en, la_in_en, la_sx_en;
-  AND2X1 upli(pre_load_r,   ni_pre_in,  pre_in_en);
-  AND2X1 uplc(pre_load_r,   _ni_pre_in, pre_con_en);
-  AND2X1 ulai(mac_load_a_r, ni_lt4,     la_in_en);
-  AND2X1 ulas(mac_load_a_r, ni[2],      la_sx_en);
+  // -----------------------------------------------------------------------
+  // Section 4: Shared Nibble-Loop Engine (reused by all 9 nibble operations)
+  // -----------------------------------------------------------------------
+  a1of1 nb_req[9], nb_run, nb_body, step1, step2, step3;
+  nb_req[0] = pre_load_a;
+  nb_req[1] = pre_copy_acc;
+  nb_req[2] = mac_load_a;
+  nb_req[3] = mac_load_b;
+  nb_req[4] = mac_add;
+  nb_req[5] = shift_a;
+  nb_req[6] = mac_shift_b;
+  nb_req[7] = emit_send;
+  nb_req[8] = emit_restore;
 
-  bool a7_in, a7_con, a7_rot, do_recv, do_ra0, do_ra;
-  OR2X1 ua7i(pre_in_en,  la_in_en,     a7_in);
-  OR2X1 ua7c(pre_con_en, la_sx_en,     a7_con);
-  a7_rot = do_racc0;
-  OR2X1 udrc(a7_in,      mac_load_b_r, do_recv);
-  OR2X1 udra0(a7_con,    a7_rot,       do_ra0);
-  OR2X1 udra1(do_ra0,    sha_r,        do_ra);
+  call9   nb_mux (nReset, nb_req, nb_run);
+  loop_do nb_loop(nReset, nb_run, nib_is_zero, nb_body);
+  seq4    nb_step(nReset, nb_body, step1, step2, step3, inc_nib);
 
-  // Step 1: wr_tmp | send OUT | skip
-  bool s1_else_r, s1_else_a, s1_nop_r, s1_nop_a;
-  cond_br      u_s1_tmp(step1_r,   step1_a,   do_tmp,      wr_tmp_r, wr_tmp_a, s1_else_r, s1_else_a);
-  cond_br      u_s1_out(s1_else_r, s1_else_a, emit_send_r, out_r,    out_a,    s1_nop_r,  s1_nop_a);
-  delay_inv<1> u_s1_nop(s1_nop_r,  s1_nop_a);
+  // Active-operation flags (at most one of these 9 wires is 1 at any time).
+  bool op_pre_load, op_pre_copy, op_load_a, op_load_b;
+  bool op_add, op_shift_a, op_shift_b, op_emit_out, op_emit_rst;
+  op_pre_load = pre_load_a.r;
+  op_pre_copy = pre_copy_acc.r;
+  op_load_a   = mac_load_a.r;
+  op_load_b   = mac_load_b.r;
+  op_add      = mac_add.r;
+  op_shift_a  = shift_a.r;
+  op_shift_b  = mac_shift_b.r;
+  op_emit_out = emit_send.r;
+  op_emit_rst = emit_restore.r;
 
-  // Step 2: rot_acc | skip
-  bool s2_nop_r, s2_nop_a;
-  cond_br      u_s2_racc(step2_r, step2_a, do_racc, rot_acc_r, rot_acc_a, s2_nop_r, s2_nop_a);
-  delay_inv<1> u_s2_nop (s2_nop_r, s2_nop_a);
+  // Decide which of Steps 1, 2, 3 are needed for the active nibble operation.
+  bool do_wr_tmp, do_rot_acc, do_recv_in, do_rot_a_direct;
+  bool pre_reads_in, pre_uses_const, load_a_reads_in, load_a_signext;
 
-  // Step 3: recv IN -> rot_a/b | rot_a | rot_b | skip
-  bool recv_r, recv_a, recv_act_r, recv_act_a;
-  bool s3_else1_r, s3_else1_a, s3_else2_r, s3_else2_a, s3_nop_r, s3_nop_a;
-  bool ra_in_r, ra_in_a, ra_dir_r, ra_dir_a, rb_in_r, rb_in_a, rb_dir_r, rb_dir_a;
+  or4 use_4_nibbles(op_load_b, op_shift_b, op_emit_out, op_emit_rst, nib_count_to_4);
+  or3 need_wr_tmp  (op_add, op_shift_a, op_shift_b, do_wr_tmp);
+  or4 need_rot_acc (op_pre_copy, op_add, op_emit_out, op_emit_rst, do_rot_acc);
 
-  cond_br      u_s3_rcv(step3_r,    step3_a,    do_recv,      recv_r,   recv_a,   s3_else1_r, s3_else1_a);
-  recv_step    u_recv  (_rst, recv_r, recv_a,   in_r, in_a,   recv_act_r, recv_act_a);
-  cond_br      u_rcv_ab(recv_act_r, recv_act_a, mac_load_b_r, rb_in_r,  rb_in_a,  ra_in_r,    ra_in_a);
+  AND2X1 g_pre_in   (op_pre_load, nib_is_3_to_6,  pre_reads_in);
+  AND2X1 g_pre_const(op_pre_load, nib_not_3_to_6, pre_uses_const);
+  AND2X1 g_la_in    (op_load_a,   nib_is_0_to_3,  load_a_reads_in);
+  AND2X1 g_la_sext  (op_load_a,   nib[2],         load_a_signext);
 
-  cond_br      u_s3_ra (s3_else1_r, s3_else1_a, do_ra,        ra_dir_r, ra_dir_a, s3_else2_r, s3_else2_a);
-  cond_br      u_s3_rb (s3_else2_r, s3_else2_a, shb_r,        rb_dir_r, rb_dir_a, s3_nop_r,   s3_nop_a);
-  delay_inv<1> u_s3_nop(s3_nop_r,   s3_nop_a);
+  OR2X1  g_a_in   (pre_reads_in,   load_a_reads_in, a_from_in);
+  OR2X1  g_a_const(pre_uses_const, load_a_signext,  a_from_const);
+  OR2X1  g_a_sav  (op_pre_copy,    op_add,          a_from_sav);
 
-  call2 u_call_ra(_rst, ra_in_r, ra_in_a, ra_dir_r, ra_dir_a, rot_a_r, rot_a_a);
-  call2 u_call_rb(_rst, rb_in_r, rb_in_a, rb_dir_r, rb_dir_a, rot_b_r, rot_b_a);
+  OR2X1  g_do_recv(a_from_in, op_load_b, do_recv_in);
+  or3    g_do_ra  (a_from_const, a_from_sav, op_shift_a, do_rot_a_direct);
 
-  // Datapath select lines
-  bool lim4_a;
-  OR2X1 ul4a(mac_load_b_r, shb_r, lim4_a);
-  OR2X1 ul4c(lim4_a, do_racc1, ni_lim4);
+  // Step 1: compute TMP, OR send OUT nibble, OR skip.
+  a1of1   s1_else, s1_skip;
+  cond_br s1_if_tmp(step1,   do_wr_tmp,   wr_tmp, s1_else);
+  cond_br s1_if_out(s1_else, op_emit_out, out_hs, s1_skip);
+  nop_ack s1_nop   (s1_skip);
 
-  si_lim3   = sh3_go_r;
-  acc7_s0   = emit_r;
-  acc7_s1   = pre_copy_r;
-  OR2X1 ua7s0(a7_in,  a7_rot, a7_s0);
-  OR2X1 ua7s1(a7_con, a7_rot, a7_s1);
+  // Step 2: rotate ACC, OR skip.
+  a1of1   s2_skip;
+  cond_br s2_if_acc(step2, do_rot_acc, rot_acc, s2_skip);
+  nop_ack s2_nop   (s2_skip);
 
-  pre_c0    = ni_eq2;
-  OR2X1 upc1(la_sx_en, ni_eq7, pre_c1);
+  // Step 3: receive IN -> rotate A/B, OR rotate A directly, OR rotate B directly, OR skip.
+  a1of1   s3_recv, s3_recv_act, s3_else1, s3_else2, s3_skip;
+  a1of1   ra_from_in, ra_direct, rb_from_in, rb_direct;
 
-  b3_sel_in  = mac_load_b_r;
-  tmp_s0     = sha_r;
-  tmp_s1     = shb_r;
-  add_sub    = si_15;
-  cy_init    = ni_zero;
-  sh_init    = ni_zero;
-  b_last_nib = ni_last;
-  emit_last  = ni_last;
+  cond_br   s3_if_recv (step3,       do_recv_in,      s3_recv,    s3_else1);
+  recv_step recv_in_nib(nReset,      s3_recv, in_hs,  s3_recv_act);
+  cond_br   recv_pick  (s3_recv_act, op_load_b,       rb_from_in, ra_from_in);
+
+  cond_br   s3_if_ra(s3_else1, do_rot_a_direct, ra_direct, s3_else2);
+  cond_br   s3_if_rb(s3_else2, op_shift_b,      rb_direct, s3_skip);
+  nop_ack   s3_nop  (s3_skip);
+
+  call2 share_rot_a(nReset, ra_from_in, ra_direct, rot_a);
+  call2 share_rot_b(nReset, rb_from_in, rb_direct, rot_b);
+
+  // -----------------------------------------------------------------------
+  // Section 5: Datapath Select Outputs
+  // -----------------------------------------------------------------------
+  outer_count_to_3 = sh3_run.r;
+  acc_from_sav     = cmd_emit.r;
+  acc_from_a0      = op_pre_copy;
+  const_is_round   = nib_is_2;
+  OR2X1 g_signext(load_a_signext, nib_is_last, const_is_signext);
+  b_from_in        = op_load_b;
+  tmp_from_shift_a = op_shift_a;
+  tmp_from_shift_b = op_shift_b;
+  add_sub          = outer_is_15;
+  nib_first        = nib_is_zero;
+  nib_last         = nib_is_last;
 }
