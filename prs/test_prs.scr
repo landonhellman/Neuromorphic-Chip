@@ -9,7 +9,7 @@ mode run
 cycle
 status X
 
-# Phase 2: Release Reset and run all 21 full-chip checks
+# Phase 2: Release Reset and run all 22 full-chip checks
 set Reset 0
 cycle
 status X

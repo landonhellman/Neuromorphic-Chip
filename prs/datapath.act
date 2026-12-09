@@ -24,45 +24,37 @@ export defproc ring4 (bool? clk[4], d_in[4];
   latch4 n3(clk[3], d_in, q3);
 }
 
-// EMIT output stage: detects 16-bit signed overflow, saturates, and applies optional ReLU.
+// EMIT output stage: detects 16-bit Q12 signed overflow, saturates, and applies optional ReLU.
 export defproc emit_unit (
-  bool?  nReset, mode, relu_en, nib_last;
+  bool?  nReset, relu_en, nib_last;
   a1of1? cap_emit;
-  bool?  acc3[4], acc4[4], acc6[4], acc7[4];
+  bool?  acc3[4], acc6[4], acc7[4];
   bool!  out_d[4]
 )
 {
-  // Overflow check while ACC is aligned:
-  //   mode=0 (ACC >> 12): overflow if any of bits 27..30 differs from sign bit 31 (acc7[3]).
-  //   mode=1 (ACC >> 15): overflow if bit 30 (acc7[2]) differs from sign bit 31 (acc7[3]).
-  bool diff27, diff28, diff29, diff30, ovf_q12, ovf_now;
-  xor_1  chk27(acc6[3], acc7[3], diff27);
-  xor_1  chk28(acc7[0], acc7[3], diff28);
-  xor_1  chk29(acc7[1], acc7[3], diff29);
-  xor_1  chk30(acc7[2], acc7[3], diff30);
-  or4    any_q12(diff27, diff28, diff29, diff30, ovf_q12);
-  mux2_1 pick_ovf(ovf_q12, diff30, mode, ovf_now);
+  // Overflow if any of bits 27..30 differs from sign bit 31 (acc7[3]).
+  bool diff27, diff28, diff29, diff30, ovf_now;
+  xor_1 chk27(acc6[3], acc7[3], diff27);
+  xor_1 chk28(acc7[0], acc7[3], diff28);
+  xor_1 chk29(acc7[1], acc7[3], diff29);
+  xor_1 chk30(acc7[2], acc7[3], diff30);
+  or4   chk_ovf(diff27, diff28, diff29, diff30, ovf_now);
 
   // Snapshot overflow and ACC sign before EMIT starts rotating ACC.
   bool cap_clk, ovf_saved, sign_saved, n_sign, n_kill;
   pulse_ack cap_pulse(nReset, cap_emit, cap_clk);
-  latch1    reg_ovf (cap_clk, ovf_now, ovf_saved);
-  latch1    reg_sign(cap_clk, acc7[3], sign_saved);
-  INVX1     inv_sign(sign_saved, n_sign);
+  latch1    reg_ovf  (cap_clk, ovf_now, ovf_saved);
+  latch1    reg_sign (cap_clk, acc7[3], sign_saved);
+  INVX1     inv_sign (sign_saved, n_sign);
 
   // ReLU zeros out the output whenever relu_en=1 and the saved sign is negative.
   NAND2X1 relu_mask(relu_en, sign_saved, n_kill);
 
-  // Extract raw 4-bit nibble: bits 12..15 (mode=0) or bits 15..18 (mode=1).
-  bool raw_m1[4], raw_nib[4];
-  raw_m1[0] = acc3[3]; raw_m1[1] = acc4[0]; raw_m1[2] = acc4[1]; raw_m1[3] = acc4[2];
-  mux2_4 pick_raw(acc3, raw_m1, mode, raw_nib);
-
-  // Saturation clamp: +32767 (0x7FFF -> 0xF, top nibble 0x7) or -32768 (0x8000 -> 0x0, top 0x8).
+  // Saturation clamp: +32767 (0x7FFF -> 0xF, top 0x7) or -32768 (0x8000 -> 0x0, top 0x8).
   bool sat_val[4], sat_nib[4];
   sat_val[0] = n_sign; sat_val[1] = n_sign; sat_val[2] = n_sign;
   mux2_1 pick_sat_msb(n_sign, sign_saved, nib_last, sat_val[3]);
-  mux2_4 pick_sat(raw_nib, sat_val, ovf_saved, sat_nib);
+  mux2_4 pick_sat    (acc3, sat_val, ovf_saved, sat_nib);
 
   // Apply ReLU mask to all 4 output bits.
   AND2X1 out_gate[4];
@@ -73,35 +65,28 @@ export defproc emit_unit (
 export defproc datapath (
   bool?  nReset;
   bool?  in_d[4];
-  bool?  mode_in;
   bool!  out_d[4];
 
-  bool?  acc_from_sav, acc_from_a0;
-  bool?  a_from_in, a_from_const, a_from_sav;
-  bool?  const_is_round, const_is_signext;
+  bool?  acc_from_in, acc_from_const, acc_round;
+  bool?  a_from_in,   a_from_se,      a_from_sav;
   bool?  b_from_in;
   bool?  tmp_from_shift_a, tmp_from_shift_b;
   bool?  add_sub, nib_first, nib_last, relu_en;
 
-  a1of1? wr_mode, wr_tmp, rot_acc, rot_a, rot_b, cap_emit;
+  a1of1? wr_tmp, rot_acc, rot_a, rot_b, cap_emit;
 
-  bool!  b_lsb, mode_q
+  bool!  b_lsb
 )
 {
-  // 1. Mode register M (0 = forward Q12 >> 12, 1 = weight update Q15 >> 15).
-  bool mode, mode_clk;
-  pulse_ack mode_pulse(nReset, wr_mode, mode_clk);
-  latch1    reg_mode  (mode_clk, mode_in, mode);
-  mode_q = mode;
-
-  // 2. Shared ring-shift pulse chain + per-ring enable gates (clutches).
+  // 1. Shared ring-shift pulse chain + per-ring enable gates (clutches).
   a1of1 rot8_req;
   bool  p_sav, p[8];
   call2       share_rot8(nReset, rot_acc, rot_a, rot8_req);
   pulse_rot48 rot_pulses(nReset, rot_b, rot8_req, p_sav, p);
 
-  bool acc_clk[8], a_clk[8], b_clk[4];
+  bool acc_clk[8], a_clk[8], b_clk[4], a_sav_clk;
   AND2X1 en_acc[8], en_a[8], en_b[4];
+  AND2X1 en_asav(p_sav, rot_a.r, a_sav_clk);
   (i : 8 :
     en_acc[i].A = p[i]; en_acc[i].B = rot_acc.r; en_acc[i].Y = acc_clk[i];
     en_a[i].A   = p[i]; en_a[i].B   = rot_a.r;   en_a[i].Y   = a_clk[i];
@@ -116,41 +101,49 @@ export defproc datapath (
   bool b0[4],   b1[4],   b2[4],   b3[4],   tmp[4];
   bool cy, cy_next, sh_cy, sh_next;
 
-  // 3. SAV latch: snapshots ACC0 or A0 before p[0] overwrites nibble 0.
-  bool sav_in[4], sav[4];
-  mux2_4 pick_sav(a0, acc0, rot_acc.r, sav_in);
-  latch4 reg_sav (p_sav, sav_in, sav);
+  // 2. A wrap-around save latch: snapshots A0 before p[0] overwrites it (keeps A intact during ACC += A).
+  bool a_sav[4];
+  latch4 reg_a_sav(a_sav_clk, a0, a_sav);
 
-  // 4. ACC 32-bit ring + carry register CY.
-  //    ACC7 input: tmp (default for add), sav (rotate in EMIT), or a0 (copy A -> ACC).
-  bool acc7_mid[4], acc7_next[4];
-  mux2_4 acc7_pick1(tmp,      sav, acc_from_sav, acc7_mid);
-  mux2_4 acc7_pick2(acc7_mid, a0,  acc_from_a0,  acc7_next);
+  // 3. ACC 32-bit ring + carry register CY.
+  //    PRELOAD constant nibble:
+  //      nib 0..1 -> 0x0  (bits 0..7 = 0)
+  //      nib 2    -> 0x8  (bit 11 = 1, adds +2048 for round-half-up)
+  //      nib 7    -> sign-extend acc7[3] into bits 28..31
+  bool acc_se_bit, acc_const[4];
+  AND2X1 make_acc_se(acc7[3],    nib_last,  acc_se_bit);
+  acc_const[0] = acc_se_bit;
+  acc_const[1] = acc_se_bit;
+  acc_const[2] = acc_se_bit;
+  OR2X1  make_acc_b3(acc_se_bit, acc_round, acc_const[3]);
+
+  //    ACC7 input: tmp (default for add/emit), overridden by in_d or acc_const during PRELOAD.
+  bool acc7_m0[4], acc7_next[4];
+  mux2_4 acc7_pick1(tmp,     in_d,      acc_from_in,    acc7_m0);
+  mux2_4 acc7_pick2(acc7_m0, acc_const, acc_from_const, acc7_next);
   ring8  ring_acc  (acc_clk, acc7_next, acc0, acc1, acc2, acc3, acc4, acc5, acc6, acc7);
   latch1 reg_cy    (acc_clk[7], cy_next, cy);
 
-  // 5. A 32-bit ring + shift-carry register SH_CY.
-  //    Constant nibble: 0x0 normally, 0x8 if const_is_round (+2048), or sign-ext of a7[3].
-  bool se_bit, pre_const[4];
-  AND2X1 make_se_lo(a7[3], const_is_signext, se_bit);
-  pre_const[0] = se_bit; pre_const[1] = se_bit; pre_const[2] = se_bit;
-  mux2_1 make_se_hi(const_is_round, a7[3], const_is_signext, pre_const[3]);
+  // 4. A 32-bit ring + shift-carry register SH_CY.
+  //    Sign-extension nibble for MAC load A (nibbles 4..7): copy sign bit a7[3].
+  bool a_se[4];
+  a_se[0] = a7[3]; a_se[1] = a7[3]; a_se[2] = a7[3]; a_se[3] = a7[3];
 
-  //    A7 input: tmp (default for shift A), overridden by in_d, pre_const, or sav.
+  //    A7 input: tmp (default for shift A), overridden by in_d, a_se, or a_sav.
   bool a7_m0[4], a7_m1[4], a7_next[4];
-  mux2_4 a7_pick1(tmp,   in_d,      a_from_in,    a7_m0);
-  mux2_4 a7_pick2(a7_m0, pre_const, a_from_const, a7_m1);
-  mux2_4 a7_pick3(a7_m1, sav,       a_from_sav,   a7_next);
+  mux2_4 a7_pick1(tmp,   in_d,  a_from_in,  a7_m0);
+  mux2_4 a7_pick2(a7_m0, a_se,  a_from_se,  a7_m1);
+  mux2_4 a7_pick3(a7_m1, a_sav, a_from_sav, a7_next);
   ring8  ring_a  (a_clk, a7_next, a0, a1, a2, a3, a4, a5, a6, a7);
   latch1 reg_shcy(a_clk[7], sh_next, sh_cy);
 
-  // 6. B 16-bit ring (B3 takes in_d when loading B, else tmp when shifting B right).
+  // 5. B 16-bit ring (B3 takes in_d when loading B, else tmp when shifting B right).
   bool b3_next[4];
   mux2_4 b3_pick(tmp, in_d, b_from_in, b3_next);
   ring4  ring_b (b_clk, b3_next, b0, b1, b2, b3);
   b_lsb = b0[0];
 
-  // 7. 4-bit adder/subtractor, 1-bit shifters, and TMP latch (with 24-inv ALU delay).
+  // 6. 4-bit adder/subtractor, 1-bit shifters, and TMP latch (with 28-inv ALU delay).
   bool add_cin, add_sum[4], add_cout;
   mux2_1   pick_cin(cy, add_sub, nib_first, add_cin);
   add4_sub alu4    (acc0, a0, add_sub, add_cin, add_sum, add_cout);
@@ -172,19 +165,19 @@ export defproc datapath (
   b_shift_right[2] = b0[3];
   b_shift_right[3] = b_sh_in;
 
-  //    Select TMP input, wait 24 inverters for adder ripple, then latch TMP, cy_next, sh_next.
+  //    Select TMP input, wait 28 inverters for adder ripple, then latch TMP, cy_next, sh_next.
   bool  tmp_mid[4], tmp_next[4], tmp_clk;
   a1of1 wr_tmp_delayed;
   mux2_4        tmp_pick1(add_sum, a_shift_left,  tmp_from_shift_a, tmp_mid);
   mux2_4        tmp_pick2(tmp_mid, b_shift_right, tmp_from_shift_b, tmp_next);
-  delay_inv<12> alu_delay(wr_tmp.r, wr_tmp_delayed.r);
+  delay_inv<14> alu_delay(wr_tmp.r, wr_tmp_delayed.r);
   wr_tmp.a = wr_tmp_delayed.a;
   pulse_ack     tmp_pulse(nReset, wr_tmp_delayed, tmp_clk);
   latch4        reg_tmp  (tmp_clk, tmp_next, tmp);
   latch1        reg_cyt  (tmp_clk, add_cout, cy_next);
   latch1        reg_sht  (tmp_clk, a0[3],    sh_next);
 
-  // 8. EMIT overflow detection, 16-bit saturation, and optional ReLU.
-  emit_unit emit_out(nReset, mode, relu_en, nib_last, cap_emit,
-                     acc3, acc4, acc6, acc7, out_d);
+  // 7. EMIT overflow detection, 16-bit saturation, and optional ReLU.
+  emit_unit emit_out(nReset, relu_en, nib_last, cap_emit,
+                     acc3, acc6, acc7, out_d);
 }
