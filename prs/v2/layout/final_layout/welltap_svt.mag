@@ -1,0 +1,18 @@
+magic
+tech scmos
+timestamp 1796848890
+<< metal1 >>
+rect 8 33 11 36
+rect 8 9 11 12
+<< labels >>
+rlabel metal1 s 8 33 11 36 6 Vdd
+port 1 nsew power input
+rlabel metal1 s 8 9 11 12 6 GND
+port 2 nsew ground input
+<< properties >>
+string LEFsite CoreSite
+string LEFclass CORE WELLTAP
+string FIXED_BBOX 0 0 16 45
+string LEFsymmetry X Y
+string LEFview TRUE
+<< end >>

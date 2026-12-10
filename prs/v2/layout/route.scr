@@ -1,0 +1,53 @@
+# =========================================================================
+# Part 1: Placement, Power Routing, and Global Routing for backprop_core
+# Run from: /share/finalproject/Neuromorphic-Chip/prs/v2
+# Command:  mkdir -p layout/init_rect layout/final_rect
+#           interact -Tg180 < layout/route.scr
+# =========================================================================
+
+# 1. Folders for standard-cell geometry (.rect files)
+conf:set_string "lefdef.rect_inpath"     "mag"
+conf:set_string "lefdef.rect_outinitdir" "layout/init_rect"
+conf:set_string "lefdef.rect_outdir"     "layout/final_rect"
+
+# 2. Read the ACT design and compile production rules into standard cells
+act:read "backprop_core.act"
+act:merge "cells.act"
+act:expand
+act:top "backprop_core"
+ckt:cell-map
+ckt:map
+
+# 3. Create the physical database (PhyDB) and size the core floorplan box
+load-scm "phydb.scm"
+define density 0.54
+define area (* 1.05 (/ 1 density))
+phydb:create area 1.0 "layout/output.lef"
+act:layout:rect
+
+# 4. Placement (Dali): arrange all 1,155 cells in rows and place the 17 I/O pins
+dali:init 3
+dali:place-design density
+dali:place-io "m1"
+dali:export-phydb
+dali:close
+
+# 5. Power & Ground Routing (pwroute): draw Vdd/GND stripes and row rails
+pwroute:init 0
+pwroute:set_reinforcement 0
+pwroute:run
+pwroute:export-phydb
+pwroute:close
+
+# Save the power-routed checkpoint plus well/implant blocks for Magic
+phydb:write-def "layout/power.def"
+phydb:write-aux-rect "layout/output"
+phydb:update-lef "layout/output"
+
+# 6. Global Routing (sproute): plan rough corridors for all signal wires
+sproute:init 0
+sproute:run
+sproute:close
+phydb:write-guide "layout/output.guide"
+phydb:write-def "layout/output.def"
+exit

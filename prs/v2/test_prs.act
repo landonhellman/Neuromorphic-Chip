@@ -1,0 +1,225 @@
+import globals;
+import std::channel;
+import "backprop_core.act";
+
+open std::channel;
+
+// CHP-to-pin bridge: sends a 2-bit opcode over the 4-phase OP channel.
+defproc bd_send_op (chan?(int<2>) C; bool! r; bool? a; bool! d[2])
+{
+  int<2> op;
+  chp {
+    r-; (; i : 2 : d[i]-); [~Reset];
+    *[
+      C?op;
+      (; i : 2 : [ ((op >> i) & 1) = 1 -> d[i]+ [] else -> d[i]- ]);
+      r+; [a]; r-; [~a]
+    ]
+  }
+}
+
+// CHP-to-pin bridge: splits a 16-bit word into 4 little-endian nibbles on IN.
+defproc bd_send16 (chan?(int<16>) C; bool! r; bool? a; bool! d[4])
+{
+  int<16> word;
+  int<4>  nib;
+  chp {
+    r-; (; i : 4 : d[i]-); [~Reset];
+    *[
+      C?word;
+      (; k : 4 :
+        nib := (word >> (4*k)) & 0xF;
+        (; i : 4 : [ ((nib >> i) & 1) = 1 -> d[i]+ [] else -> d[i]- ]);
+        r+; [a]; r-; [~a]
+      )
+    ]
+  }
+}
+
+// Pin-to-CHP bridge: collects 4 little-endian nibbles from OUT into a 16-bit word.
+defproc bd_recv16 (bool? r; bool! a; bool? d[4]; chan!(int<16>) C)
+{
+  int<16> word;
+  chp {
+    a-; [~Reset];
+    *[
+      word := 0;
+      (; k : 4 :
+        [r];
+        (; i : 4 : [ d[i] -> word := word | (1 << (4*k + i)) [] else -> skip ]);
+        a+; [~r]; a-
+      );
+      C!word
+    ]
+  }
+}
+
+// Full-chip PRS testbench (22 bit-exact Q4.12 checks with +2048 rounding; 1.0 = 4096).
+defproc test_prs ()
+{
+  pint OP_PRELOAD   = 0;   // ACC = (signed16(IN) << 12) + 2048  (round-half-up)
+  pint OP_MAC       = 1;   // ACC += signed16(A) * signed16(B)
+  pint OP_EMIT      = 2;   // OUT = saturate(ACC >> 12)
+  pint OP_EMIT_RELU = 3;   // OUT = max(0, saturate(ACC >> 12))
+
+  chan(int<2>)  OP_C;
+  chan(int<16>) WR, RD;
+  bd<2> OP;
+  bd<4> IN, OUT;
+
+  bd_send_op    s_op (OP_C, OP.r, OP.a, OP.d);
+  bd_send16     s_in (WR,   IN.r, IN.a, IN.d);
+  bd_recv16     r_out(OUT.r, OUT.a, OUT.d, RD);
+  backprop_core dut  (OP, IN, OUT);
+
+  int<16> r, a0, a1, p, e, d0, v0, w0, b0, c0, bo, errs;
+
+  chp {
+    errs := 0;
+    [~Reset];
+
+    // ---------------------------------------------------------------------
+    // Group 1: Full 2-hidden-neuron forward, error, backprop, update, re-eval
+    // ---------------------------------------------------------------------
+
+    // T1a: hidden neuron 0 = ReLU(0 + 0.5 * 1.0) = 0.5 (2048)
+    OP_C!OP_PRELOAD;   WR!0;
+    OP_C!OP_MAC;       WR!2048;   WR!4096;
+    OP_C!OP_EMIT_RELU; RD?a0;
+    [ a0 != 2048 -> log("FAIL T1a=", a0); errs := errs + 1 [] else -> skip ];
+
+    // T1b: hidden neuron 1 = ReLU(0 + (-0.5) * 1.0) = 0
+    OP_C!OP_PRELOAD;   WR!0;
+    OP_C!OP_MAC;       WR!0xF800; WR!4096;
+    OP_C!OP_EMIT_RELU; RD?a1;
+    [ a1 != 0 -> log("FAIL T1b=", a1); errs := errs + 1 [] else -> skip ];
+
+    // T1c: prediction p = 0 + 1.0 * a0 = 0.5 (2048)
+    OP_C!OP_PRELOAD;   WR!0;
+    OP_C!OP_MAC;       WR!4096;   WR!a0;
+    OP_C!OP_EMIT;      RD?p;
+    [ p != 2048 -> log("FAIL T1c=", p); errs := errs + 1 [] else -> skip ];
+
+    // T1d: error e = target(1.0) - p(0.5) = 0.5 (2048)
+    OP_C!OP_PRELOAD;   WR!4096;
+    OP_C!OP_MAC;       WR!p;      WR!0xF000;
+    OP_C!OP_EMIT;      RD?e;
+    [ e != 2048 -> log("FAIL T1d=", e); errs := errs + 1 [] else -> skip ];
+
+    // T1e: output bias update bo = 0 + eta(1/8) * e = 256 (also reused as eta*e!)
+    OP_C!OP_PRELOAD;   WR!0;
+    OP_C!OP_MAC;       WR!e;      WR!512;
+    OP_C!OP_EMIT;      RD?bo;
+    [ bo != 256 -> log("FAIL T1e=", bo); errs := errs + 1 [] else -> skip ];
+
+    // T1f: skip weight update c0 = 0 + (eta*e) * 1.0 = 256
+    OP_C!OP_PRELOAD;   WR!0;
+    OP_C!OP_MAC;       WR!bo;     WR!4096;
+    OP_C!OP_EMIT;      RD?c0;
+    [ c0 != 256 -> log("FAIL T1f=", c0); errs := errs + 1 [] else -> skip ];
+
+    // T1g: backprop delta d0 = v0(1.0) * e(0.5) = 0.5 (2048)
+    OP_C!OP_PRELOAD;   WR!0;
+    OP_C!OP_MAC;       WR!4096;   WR!e;
+    OP_C!OP_EMIT;      RD?d0;
+    [ d0 != 2048 -> log("FAIL T1g=", d0); errs := errs + 1 [] else -> skip ];
+
+    // T1h: output weight update v0 = 1.0 + (eta*e) * a0 = 4224
+    OP_C!OP_PRELOAD;   WR!4096;
+    OP_C!OP_MAC;       WR!bo;     WR!a0;
+    OP_C!OP_EMIT;      RD?v0;
+    [ v0 != 4224 -> log("FAIL T1h=", v0); errs := errs + 1 [] else -> skip ];
+
+    // T1i: hidden bias update b0 = 0 + eta(1/8) * d0 = 256 (also reused as eta*d0!)
+    OP_C!OP_PRELOAD;   WR!0;
+    OP_C!OP_MAC;       WR!d0;     WR!512;
+    OP_C!OP_EMIT;      RD?b0;
+    [ b0 != 256 -> log("FAIL T1i=", b0); errs := errs + 1 [] else -> skip ];
+
+    // T1j: hidden weight update w0 = 0.5 + (eta*d0) * 1.0 = 2304
+    OP_C!OP_PRELOAD;   WR!2048;
+    OP_C!OP_MAC;       WR!b0;     WR!4096;
+    OP_C!OP_EMIT;      RD?w0;
+    [ w0 != 2304 -> log("FAIL T1j=", w0); errs := errs + 1 [] else -> skip ];
+
+    // T1k: re-evaluate hidden neuron 0 = ReLU(b0 + w0 * 1.0) = 2560
+    OP_C!OP_PRELOAD;   WR!b0;
+    OP_C!OP_MAC;       WR!w0;     WR!4096;
+    OP_C!OP_EMIT_RELU; RD?a0;
+    [ a0 != 2560 -> log("FAIL T1k=", a0); errs := errs + 1 [] else -> skip ];
+
+    // T1l: re-evaluate prediction p_new = bo + v0 * a0 + c0 * 1.0 = 3152 (closer to 4096!)
+    OP_C!OP_PRELOAD;   WR!bo;
+    OP_C!OP_MAC;       WR!v0;     WR!a0;
+    OP_C!OP_MAC;       WR!c0;     WR!4096;
+    OP_C!OP_EMIT;      RD?p;
+    [ p != 3152 -> log("FAIL T1l=", p); errs := errs + 1 [] else -> skip ];
+
+    // ---------------------------------------------------------------------
+    // Group 2: Signed 16-bit extremes, saturation, and ReLU edge cases
+    // ---------------------------------------------------------------------
+
+    // T2a: (-8.0) * (-8.0) = +64.0 -> saturates to +32767 (0x7FFF)
+    OP_C!OP_PRELOAD;   WR!0;
+    OP_C!OP_MAC;       WR!0x8000; WR!0x8000;
+    OP_C!OP_EMIT;      RD?r;
+    [ r != 0x7FFF -> log("FAIL T2a=", r); errs := errs + 1 [] else -> skip ];
+
+    // T2b: (-8.0) * (+7.9998) -> saturates to -32768 (0x8000)
+    OP_C!OP_PRELOAD;   WR!0;
+    OP_C!OP_MAC;       WR!0x8000; WR!0x7FFF;
+    OP_C!OP_EMIT;      RD?r;
+    [ r != 0x8000 -> log("FAIL T2b=", r); errs := errs + 1 [] else -> skip ];
+
+    // T2c: error overflow 32000 - (-32000) = +64000 -> saturates to +32767 (0x7FFF)
+    OP_C!OP_PRELOAD;   WR!32000;
+    OP_C!OP_MAC;       WR!0x8300; WR!0xF000;
+    OP_C!OP_EMIT;      RD?r;
+    [ r != 0x7FFF -> log("FAIL T2c=", r); errs := errs + 1 [] else -> skip ];
+
+    // T2d: negative scaled product (-8 * 512) >> 12 = -1 (0xFFFF)
+    OP_C!OP_PRELOAD;   WR!0;
+    OP_C!OP_MAC;       WR!0xFFF8; WR!512;
+    OP_C!OP_EMIT;      RD?r;
+    [ r != 0xFFFF -> log("FAIL T2d=", r); errs := errs + 1 [] else -> skip ];
+
+    // T2e: positive scaled product (+8 * 512) >> 12 = +1
+    OP_C!OP_PRELOAD;   WR!0;
+    OP_C!OP_MAC;       WR!8;      WR!512;
+    OP_C!OP_EMIT;      RD?r;
+    [ r != 1 -> log("FAIL T2e=", r); errs := errs + 1 [] else -> skip ];
+
+    // T2f: negative preload (-0.25 = 0xFC00) killed to 0 by ReLU
+    OP_C!OP_PRELOAD;   WR!0xFC00;
+    OP_C!OP_EMIT_RELU; RD?r;
+    [ r != 0 -> log("FAIL T2f=", r); errs := errs + 1 [] else -> skip ];
+
+    // T2g: round-half-up positive tie (+4 * 512 + 2048) >> 12 = +1
+    OP_C!OP_PRELOAD;   WR!0;
+    OP_C!OP_MAC;       WR!4;      WR!512;
+    OP_C!OP_EMIT;      RD?r;
+    [ r != 1 -> log("FAIL T2g=", r); errs := errs + 1 [] else -> skip ];
+
+    // T2h: round-half-up negative tie (-4 * 512 + 2048) >> 12 = 0
+    OP_C!OP_PRELOAD;   WR!0;
+    OP_C!OP_MAC;       WR!0xFFFC; WR!512;
+    OP_C!OP_EMIT;      RD?r;
+    [ r != 0 -> log("FAIL T2h=", r); errs := errs + 1 [] else -> skip ];
+
+    // T2i: just below negative tie (-5 * 512 + 2048) >> 12 = -1 (0xFFFF)
+    OP_C!OP_PRELOAD;   WR!0;
+    OP_C!OP_MAC;       WR!0xFFFB; WR!512;
+    OP_C!OP_EMIT;      RD?r;
+    [ r != 0xFFFF -> log("FAIL T2i=", r); errs := errs + 1 [] else -> skip ];
+
+    // T2j: rounding pushes +32767.5 to +32768 -> saturates cleanly to +32767 (0x7FFF)
+    OP_C!OP_PRELOAD;   WR!0x7FFF;
+    OP_C!OP_MAC;       WR!1;      WR!2048;
+    OP_C!OP_EMIT;      RD?r;
+    [ r != 0x7FFF -> log("FAIL T2j=", r); errs := errs + 1 [] else -> skip ];
+
+    [ errs = 0 -> log("PRS_ALL_PASS: 22/22 checks passed (p_new=3152/4096)")
+    [] else    -> log("PRS_FAILED errs=", errs)
+    ]
+  }
+}
