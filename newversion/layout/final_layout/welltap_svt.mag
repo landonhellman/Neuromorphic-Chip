@@ -1,18 +1,25 @@
 magic
 tech scmos
-timestamp 1796848890
+timestamp 1796948140
+<< checkpaint >>
+rect -60 -66 79 103
+<< psubstratepcontact >>
+rect 7 1 12 6
+<< nsubstratencontact >>
+rect 7 24 12 29
 << metal1 >>
-rect 8 33 11 36
-rect 8 9 11 12
+rect 7 29 12 36
+rect 7 6 12 12
 << labels >>
-rlabel metal1 s 8 33 11 36 6 Vdd
-port 1 nsew power input
-rlabel metal1 s 8 9 11 12 6 GND
-port 2 nsew ground input
+rlabel metal1 8 33 11 36 5 Vdd
+port 1 s power input
+rlabel metal1 8 9 11 12 5 GND
+port 2 s ground input
+rlabel psubstratepcontact 9 3 9 3 5 GND
+rlabel nsubstratencontact 9 26 9 26 5 Vdd
 << properties >>
 string LEFsite CoreSite
 string LEFclass CORE WELLTAP
 string FIXED_BBOX 0 0 16 45
 string LEFsymmetry X Y
-string LEFview TRUE
 << end >>

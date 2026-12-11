@@ -1,0 +1,14 @@
+timestamp 1796948140
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t24i
+scale 1000 1 9
+resistclasses 6900 7800 946000 946000 1 8000 8000 80 80 80 80 80 40
+port "GND" 2 8 9 11 12 m1
+port "Vdd" 1 8 33 11 36 m1
+node "GND" 8 49.124 8 9 m1 0 0 25 20 0 0 0 0 0 0 0 0 0 0 55 32 0 0 0 0 0 0 0 0 0 0
+equiv "GND" "GND"
+node "Vdd" 7 53.438 8 33 m1 25 20 0 0 0 0 0 0 0 0 0 0 0 0 60 34 0 0 0 0 0 0 0 0 0 0
+equiv "Vdd" "Vdd"
+subcap "GND" -14.072
+subcap "Vdd" -10.22
