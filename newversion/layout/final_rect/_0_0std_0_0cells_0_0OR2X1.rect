@@ -1,0 +1,114 @@
+bbox 0 0 64 72
+rect Y ndiffusion 43 16 48 21
+rect Y ndiffusion 42 16 43 21 right
+rect _Y polysilicon 40 53 42 57
+rect _Y polysilicon 40 57 45 63
+rect _Y ntransistor 40 16 42 21
+rect _Y polysilicon 40 21 42 33
+rect Y pdiffusion 43 33 48 41
+rect GND ndiffusion 39 16 40 21 left
+rect Y pdiffusion 42 33 43 41 right
+rect Y pdiffusion 42 41 48 53 right
+rect GND ndiffusion 34 16 39 21
+rect _Y ptransistor 40 33 42 53
+rect GND ndiffusion 33 16 34 21 right
+rect Vdd pdiffusion 39 33 40 41 left
+rect A polysilicon 31 53 33 58
+rect A polysilicon 31 58 36 63
+rect _Y polysilicon 40 13 42 16
+rect A ntransistor 31 16 33 21
+rect A polysilicon 31 21 33 33
+rect Vdd pdiffusion 34 33 39 41
+rect _Y ndiffusion 30 16 31 21 left
+rect Vdd pdiffusion 33 33 34 41 right
+rect Vdd pdiffusion 33 41 40 53 center
+rect A polysilicon 31 13 33 16
+rect _Y ndiffusion 25 16 30 21
+rect A ptransistor 31 33 33 53
+rect _Y ndiffusion 24 16 25 21 right
+rect # pdiffusion 24 33 31 53
+rect B polysilicon 22 53 24 58
+rect B polysilicon 22 13 24 16
+rect B ntransistor 22 16 24 21
+rect B polysilicon 22 21 24 33
+rect B ptransistor 22 33 24 53
+rect GND ndiffusion 21 16 22 21 left
+rect _Y pdiffusion 21 33 22 41 left
+rect B polysilicon 19 58 24 63
+rect GND ndiffusion 16 16 21 21
+rect _Y pdiffusion 16 33 21 41
+rect _Y pdiffusion 16 41 22 53 left
+rect Y ndc 43 16 48 21
+rect Y pdc 43 33 48 41
+rect _Y pc 40 57 45 63
+rect GND ndc 34 16 39 21
+rect Vdd pdc 34 33 39 41
+rect A pc 31 58 36 63
+rect _Y ndc 25 16 30 21
+rect B pc 19 58 24 63
+rect GND ndc 16 16 21 21
+rect _Y pdc 16 33 21 41
+rect # pwell 10 10 54 27
+rect # nwell 10 27 54 59
+rect _Y m1 40 55 45 57
+rect _Y m1 40 57 45 63
+outrect Y m1 54 26 59 31
+inrect A m1 36 62 37 63
+inrect A m1 32 64 37 69
+outrect Y m1 43 16 48 21
+outrect Y m1 43 21 48 27
+outrect Y m1 43 27 54 31
+outrect Y m1 43 31 48 33
+outrect Y m1 43 33 48 41
+inrect A m1 31 58 36 63
+inrect A m1 31 63 37 64
+inrect A m1 31 64 32 65
+rect GND m1 35 21 38 24
+rect Vdd m1 35 41 38 44
+inrect A m1 27 59 31 63
+rect GND m1 34 16 39 21
+rect GND m1 34 24 39 29
+rect Vdd m1 34 33 39 41
+rect Vdd m1 34 44 39 49
+rect _Y m1 26 29 29 52
+rect _Y m1 26 52 45 55
+rect _Y m1 26 21 29 25
+rect GND m1 34 14 39 16
+rect _Y m1 25 16 30 21
+rect _Y m1 17 25 29 29
+rect _Y m1 17 29 20 33
+rect GND m1 16 14 21 16
+rect GND m1 16 16 21 21
+rect _Y m1 16 33 21 41
+inrect B m1 19 58 24 63
+rect GND m1 14 18 16 21
+inrect B m1 14 58 19 63
+rect GND m1 9 18 14 23
+inrect B m1 9 58 14 63
+rect Y v1 54 26 59 31
+rect GND v1 34 24 39 29
+rect Vdd v1 34 44 39 49
+rect A v1 32 64 37 69
+rect GND v1 9 18 14 23
+rect B v1 9 58 14 63
+outrect Y m2 54 26 59 31
+inrect A m2 41 53 55 64
+outrect Y m2 43 17 53 26
+outrect Y m2 43 26 54 31
+outrect Y m2 43 31 53 32
+rect Vdd m2 34 44 39 49
+inrect A m2 37 64 55 69
+rect GND m2 34 13 39 24
+rect GND m2 34 24 39 29
+rect Vdd m2 25 40 30 44
+rect Vdd m2 25 44 34 48
+inrect A m2 32 64 37 69
+inrect B m2 16 52 26 58
+inrect B m2 14 58 26 63
+rect GND m2 9 13 14 18
+rect GND m2 9 18 14 23
+inrect B m2 9 58 14 63
+rect GND m2 5 9 59 13
+rect Vdd m2 5 36 59 40
+rect # pwell 10 10 54 27
+rect # nwell 10 27 54 59

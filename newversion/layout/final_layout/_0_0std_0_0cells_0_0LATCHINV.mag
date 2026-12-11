@@ -1,0 +1,365 @@
+magic
+tech scmos
+timestamp 1796848889
+<< checkpaint >>
+rect -62 -63 166 172
+<< ntransistor >>
+rect 22 24 24 34
+rect 31 24 33 34
+rect 51 24 53 34
+rect 60 24 62 34
+rect 80 24 82 34
+<< ptransistor >>
+rect 22 55 24 75
+rect 31 55 33 75
+rect 51 55 53 65
+rect 60 55 62 65
+rect 80 55 82 75
+<< ndiffusion >>
+rect 16 29 22 34
+rect 21 24 22 29
+rect 24 24 31 34
+rect 33 29 34 34
+rect 33 24 39 29
+rect 50 29 51 34
+rect 45 24 51 29
+rect 53 29 60 34
+rect 53 24 54 29
+rect 59 24 60 29
+rect 62 29 68 34
+rect 62 24 63 29
+rect 79 29 80 34
+rect 74 24 80 29
+rect 82 29 88 34
+rect 82 24 83 29
+<< pdiffusion >>
+rect 21 70 22 75
+rect 16 55 22 70
+rect 24 68 31 75
+rect 24 63 25 68
+rect 30 63 31 68
+rect 24 55 31 63
+rect 33 70 34 75
+rect 33 55 39 70
+rect 79 70 80 75
+rect 45 60 51 65
+rect 50 55 51 60
+rect 53 55 60 65
+rect 62 60 63 65
+rect 62 55 68 60
+rect 74 55 80 70
+rect 82 60 88 75
+rect 82 55 83 60
+<< ndcontact >>
+rect 16 24 21 29
+rect 34 29 39 34
+rect 45 29 50 34
+rect 54 24 59 29
+rect 63 24 68 29
+rect 74 29 79 34
+rect 83 24 88 29
+<< pdcontact >>
+rect 16 70 21 75
+rect 25 63 30 68
+rect 34 70 39 75
+rect 74 70 79 75
+rect 45 55 50 60
+rect 63 60 68 65
+rect 83 55 88 60
+<< polysilicon >>
+rect 22 75 24 79
+rect 31 75 33 78
+rect 80 75 82 78
+rect 51 65 53 68
+rect 60 65 62 69
+rect 22 34 24 55
+rect 31 51 33 55
+rect 51 51 53 55
+rect 31 34 33 46
+rect 51 34 53 46
+rect 60 34 62 55
+rect 80 47 82 55
+rect 80 42 81 47
+rect 80 34 82 42
+rect 22 21 24 24
+rect 31 21 33 24
+rect 51 21 53 24
+rect 60 21 62 24
+rect 80 21 82 24
+<< polycontact >>
+rect 22 79 27 84
+rect 57 69 62 74
+rect 30 46 35 51
+rect 48 46 53 51
+rect 81 42 86 47
+<< metal1 >>
+rect 16 92 75 95
+rect 10 60 13 85
+rect 16 75 19 92
+rect 30 85 34 89
+rect 24 84 34 85
+rect 27 82 35 84
+rect 30 81 35 82
+rect 36 75 39 78
+rect 26 68 29 71
+rect 50 74 53 85
+rect 50 73 57 74
+rect 55 69 57 73
+rect 65 65 68 77
+rect 72 78 75 92
+rect 72 75 77 78
+rect 50 55 53 58
+rect 58 57 59 58
+rect 58 56 61 57
+rect 58 55 62 56
+rect 74 55 83 58
+rect 10 51 13 55
+rect 56 54 77 55
+rect 58 53 77 54
+rect 59 52 77 53
+rect 10 48 30 51
+rect 35 48 48 51
+rect 50 39 63 42
+rect 45 34 48 37
+rect 74 34 77 52
+rect 18 21 21 24
+rect 55 21 59 24
+rect 64 21 87 24
+rect 9 17 13 21
+rect 16 17 21 21
+<< m2contact >>
+rect 34 84 39 89
+rect 25 71 30 76
+rect 39 75 44 80
+rect 63 77 68 82
+rect 50 68 55 73
+rect 9 55 14 60
+rect 53 55 58 60
+rect 45 37 50 42
+rect 63 38 68 43
+rect 81 37 86 42
+rect 8 21 13 26
+rect 34 24 39 29
+rect 16 12 21 17
+rect 54 16 59 21
+<< metal2 >>
+rect 5 100 99 105
+rect 26 76 30 100
+rect 34 89 56 96
+rect 39 84 48 89
+rect 63 82 68 100
+rect 9 65 21 75
+rect 44 75 45 79
+rect 9 60 14 65
+rect 39 43 43 75
+rect 74 73 93 80
+rect 55 68 93 73
+rect 74 65 93 68
+rect 54 54 58 55
+rect 54 47 78 54
+rect 39 42 49 43
+rect 39 39 45 42
+rect 54 29 58 47
+rect 68 38 81 42
+rect 13 24 34 25
+rect 39 25 58 29
+rect 13 21 39 24
+rect 16 9 21 12
+rect 54 9 59 16
+rect 5 4 99 9
+<< labels >>
+rlabel space 0 0 104 108 6 prboundary
+rlabel ndiffusion 83 25 83 25 3 #10
+rlabel ndiffusion 83 30 83 30 3 #10
+rlabel ntransistor 81 25 81 25 3 _clk
+rlabel polysilicon 81 35 81 35 3 _clk
+rlabel polysilicon 81 43 81 43 3 _clk
+rlabel polysilicon 81 48 81 48 3 _clk
+rlabel pdiffusion 83 56 83 56 3 _q
+rlabel pdiffusion 83 61 83 61 3 _q
+rlabel polysilicon 81 76 81 76 3 _clk
+rlabel ndiffusion 75 25 75 25 3 _q
+rlabel ndiffusion 80 30 80 30 3 _q
+rlabel ptransistor 81 56 81 56 3 _clk
+rlabel pdiffusion 80 71 80 71 3 #7
+rlabel pdiffusion 75 56 75 56 3 #7
+rlabel ndiffusion 63 25 63 25 3 #10
+rlabel ndiffusion 63 30 63 30 3 #10
+rlabel polysilicon 61 35 61 35 3 q
+rlabel ntransistor 61 25 61 25 3 q
+rlabel ndiffusion 60 25 60 25 3 GND
+rlabel polysilicon 52 35 52 35 3 CLK
+rlabel polysilicon 52 52 52 52 3 CLK
+rlabel pdiffusion 63 56 63 56 3 Vdd
+rlabel pdiffusion 63 61 63 61 3 Vdd
+rlabel polysilicon 61 66 61 66 3 q
+rlabel polysilicon 81 22 81 22 3 _clk
+rlabel ptransistor 61 56 61 56 3 q
+rlabel ndiffusion 54 25 54 25 3 GND
+rlabel ndiffusion 54 30 54 30 3 GND
+rlabel ndiffusion 51 30 51 30 3 _clk
+rlabel polysilicon 61 22 61 22 3 q
+rlabel ntransistor 52 25 52 25 3 CLK
+rlabel ptransistor 52 56 52 56 3 CLK
+rlabel polysilicon 52 66 52 66 3 CLK
+rlabel ndiffusion 46 25 46 25 3 _clk
+rlabel polysilicon 52 22 52 22 3 CLK
+rlabel pdiffusion 46 61 46 61 3 _q
+rlabel ndiffusion 34 25 34 25 3 _q
+rlabel ndiffusion 34 30 34 30 3 _q
+rlabel polysilicon 32 35 32 35 3 CLK
+rlabel polysilicon 32 52 32 52 3 CLK
+rlabel polysilicon 32 22 32 22 3 CLK
+rlabel ntransistor 32 25 32 25 3 CLK
+rlabel pdiffusion 34 56 34 56 3 _clk
+rlabel pdiffusion 34 71 34 71 3 _clk
+rlabel pdiffusion 31 64 31 64 3 Vdd
+rlabel polysilicon 32 76 32 76 3 CLK
+rlabel ptransistor 32 56 32 56 3 CLK
+rlabel polysilicon 23 22 23 22 3 D
+rlabel ntransistor 23 25 23 25 3 D
+rlabel polysilicon 23 35 23 35 3 D
+rlabel pdiffusion 25 56 25 56 3 Vdd
+rlabel pdiffusion 25 64 25 64 3 Vdd
+rlabel pdiffusion 25 69 25 69 3 Vdd
+rlabel polysilicon 23 76 23 76 3 D
+rlabel ndiffusion 22 25 22 25 3 GND
+rlabel ptransistor 23 56 23 56 3 D
+rlabel pdiffusion 22 71 22 71 3 #7
+rlabel ndiffusion 17 30 17 30 3 GND
+rlabel pdiffusion 17 56 17 56 3 #7
+rlabel pdcontact 75 71 75 71 3 #7
+rlabel pdcontact 84 56 84 56 3 _q
+port 1 e
+rlabel metal1 73 76 73 76 3 #7
+rlabel metal1 73 79 73 79 3 #7
+rlabel polycontact 82 43 82 43 3 _clk
+rlabel metal1 75 56 75 56 3 _q
+rlabel metal1 66 66 66 66 3 Vdd
+rlabel pdcontact 64 61 64 61 3 Vdd
+rlabel ndcontact 75 30 75 30 3 _q
+port 1 e
+rlabel metal1 75 35 75 35 3 _q
+port 1 e
+rlabel metal1 60 53 60 53 3 _q
+port 1 e
+rlabel metal1 59 56 59 56 3 _q
+port 1 e
+rlabel metal1 59 57 59 57 3 _q
+port 1 e
+rlabel metal1 59 58 59 58 3 _q
+port 1 e
+rlabel polycontact 58 70 58 70 3 q
+port 2 e
+rlabel ndcontact 84 25 84 25 3 #10
+rlabel metal1 59 54 59 54 3 _q
+port 1 e
+rlabel metal1 57 55 57 55 3 _q
+port 1 e
+rlabel metal1 56 70 56 70 3 q
+port 2 e
+rlabel metal1 51 56 51 56 3 _q
+port 1 e
+rlabel metal1 51 74 51 74 3 q
+port 2 e
+rlabel metal1 51 75 51 75 3 q
+port 2 e
+rlabel ndcontact 64 25 64 25 3 #10
+rlabel pdcontact 46 56 46 56 3 _q
+port 1 e
+rlabel metal1 51 40 51 40 3 _clk
+rlabel polycontact 49 47 49 47 3 CLK
+port 3 e
+rlabel ndcontact 55 25 55 25 3 GND
+rlabel ndcontact 46 30 46 30 3 _clk
+rlabel metal1 46 35 46 35 3 _clk
+rlabel metal1 37 76 37 76 3 _clk
+rlabel pdcontact 35 71 35 71 3 _clk
+rlabel metal1 65 22 65 22 3 #10
+rlabel ndcontact 35 30 35 30 3 _q
+port 1 e
+rlabel metal1 36 49 36 49 3 CLK
+port 3 e
+rlabel metal1 27 69 27 69 3 Vdd
+rlabel metal1 31 82 31 82 3 D
+port 4 e
+rlabel metal1 31 85 31 85 3 D
+port 4 e
+rlabel polycontact 31 47 31 47 3 CLK
+port 3 e
+rlabel pdcontact 26 64 26 64 3 Vdd
+rlabel metal1 28 83 28 83 3 D
+port 4 e
+rlabel metal1 25 85 25 85 3 D
+port 4 e
+rlabel metal1 56 22 56 22 3 GND
+rlabel polycontact 23 80 23 80 3 D
+port 4 e
+rlabel metal1 19 22 19 22 3 GND
+rlabel metal1 17 18 17 18 3 GND
+rlabel ndcontact 17 25 17 25 3 GND
+rlabel pdcontact 17 71 17 71 3 #7
+rlabel metal1 17 76 17 76 3 #7
+rlabel metal1 17 93 17 93 3 #7
+rlabel metal1 11 49 11 49 3 CLK
+port 3 e
+rlabel metal1 11 52 11 52 3 CLK
+port 3 e
+rlabel metal1 11 61 11 61 3 CLK
+port 3 e
+rlabel metal1 10 18 10 18 3 _q
+port 1 e
+rlabel m2contact 82 38 82 38 3 _clk
+rlabel metal2 69 39 69 39 3 _clk
+rlabel m2contact 64 39 64 39 3 _clk
+rlabel metal2 75 66 75 66 3 q
+port 2 e
+rlabel metal2 55 10 55 10 3 GND
+rlabel m2contact 55 17 55 17 3 GND
+rlabel metal2 59 48 59 48 3 _q
+port 1 e
+rlabel metal2 55 30 55 30 3 _q
+port 1 e
+rlabel m2contact 54 56 54 56 3 _q
+port 1 e
+rlabel metal2 56 69 56 69 3 q
+port 2 e
+rlabel m2contact 64 78 64 78 3 Vdd
+rlabel metal2 64 83 64 83 3 Vdd
+rlabel m2contact 51 69 51 69 3 q
+port 2 e
+rlabel metal2 40 85 40 85 3 D
+port 4 e
+rlabel m2contact 46 38 46 38 3 _clk
+rlabel metal2 45 76 45 76 3 _clk
+rlabel m2contact 35 85 35 85 3 D
+port 4 e
+rlabel metal2 35 90 35 90 3 D
+port 4 e
+rlabel metal2 40 40 40 40 3 _clk
+rlabel metal2 40 43 40 43 3 _clk
+rlabel metal2 40 44 40 44 3 _clk
+rlabel m2contact 40 76 40 76 3 _clk
+rlabel metal2 27 77 27 77 3 Vdd
+rlabel metal2 40 26 40 26 3 _q
+port 1 e
+rlabel m2contact 26 72 26 72 3 Vdd
+rlabel m2contact 35 25 35 25 3 _q
+port 1 e
+rlabel metal2 17 10 17 10 3 GND
+rlabel m2contact 17 13 17 13 3 GND
+rlabel metal2 14 22 14 22 3 _q
+port 1 e
+rlabel metal2 14 25 14 25 3 _q
+port 1 e
+rlabel m2contact 10 56 10 56 3 CLK
+port 3 e
+rlabel metal2 10 61 10 61 3 CLK
+port 3 e
+rlabel metal2 10 66 10 66 3 CLK
+port 3 e
+rlabel m2contact 9 22 9 22 3 _q
+port 1 e
+rlabel metal2 6 5 6 5 3 GND
+rlabel metal2 6 101 6 101 3 Vdd
+<< end >>

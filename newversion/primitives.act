@@ -1,0 +1,228 @@
+import globals;
+import std::cells;
+import std::channel;
+
+open std::cells;
+open std::channel;
+
+export defproc and4 (bool? a, b, c, d; bool! y)
+{
+  bool ab, cd;
+  AND2X1 g0(a, b, ab);
+  AND2X1 g1(c, d, cd);
+  AND2X1 g2(ab, cd, y);
+}
+
+export defproc or3 (bool? a, b, c; bool! y)
+{
+  bool ab;
+  OR2X1 g0(a, b, ab);
+  OR2X1 g1(ab, c, y);
+}
+
+// sel=0 -> d0, sel=1 -> d1
+export template<pint N>
+defproc mux2_n (bool? d0[N], d1[N], sel; bool! y[N])
+{
+  { N >= 1 : "N >= 1" };
+  bool n_sel, p0[N], p1[N];
+  INVX1   inv_s(sel, n_sel);
+  NAND2X1 pick0[N], pick1[N], merge[N];
+  (i : N :
+    pick0[i].A = d0[i]; pick0[i].B = n_sel; pick0[i].Y = p0[i];
+    pick1[i].A = d1[i]; pick1[i].B = sel;   pick1[i].Y = p1[i];
+    merge[i].A = p0[i]; merge[i].B = p1[i]; merge[i].Y = y[i];
+  )
+}
+
+export defproc xor_1 (bool? a, b; bool! y)
+{
+  bool na, nb, p0, p1;
+  INVX1   inv_a(a, na);
+  INVX1   inv_b(b, nb);
+  NAND2X1 pick0(a,  nb, p0);
+  NAND2X1 pick1(na, b,  p1);
+  NAND2X1 merge(p0, p1, y);
+}
+
+// Delay line of 2*N inverters (even count preserves polarity).
+export template<pint N>
+defproc delay_inv (bool? in; bool! out)
+{
+  { N >= 1 : "N >= 1" };
+  INVX1 iv[2*N];
+  iv[0].A = in;
+  (i : 2*N - 1 : iv[i+1].A = iv[i].Y;)
+  out = iv[2*N - 1].Y;
+}
+
+// Resettable 2-input Muller C-element (nReset=0 forces y=0).
+export defproc c2_reset (bool? nReset, a, b; bool! y)
+{
+  bool maj_out;
+  MAJ3X1 majority(a, b, y, maj_out);
+  AND2X1 reset_gate(maj_out, nReset, y);
+}
+
+// 4-phase sequencer: parent -> (first ; second)
+export defproc seq2 (bool? nReset; a1of1? parent; a1of1! first, second)
+{
+  bool n_pr, n_fa, f_done, hold_ph, ph2, s_done, busy, p_in_s;
+
+  INVX1    inv_pr(parent.r, n_pr);
+  INVX1    inv_fa(first.a,  n_fa);
+  NOR2X1   chk_f (n_pr, n_fa, f_done);
+  OR2X1    chk_h (parent.r, second.a, hold_ph);
+  c2_reset reg_ph(nReset, f_done, hold_ph, ph2);
+
+  AND2X1   chk_s (ph2, second.a, s_done);
+  c2_reset reg_pa(nReset, s_done, ph2, parent.a);
+
+  OR2X1    chk_b (ph2, parent.a, busy);
+  NOR2X1   drv_f (n_pr, busy, first.r);
+  AND2X1   g_s0  (parent.r, ph2, p_in_s);
+  AND2X1   g_s1  (p_in_s, n_fa, second.r);
+}
+
+export defproc seq3 (bool? nReset; a1of1? parent; a1of1! first, second, third)
+{
+  a1of1 rest;
+  seq2 s1(nReset, parent, first, rest);
+  seq2 s2(nReset, rest,   second, third);
+}
+
+export defproc seq4 (bool? nReset; a1of1? parent; a1of1! first, second, third, fourth)
+{
+  a1of1 rest;
+  seq2 s1(nReset, parent, first, rest);
+  seq3 s2(nReset, rest,   second, third, fourth);
+}
+
+// Mutually exclusive 2-caller handshake multiplexer.
+export defproc call2 (bool? nReset; a1of1? in0, in1; a1of1! out)
+{
+  OR2X1    merge_req(in0.r, in1.r, out.r);
+  c2_reset ack0(nReset, in0.r, out.a, in0.a);
+  c2_reset ack1(nReset, in1.r, out.a, in1.a);
+}
+
+export defproc cond_br (a1of1? parent; bool? cond; a1of1! on_true, on_false)
+{
+  bool n_cond;
+  INVX1  inv_c(cond, n_cond);
+  AND2X1 go_t (parent.r, cond,   on_true.r);
+  AND2X1 go_f (parent.r, n_cond, on_false.r);
+  OR2X1  done (on_true.a, on_false.a, parent.a);
+}
+
+// 4-phase do-while loop: repeats body until done=1 when body.a rises.
+export defproc loop_do (bool? nReset; a1of1? parent; bool? done; a1of1! body)
+{
+  bool n_pr, n_ba, n_dn, acked, set_exit, exiting, set_next, next_it, stop;
+
+  INVX1    inv_pr(parent.r, n_pr);
+  INVX1    inv_ba(body.a,   n_ba);
+  INVX1    inv_dn(done,     n_dn);
+  NOR2X1   chk_ba(n_pr, n_ba, acked);
+
+  AND2X1   g_exit  (acked, done, set_exit);
+  c2_reset reg_exit(nReset, set_exit, parent.r, exiting);
+
+  AND2X1   g_next  (acked, n_dn, set_next);
+  c2_reset reg_next(nReset, set_next, body.a, next_it);
+
+  OR2X1    chk_stop(next_it, exiting, stop);
+  NOR2X1   drv_body(n_pr, stop, body.r);
+  AND2X1   drv_pa  (exiting, n_ba, parent.a);
+}
+
+// Resettable transparent latch (Reset=1 clears q=0).
+export defproc latch1 (bool? clk, d; bool! q)
+{
+  bool n_q;
+  LATCHINV cell_latch(clk, d, q, n_q);
+  NOR2X1   reset_inv(n_q, Reset, q);
+  spec { hazard(n_q) }
+}
+
+export template<pint N>
+defproc reg_n (bool? clk, d[N]; bool! q[N])
+{
+  { N >= 1 : "N >= 1" };
+  latch1 bit[N];
+  (i : N : bit[i].clk = clk; bit[i].d = d[i]; bit[i].q = q[i];)
+}
+
+// Self-timed pulse: drives clk high, waits 10 invs, closes clk, waits 6 invs -> next.
+export defproc pulse_stage (bool? nReset, in; bool! clk, next)
+{
+  bool n_in, clk_hi, hold_end, end_p, n_end_p, closed;
+  INVX1        inv_in(in, n_in);
+  NOR2X1       mk_p  (n_in, end_p, clk);
+  delay_inv<5> pw    (clk, clk_hi);
+  OR2X1        kp_end(in, clk_hi, hold_end);
+  c2_reset     rg_end(nReset, clk_hi, hold_end, end_p);
+  INVX1        inv_e (end_p, n_end_p);
+  NOR2X1       wt_cl (n_end_p, clk, closed);
+  delay_inv<3> hgap  (closed, next);
+}
+
+// Dual-bank buffered pulse for 22-bit latch banks (feedback closes off clk_hi).
+export defproc pulse_stage_2bank (bool? nReset, in; bool! clk_lo, clk_hi, next)
+{
+  bool n_in, raw, n_raw, hi_dly, hold_end, end_p, n_end_p, closed;
+  INVX1        inv_in(in, n_in);
+  NOR2X1       mk_p  (n_in, end_p, raw);
+  INVX1        b_mid (raw, n_raw);
+  INVX1        b_lo  (n_raw, clk_lo);
+  INVX1        b_hi  (n_raw, clk_hi);
+  delay_inv<5> pw    (clk_hi, hi_dly);
+  OR2X1        kp_end(in, hi_dly, hold_end);
+  c2_reset     rg_end(nReset, hi_dly, hold_end, end_p);
+  INVX1        inv_e (end_p, n_end_p);
+  NOR2X1       wt_cl (n_end_p, clk_hi, closed);
+  delay_inv<3> hgap  (closed, next);
+}
+
+// Self-timed N-bit master-slave register (safe for q <= f(q) in one write).
+export template<pint N>
+defproc dff_n (bool? nReset; a1of1? wr; bool? d[N]; bool! q[N])
+{
+  { N >= 1 : "N >= 1" };
+  bool gated, mid, clk_m, clk_s, m[N];
+  AND2X1      rg(wr.r, nReset, gated);
+  pulse_stage pm(nReset, gated, clk_m, mid);
+  pulse_stage ps(nReset, mid,   clk_s, wr.a);
+  reg_n<N>    reg_m(clk_m, d, m);
+  reg_n<N>    reg_s(clk_s, m, q);
+}
+
+// Self-timed 22-bit master-slave register split into two 11-bit clock banks.
+export defproc dff22 (bool? nReset; a1of1? wr; bool? d[22]; bool! q[22])
+{
+  bool gated, mid, cm_lo, cm_hi, cs_lo, cs_hi, m[22];
+  AND2X1            rg(wr.r, nReset, gated);
+  pulse_stage_2bank pm(nReset, gated, cm_lo, cm_hi, mid);
+  pulse_stage_2bank ps(nReset, mid,   cs_lo, cs_hi, wr.a);
+  reg_n<11> m_lo(cm_lo, d[0..10],  m[0..10]);
+  reg_n<11> m_hi(cm_hi, d[11..21], m[11..21]);
+  reg_n<11> s_lo(cs_lo, m[0..10],  q[0..10]);
+  reg_n<11> s_hi(cs_hi, m[11..21], q[11..21]);
+}
+
+// N-bit ripple-carry adder/subtractor (sub=0: a+b, sub=1: a-b).
+export template<pint N>
+defproc add_sub_n (bool? a[N], b[N], sub; bool! sum[N])
+{
+  { N >= 1 : "N >= 1" };
+  bool  b_eff[N], cy[N+1];
+  xor_1 flip_b[N];
+  FAX1  fa[N];
+
+  cy[0] = sub;
+  (i : N :
+    flip_b[i].a = b[i]; flip_b[i].b = sub; flip_b[i].y = b_eff[i];
+    fa[i].A = a[i]; fa[i].B = b_eff[i]; fa[i].C = cy[i];
+    fa[i].YC = cy[i+1]; fa[i].YS = sum[i];
+  )
+}

@@ -1,0 +1,320 @@
+------------------------------------------------------------
+Load information from PhyDB
+  placement grid source          : first LEF SITE (not set in PhyDB)
+  placement grid size            : 0.72 x 0.81 um
+(wall time: 0.0121628s, cpu time: 0.001625)
+------------------------------------------------------------
+Circuit brief summary:
+  movable components                 : 1024
+  fixed components                   : 0
+  components                         : 1024
+  iopins                             : 31
+  nets                               : 1063
+  grid size                          : 0.72 x 0.81 um
+  total movable component area       : 71872 grid^2
+  total white space                  : 142920 grid^2
+  total component area               : 71872 grid^2
+  total placement area               : 142920 grid^2
+  placement boundary left            : 10 um
+  placement boundary right           : 407 um
+  placement boundary bottom          : 18 um
+  placement boundary top             : 378 um
+  average movable size               : 7.90527 x 8.3125 grid units
+  average movable size               : 5.6918 x 6.73313 um
+  white space utility                : 0.502883
+  current weighted HPWL: 4874.4um
+HPWL lower bounds:
+  fixed-terminal bound : 0um
+  placement-box bound  : 0um
+------------------------------------------------------------
+Start global placement
+  target density: 0.54
+  Component location initialization:
+    HPWL before, 4874.4
+    HPWL after, 237223
+    LAL target components per bin: 100
+    anchor alpha: 0 (step 0)
+    LAL density before/after: 1/0 bins over target, peak 5.59751/0.528416, hotspots: 1, max hotspot overflow: 64938.4, HPWL delta: 75111.6
+    LAL displacement avg/max: 136.122/253.948 grid units, 103.624/194.59 um
+  iter-0  : lower 3.7008e+03, upper 7.8812e+04, gap 7.5112e+04 (2029.63%)
+            lower X/Y 1611.34 / 2089.43, upper X/Y 32012.1 / 46800.3
+    anchor alpha: 0.005 (step 0.005)
+    LAL density before/after: 1/0 bins over target, peak 5.59751/0.537004, hotspots: 1, max hotspot overflow: 64938.4, HPWL delta: 61892.5
+    LAL displacement avg/max: 135.535/244.449 grid units, 102.942/186.69 um
+  iter-1  : lower 3.7083e+03, upper 6.5601e+04, gap 6.1893e+04 (1669.03%)
+            lower X/Y 1611.43 / 2096.87, upper X/Y 29496 / 36104.9
+    anchor alpha: 0.01 (step 0.005)
+    LAL density before/after: 1/0 bins over target, peak 5.38489/0.515787, hotspots: 1, max hotspot overflow: 62208.4, HPWL delta: 48703.6
+    LAL displacement avg/max: 129.561/248 grid units, 98.238/189.478 um
+  iter-2  : lower 3.8041e+03, upper 5.2508e+04, gap 4.8704e+04 (1280.28%)
+            lower X/Y 1636.42 / 2167.72, upper X/Y 24900.5 / 27607.3
+    anchor alpha: 0.015 (step 0.005)
+    LAL density before/after: 1/0 bins over target, peak 5.27025/0.52387, hotspots: 1, max hotspot overflow: 60736.4, HPWL delta: 39475.6
+    LAL displacement avg/max: 123.386/254.31 grid units, 93.4975/194.49 um
+  iter-3  : lower 4.0328e+03, upper 4.3508e+04, gap 3.9476e+04 (978.87%)
+            lower X/Y 1721.4 / 2311.36, upper X/Y 22051.1 / 21457.3
+    anchor alpha: 0.02 (step 0.005)
+    LAL density before/after: 2/0 bins over target, peak 4.86168/0.519751, hotspots: 1, max hotspot overflow: 55610.8, HPWL delta: 35885.3
+    LAL displacement avg/max: 117.236/258.831 grid units, 88.7873/197.272 um
+  iter-4  : lower 4.3595e+03, upper 4.0245e+04, gap 3.5885e+04 (823.16%)
+            lower X/Y 1846.32 / 2513.14, upper X/Y 20873 / 19371.8
+    anchor alpha: 0.03 (step 0.01)
+    LAL target components per bin: 60
+    LAL density before/after: 3/0 bins over target, peak 4.9978/0.54, hotspots: 1, max hotspot overflow: 60497.5, HPWL delta: 34747.4
+    LAL displacement avg/max: 115.641/248.046 grid units, 87.6638/188.71 um
+  iter-5  : lower 4.9539e+03, upper 3.9701e+04, gap 3.4747e+04 (701.42%)
+            lower X/Y 2089.32 / 2864.58, upper X/Y 19413.2 / 20288.1
+    anchor alpha: 0.04 (step 0.01)
+    LAL density before/after: 3/1 bins over target, peak 4.29304/0.542243, hotspots: 1, max hotspot overflow: 55039.2, HPWL delta: 26862.6
+    LAL displacement avg/max: 106.922/229.159 grid units, 81.3123/174.417 um
+  iter-6  : lower 5.6970e+03, upper 3.2560e+04, gap 2.6863e+04 (471.52%)
+            lower X/Y 2552.34 / 3144.68, upper X/Y 15302.4 / 17257.2
+    anchor alpha: 0.05 (step 0.01)
+    LAL density before/after: 5/1 bins over target, peak 3.4064/0.576386, hotspots: 1, max hotspot overflow: 47922.7, HPWL delta: 26124.2
+    LAL displacement avg/max: 93.8074/207.982 grid units, 71.3952/158.356 um
+  iter-7  : lower 6.8384e+03, upper 3.2963e+04, gap 2.6124e+04 (382.02%)
+            lower X/Y 3224.49 / 3613.9, upper X/Y 13801.1 / 19161.5
+    anchor alpha: 0.06 (step 0.01)
+    LAL density before/after: 5/0 bins over target, peak 3.11077/0.533976, hotspots: 1, max hotspot overflow: 46368.7, HPWL delta: 24076.5
+    LAL displacement avg/max: 82.6459/191.159 grid units, 63.4219/145.807 um
+  iter-8  : lower 7.8762e+03, upper 3.1953e+04, gap 2.4076e+04 (305.69%)
+            lower X/Y 3903.95 / 3972.28, upper X/Y 12727.2 / 19225.5
+    anchor alpha: 0.07 (step 0.01)
+    LAL density before/after: 5/2 bins over target, peak 2.89493/0.549398, hotspots: 1, max hotspot overflow: 43518.7, HPWL delta: 21637.1
+    LAL displacement avg/max: 74.1642/167.27 grid units, 57.0391/127.579 um
+  iter-9  : lower 8.8526e+03, upper 3.0490e+04, gap 2.1637e+04 (244.41%)
+            lower X/Y 4426.2 / 4426.4, upper X/Y 12342.3 / 18147.4
+    anchor alpha: 0.09 (step 0.02)
+    LAL density before/after: 6/0 bins over target, peak 2.33761/0.517943, hotspots: 1, max hotspot overflow: 31796.7, HPWL delta: 19613.4
+    LAL displacement avg/max: 60.6675/140.401 grid units, 46.6808/107.535 um
+  iter-10 : lower 1.0731e+04, upper 3.0345e+04, gap 1.9613e+04 (182.77%)
+            lower X/Y 5239.86 / 5491.41, upper X/Y 12291 / 18053.8
+    anchor alpha: 0.11 (step 0.02)
+    LAL density before/after: 8/5 bins over target, peak 1.74841/0.567949, hotspots: 1, max hotspot overflow: 15488.7, HPWL delta: 14796.5
+    LAL displacement avg/max: 44.7484/114.01 grid units, 34.7291/92.3275 um
+  iter-11 : lower 1.2415e+04, upper 2.7212e+04, gap 1.4796e+04 (119.18%)
+            lower X/Y 6110.12 / 6305.1, upper X/Y 10839.6 / 16372.1
+    anchor alpha: 0.13 (step 0.02)
+    LAL density before/after: 6/5 bins over target, peak 1.68493/0.549398, hotspots: 1, max hotspot overflow: 22667, HPWL delta: 12197.5
+    LAL displacement avg/max: 38.4869/121.017 grid units, 29.2804/92.2206 um
+  iter-12 : lower 1.3312e+04, upper 2.5509e+04, gap 1.2197e+04 (91.63%)
+            lower X/Y 6343.42 / 6968.09, upper X/Y 11266.9 / 14242.1
+    anchor alpha: 0.15 (step 0.02)
+    LAL density before/after: 8/5 bins over target, peak 1.26467/0.59759, hotspots: 1, max hotspot overflow: 11816.7, HPWL delta: 11165.5
+    LAL displacement avg/max: 29.3956/88.219 grid units, 22.6475/68.4698 um
+  iter-13 : lower 1.4241e+04, upper 2.5406e+04, gap 1.1165e+04 (78.40%)
+            lower X/Y 7249.43 / 6991.48, upper X/Y 11420.6 / 13985.8
+    anchor alpha: 0.17 (step 0.02)
+    LAL density before/after: 9/6 bins over target, peak 1.25198/0.564819, hotspots: 1, max hotspot overflow: 11174.7, HPWL delta: 9401.38
+    LAL displacement avg/max: 24.826/84.3763 grid units, 19.2101/65.742 um
+  iter-14 : lower 1.4885e+04, upper 2.4286e+04, gap 9.4014e+03 (63.16%)
+            lower X/Y 7549.2 / 7335.72, upper X/Y 10724.3 / 13562
+    anchor alpha: 0.21 (step 0.04)
+    LAL target components per bin: 30
+    LAL density before/after: 16/7 bins over target, peak 1.41243/0.949153, hotspots: 1, max hotspot overflow: 8064.2, HPWL delta: 10894
+    LAL displacement avg/max: 29.4163/79.9767 grid units, 23.0121/63.5576 um
+  iter-15 : lower 1.5682e+04, upper 2.6576e+04, gap 1.0894e+04 (69.47%)
+            lower X/Y 7953.41 / 7728.66, upper X/Y 11213.6 / 15362.4
+    anchor alpha: 0.25 (step 0.04)
+    LAL density before/after: 13/5 bins over target, peak 1.36158/0.949153, hotspots: 1, max hotspot overflow: 7694.2, HPWL delta: 7926.23
+    LAL displacement avg/max: 19.1691/67.7574 grid units, 14.9178/53.3233 um
+  iter-16 : lower 1.7073e+04, upper 2.4999e+04, gap 7.9262e+03 (46.43%)
+            lower X/Y 8277 / 8796.12, upper X/Y 11119.5 / 13879.9
+    anchor alpha: 0.29 (step 0.04)
+    LAL density before/after: 14/4 bins over target, peak 1.11505/1.66102, hotspots: 1, max hotspot overflow: 5884.2, HPWL delta: 6344.68
+    LAL displacement avg/max: 15.271/57.9945 grid units, 11.8783/45.2282 um
+  iter-17 : lower 1.7882e+04, upper 2.4226e+04, gap 6.3447e+03 (35.48%)
+            lower X/Y 8510.69 / 9370.99, upper X/Y 10977 / 13249.3
+    anchor alpha: 0.33 (step 0.04)
+    LAL density before/after: 14/8 bins over target, peak 1.08629/0.559322, hotspots: 2, max hotspot overflow: 5182.2, HPWL delta: 4284.8
+    LAL displacement avg/max: 11.3017/50.5031 grid units, 8.71706/36.7119 um
+  iter-18 : lower 1.8537e+04, upper 2.2821e+04, gap 4.2848e+03 (23.12%)
+            lower X/Y 8712.28 / 9824.38, upper X/Y 10658.5 / 12163
+    anchor alpha: 0.37 (step 0.04)
+    LAL density before/after: 15/8 bins over target, peak 0.978428/0.949153, hotspots: 1, max hotspot overflow: 5060.2, HPWL delta: 5125.16
+    LAL displacement avg/max: 14.1483/93.1701 grid units, 10.9328/74.5603 um
+  iter-19 : lower 1.8561e+04, upper 2.3686e+04, gap 5.1252e+03 (27.61%)
+            lower X/Y 8656.27 / 9904.24, upper X/Y 11003.9 / 12681.8
+    anchor alpha: 0.41 (step 0.04)
+    LAL density before/after: 13/5 bins over target, peak 0.856189/0.567026, hotspots: 3, max hotspot overflow: 3420.2, HPWL delta: 3156.58
+    LAL displacement avg/max: 8.40746/44.213 grid units, 6.41278/32.035 um
+  iter-20 : lower 1.9190e+04, upper 2.2346e+04, gap 3.1566e+03 (16.45%)
+            lower X/Y 9085.38 / 10104.3, upper X/Y 10647.2 / 11699.1
+    anchor alpha: 0.45 (step 0.04)
+    LAL density before/after: 14/9 bins over target, peak 0.87057/0.626605, hotspots: 3, max hotspot overflow: 3254.2, HPWL delta: 2830.42
+    LAL displacement avg/max: 7.33082/37.7591 grid units, 5.61553/28.0435 um
+  iter-21 : lower 1.9088e+04, upper 2.1919e+04, gap 2.8304e+03 (14.83%)
+            lower X/Y 9053.38 / 10035, upper X/Y 10425.7 / 11493.1
+    anchor alpha: 0.49 (step 0.04)
+    LAL density before/after: 16/3 bins over target, peak 0.80226/0.949153, hotspots: 1, max hotspot overflow: 2308.2, HPWL delta: 3827.67
+    LAL displacement avg/max: 10.0227/41.3882 grid units, 7.61583/30.9604 um
+  iter-22 : lower 1.9124e+04, upper 2.2951e+04, gap 3.8277e+03 (20.02%)
+            lower X/Y 9009.8 / 10113.8, upper X/Y 11043 / 11908.3
+    anchor alpha: 0.53 (step 0.04)
+    LAL density before/after: 8/6 bins over target, peak 0.791474/0.711864, hotspots: 3, max hotspot overflow: 2076.96, HPWL delta: 2844.54
+    LAL displacement avg/max: 7.54764/81.534 grid units, 5.81431/65.9926 um
+  iter-23 : lower 1.9807e+04, upper 2.2651e+04, gap 2.8445e+03 (14.36%)
+            lower X/Y 9463.47 / 10343.2, upper X/Y 10909.5 / 11741.7
+    anchor alpha: 0.57 (step 0.04)
+    LAL density before/after: 11/6 bins over target, peak 0.725218/0.563945, hotspots: 4, max hotspot overflow: 2228.2, HPWL delta: 3573.92
+    LAL displacement avg/max: 7.69663/50.7038 grid units, 5.96688/36.587 um
+  iter-24 : lower 1.9793e+04, upper 2.3367e+04, gap 3.5739e+03 (18.06%)
+            lower X/Y 9521.4 / 10271.8, upper X/Y 11115.1 / 12252
+    anchor alpha: 0.61 (step 0.04)
+    LAL density before/after: 11/9 bins over target, peak 0.715973/0.949153, hotspots: 3, max hotspot overflow: 2016.2, HPWL delta: 2962
+    LAL displacement avg/max: 6.87081/61.817 grid units, 5.18345/49.2876 um
+  iter-25 : lower 2.0230e+04, upper 2.3192e+04, gap 2.9620e+03 (14.64%)
+            lower X/Y 9538.67 / 10691.2, upper X/Y 11163.9 / 12028
+    anchor alpha: 0.65 (step 0.04)
+    LAL density before/after: 12/9 bins over target, peak 0.676425/0.560863, hotspots: 4, max hotspot overflow: 1644.2, HPWL delta: 2819.54
+    LAL displacement avg/max: 7.01198/40.5311 grid units, 5.34467/29.1948 um
+  iter-26 : lower 2.0363e+04, upper 2.3183e+04, gap 2.8195e+03 (13.85%)
+            lower X/Y 9763.19 / 10600.1, upper X/Y 11282.2 / 11900.7
+  current weighted HPWL: 23182.8um
+[0;36mGlobal placement completed[0m
+(wall time: 0.170364s, cpu time: 0.125045)
+(peak memory: 5401MB,  current memory: 5401MB)
+Max row width in grid unit : 0
+------------------------------------------------------------
+Start standard cluster well legalization
+  Well max plug distance: 450um, 625 
+  GridValueX: 0.72 um
+  Well spacing: 1.53um, 3
+  Well tap cell width: 2
+Max movable component width: 20
+Using default gridded row width: 2*max_unplug_length_
+  Total number of columns: 1
+  Gridded row width: 281.52um, 391
+Maximum possible number of gridded rows in a column: 51
+  Estimated gridded capacity:
+    stripes                     : 1
+    predicted overflowing       : 0
+    estimated rows              : 40
+    reserved width per row      : 6
+    target row density          : 0.54
+    raw component area          : 71872
+    required gridded area       : 49646
+    available gridded area      : 73748
+    predicted overflow area     : 0
+    unplaceable components      : 0
+    single-region fallbacks     : 0
+    raw/gridded utilization     : 0.974562 / 0.673184
+Form component clustering
+  component clustering: all stripes legalized
+  current weighted HPWL: 30557.9um
+Flip cluster orientation
+  Orientation phase optimization:
+    completed sweeps : 1
+    accepted flips   : 0
+    optimized HPWL   : 30689.2um
+  orientation phase improvement: 0um
+  current weighted HPWL: 30689.2um
+  Actual gridded utilization:
+    legalized rows              : 28
+    occupied row area           : 99939
+    allocated row area          : 131144
+Insert well tap cells
+Insertion complete: 56 well tap cell created (row-end pattern)
+Skip creating end cap cells
+Final gridded placement legality:
+  legal                         : 1
+  total violations              : 0
+  movable / assigned components: 1024 / 1024
+  unassigned / duplicate        : 0 / 0
+  invalid references            : 0
+  row boundary / overlap        : 0 / 0
+  component boundary / overlap  : 0 / 0
+  component Y / orientation     : 0 / 0
+  physical completion           : 0
+    missing taps / tap geometry : 0 / 0
+    tap spacing                 : 0
+    tap coverage / worst gap    : 0 / 138.96um
+    missing caps / cap geometry : 0 / 0
+    cap/tap overlap / count     : 0 / 0
+  current weighted HPWL: 30689.2um
+[0;36mStandard Cluster Well Legalization completed[0m
+(wall time: 0.0472511s, cpu time: 0.003611)
+(peak memory: 5401MB,  current memory: 5401MB)
+Writing PP and NP rect file: dali_outppnp.rect
+Writing N-well rect file: dali_outwell.rect
+Writing cluster rect file: dali_out_router.cluster
+------------------------------------------------------------
+Start I/O Placement
+[0;36mI/O Placement complete![0m
+IoPlace flag not specified, use --auto-place by default
+------------------------------------------------------------
+Start I/O Placement
+[0;36mI/O Placement complete![0m
+Export Pplus/Nplus fillings to PhyDB
+Export N wells to PhyDB
+Warning: Not enough metal layers for POWER/GROUND reinforcement!
+if m1 is V, requires m6; if m1 is H, requires m7.
+Warning: Not enough metal layers for POWER/GROUND reinforcement!
+if m1 is V, requires m6; if m1 is H, requires m7.
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__0
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__0
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__2
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__2
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__4
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__4
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__6
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__6
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__8
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__8
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__10
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__10
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__12
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__12
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__14
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__14
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__16
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__16
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__18
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__18
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__20
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__20
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__22
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__22
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__24
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__24
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__26
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__26
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__28
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__28
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__30
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__30
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__32
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__32
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__34
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__34
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__36
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__36
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__38
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__38
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__40
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__40
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__42
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__42
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__44
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__44
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__46
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__46
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__48
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__48
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__50
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__50
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__52
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__52
+warning: UNABLE TO PATTERN ROUTE POWER: __well_tap__54
+warning: UNABLE TO PATTERN ROUTE GROUND: __well_tap__54
+ATTENTION: SOME CELLS FAIL TO ROUTE!
+power/ground routing done!
+Writing def to layout/power.def
+def writing completes
+WARNING: Numa support configured but not present at runtime.  Assuming numa topology matches socket topology.
+writing guide file: layout/output.guide
+Writing def to layout/output.def
+def writing completes
+
+WARNING: LATCHINV<>: center diffusion spacing asjusted (orig: 12; .rect: 21); using .rect file value
+WARNING: FAX1<>: center diffusion spacing asjusted (orig: 12; .rect: 19); using .rect file value

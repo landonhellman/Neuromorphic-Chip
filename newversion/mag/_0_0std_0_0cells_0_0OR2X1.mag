@@ -1,0 +1,117 @@
+magic
+tech scmos
+timestamp 1794281606
+<< nwell >>
+rect 2 18 46 50
+<< pwell >>
+rect 2 1 46 18
+<< ntransistor >>
+rect 14 7 16 12
+rect 23 7 25 12
+rect 32 7 34 12
+<< ptransistor >>
+rect 14 24 16 44
+rect 23 24 25 44
+rect 32 24 34 44
+<< ndiffusion >>
+rect 13 7 14 12
+rect 16 7 17 12
+rect 22 7 23 12
+rect 25 7 26 12
+rect 31 7 32 12
+rect 34 7 35 12
+<< pdiffusion >>
+rect 8 32 14 44
+rect 13 24 14 32
+rect 16 24 23 44
+rect 25 32 32 44
+rect 25 24 26 32
+rect 31 24 32 32
+rect 34 32 40 44
+rect 34 24 35 32
+<< ndcontact >>
+rect 8 7 13 12
+rect 17 7 22 12
+rect 26 7 31 12
+rect 35 7 40 12
+<< pdcontact >>
+rect 8 24 13 32
+rect 26 24 31 32
+rect 35 24 40 32
+<< polysilicon >>
+rect 14 44 16 49
+rect 23 44 25 49
+rect 32 44 34 48
+rect 14 12 16 24
+rect 23 12 25 24
+rect 32 12 34 24
+rect 14 4 16 7
+rect 23 4 25 7
+rect 32 4 34 7
+<< polycontact >>
+rect 11 49 16 54
+rect 23 49 28 54
+rect 32 48 37 54
+<< metal1 >>
+rect 23 55 24 56
+rect 23 54 29 55
+rect 6 49 11 54
+rect 19 50 23 54
+rect 28 53 29 54
+rect 32 46 37 48
+rect 18 43 37 46
+rect 9 20 12 24
+rect 18 20 21 43
+rect 27 32 30 35
+rect 35 22 40 24
+rect 9 16 21 20
+rect 18 12 21 16
+rect 35 18 46 22
+rect 27 12 30 15
+rect 35 12 40 18
+rect 6 9 8 12
+rect 8 5 13 7
+rect 26 5 31 7
+<< m2contact >>
+rect 24 55 29 60
+rect 1 49 6 54
+rect 26 35 31 40
+rect 1 9 6 14
+rect 26 15 31 20
+rect 46 17 51 22
+<< metal2 >>
+rect 29 55 47 60
+rect 6 49 18 54
+rect 8 43 18 49
+rect 33 44 47 55
+rect 17 35 26 39
+rect 17 31 22 35
+rect -3 27 51 31
+rect 35 22 45 23
+rect 1 4 6 9
+rect 26 4 31 15
+rect 35 17 46 22
+rect 35 8 45 17
+rect -3 0 51 4
+<< labels >>
+rlabel pdiffusion 35 25 35 25 3 Y
+rlabel ndiffusion 35 8 35 8 3 Y
+rlabel polysilicon 33 13 33 13 3 _Y
+rlabel ndiffusion 26 8 26 8 3 GND
+rlabel pdiffusion 26 25 26 25 3 Vdd
+rlabel polysilicon 24 22 24 22 3 A
+rlabel ndiffusion 17 8 17 8 3 _Y
+rlabel polysilicon 15 22 15 22 3 B
+rlabel ndcontact 9 8 9 8 3 GND
+rlabel pdcontact 9 25 9 25 3 _Y
+rlabel metal2 41 20 41 20 7 Y
+port 6 w signal output
+rlabel metal2 3 1 3 1 2 GND
+port 7 ne ground default
+rlabel metal2 3 29 3 29 3 Vdd
+port 8 e power default
+rlabel metal2 39 56 39 56 5 A
+port 9 s signal input
+rlabel metal2 13 47 13 47 5 B
+port 10 s signal input
+<< end >>

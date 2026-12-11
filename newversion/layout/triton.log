@@ -1,0 +1,1918 @@
+
+reading lef ...
+USEMINSPACING OBS ON
+
+units:       1000
+#layers:     11
+#macros:     11
+#vias:       4
+#viarulegen: 0
+
+reading def ...
+
+design:      backprop_core
+die area:    ( 7200 14580 ) ( 293040 306180 )
+trackPts:    10
+defvias:     0
+#components: 1082
+#terminals:  31
+#snets:      2
+#nets:       1063
+
+reading guide ...
+
+#guides:     17568
+Warning: m1 does not have viaDef align with layer direction, generating new viaDef v1_FR...
+Warning: m2 does not have viaDef align with layer direction, generating new viaDef v2_FR...
+Warning: m3 does not have viaDef align with layer direction, generating new viaDef v3_FR...
+Warning: m4 does not have viaDef align with layer direction, generating new viaDef v4_FR...
+done initConstraintLayerIdx
+List of default vias:
+  Layer v1
+    default via: v1_FR
+  Layer v2
+    default via: v2_FR
+  Layer v3
+    default via: v3_FR
+  Layer v4
+    default via: v4_FR
+Writing reference output def (routed.def.ref)...
+
+libcell analysis ...
+
+instance analysis ...
+#unique instances = 133
+
+init region query ...
+  complete FR_MASTERSLICE
+  complete FR_VIA
+  complete m1
+  complete v1
+  complete m2
+  complete v2
+  complete m3
+  complete v3
+  complete m4
+  complete v4
+  complete m5
+
+FR_MASTERSLICE shape region query size = 0
+FR_VIA shape region query size = 0
+m1 shape region query size = 34997
+v1 shape region query size = 6449
+m2 shape region query size = 23799
+v2 shape region query size = 2104
+m3 shape region query size = 6312
+v3 shape region query size = 2104
+m4 shape region query size = 2191
+v4 shape region query size = 58
+m5 shape region query size = 62
+
+
+start pin access
+  complete 100 pins
+  complete 200 pins
+  complete 300 pins
+  complete 400 pins
+  complete 426 pins
+  complete 100 unique inst patterns
+  complete 131 unique inst patterns
+  complete 565 groups
+Expt1 runtime (pin-level access point gen): 0.402171
+Expt2 runtime (design-level access pattern gen): 0.0688774
+#scanned instances     = 1082
+#unique  instances     = 133
+#stdCellGenAp          = 3771
+#stdCellValidPlanarAp  = 1295
+#stdCellValidViaAp     = 1703
+#stdCellPinNoAp        = 0
+#stdCellPinCnt         = 2943
+#instTermValidViaApCnt = 0
+#macroGenAp            = 0
+#macroValidPlanarAp    = 0
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+
+complete pin access
+cpu time = 00:00:01, elapsed time = 00:00:00, memory = 15.18 (MB), peak = 15.18 (MB)
+
+post process guides ...
+GCELLGRID X 14580 DO 13 STEP 21600 ;
+GCELLGRID Y 7200 DO 13 STEP 21600 ;
+  complete 10000 orig guides
+  complete FR_MASTERSLICE
+  complete FR_VIA
+  complete m1
+  complete v1
+  complete m2
+  complete v2
+  complete m3
+  complete v3
+  complete m4
+  complete v4
+  complete m5
+Error: genGuides_final pin not in any guide
+
+building cmap ... 
+
+init guide query ...
+  complete FR_MASTERSLICE (guide)
+  complete FR_VIA (guide)
+  complete m1 (guide)
+  complete v1 (guide)
+  complete m2 (guide)
+  complete v2 (guide)
+  complete m3 (guide)
+  complete v3 (guide)
+  complete m4 (guide)
+  complete v4 (guide)
+  complete m5 (guide)
+
+FR_MASTERSLICE guide region query size = 0
+FR_VIA guide region query size = 0
+m1 guide region query size = 319
+v1 guide region query size = 0
+m2 guide region query size = 1589
+v2 guide region query size = 0
+m3 guide region query size = 574
+v3 guide region query size = 0
+m4 guide region query size = 73
+v4 guide region query size = 0
+m5 guide region query size = 40
+
+init gr pin query ...
+
+post process initialize RPin region query ...
+
+
+start track assignment
+Done with 933 vertical wires in 1 frboxes and 1662 horizontal wires in 1 frboxes.
+Done with 271 vertical wires in 1 frboxes and 1062 horizontal wires in 1 frboxes.
+
+complete track assignment
+cpu time = 00:00:00, elapsed time = 00:00:00, memory = 25.12 (MB), peak = 25.12 (MB)
+Waring: no output def specified, skipped writing track assignment def
+
+start routing data preparation
+cpu time = 00:00:00, elapsed time = 00:00:00, memory = 25.12 (MB), peak = 25.12 (MB)
+
+start detail routing ...
+start 0th optimization iteration ...
+    completing 10% with 0 violations
+    elapsed time = 00:00:02, memory = 50.28 (MB)
+    completing 20% with 136 violations
+    elapsed time = 00:00:06, memory = 80.27 (MB)
+    completing 30% with 375 violations
+    elapsed time = 00:00:08, memory = 85.36 (MB)
+    completing 40% with 463 violations
+    elapsed time = 00:00:10, memory = 85.36 (MB)
+  number of violations = 607
+cpu time = 00:00:10, elapsed time = 00:00:10, memory = 377.11 (MB), peak = 377.11 (MB)
+total wire length = 41235 um
+total wire length on LAYER m1 = 1012 um
+total wire length on LAYER m2 = 11766 um
+total wire length on LAYER m3 = 15553 um
+total wire length on LAYER m4 = 10487 um
+total wire length on LAYER m5 = 2415 um
+total number of vias = 4752
+up-via summary (total 4752):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     299
+             m2    3197
+             m3    1165
+             m4      91
+-----------------------
+                   4752
+
+
+start 1st optimization iteration ...
+    completing 10% with 607 violations
+    elapsed time = 00:00:00, memory = 383.87 (MB)
+    completing 20% with 607 violations
+    elapsed time = 00:00:00, memory = 388.51 (MB)
+    completing 30% with 607 violations
+    elapsed time = 00:00:00, memory = 388.51 (MB)
+    completing 40% with 607 violations
+    elapsed time = 00:00:00, memory = 388.51 (MB)
+    completing 50% with 599 violations
+    elapsed time = 00:00:00, memory = 409.26 (MB)
+    completing 60% with 599 violations
+    elapsed time = 00:00:01, memory = 414.16 (MB)
+    completing 70% with 492 violations
+    elapsed time = 00:00:01, memory = 414.16 (MB)
+    completing 80% with 492 violations
+    elapsed time = 00:00:02, memory = 416.99 (MB)
+    completing 90% with 410 violations
+    elapsed time = 00:00:03, memory = 421.09 (MB)
+    completing 100% with 287 violations
+    elapsed time = 00:00:03, memory = 421.09 (MB)
+  number of violations = 287
+cpu time = 00:00:04, elapsed time = 00:00:03, memory = 421.09 (MB), peak = 429.94 (MB)
+total wire length = 40610 um
+total wire length on LAYER m1 = 808 um
+total wire length on LAYER m2 = 11012 um
+total wire length on LAYER m3 = 14840 um
+total wire length on LAYER m4 = 11123 um
+total wire length on LAYER m5 = 2825 um
+total number of vias = 4676
+up-via summary (total 4676):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     234
+             m2    3149
+             m3    1185
+             m4     108
+-----------------------
+                   4676
+
+
+start 2nd optimization iteration ...
+    completing 10% with 287 violations
+    elapsed time = 00:00:00, memory = 425.21 (MB)
+    completing 20% with 287 violations
+    elapsed time = 00:00:00, memory = 425.73 (MB)
+    completing 30% with 287 violations
+    elapsed time = 00:00:00, memory = 427.79 (MB)
+    completing 40% with 287 violations
+    elapsed time = 00:00:00, memory = 428.05 (MB)
+    completing 50% with 257 violations
+    elapsed time = 00:00:00, memory = 428.05 (MB)
+    completing 60% with 257 violations
+    elapsed time = 00:00:00, memory = 428.05 (MB)
+    completing 70% with 250 violations
+    elapsed time = 00:00:01, memory = 438.04 (MB)
+    completing 80% with 250 violations
+    elapsed time = 00:00:01, memory = 444.68 (MB)
+    completing 90% with 247 violations
+    elapsed time = 00:00:03, memory = 454.53 (MB)
+    completing 100% with 267 violations
+    elapsed time = 00:00:03, memory = 454.53 (MB)
+  number of violations = 267
+cpu time = 00:00:04, elapsed time = 00:00:03, memory = 454.53 (MB), peak = 454.53 (MB)
+total wire length = 40481 um
+total wire length on LAYER m1 = 842 um
+total wire length on LAYER m2 = 10677 um
+total wire length on LAYER m3 = 14678 um
+total wire length on LAYER m4 = 11403 um
+total wire length on LAYER m5 = 2878 um
+total number of vias = 4697
+up-via summary (total 4697):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     247
+             m2    3138
+             m3    1212
+             m4     100
+-----------------------
+                   4697
+
+
+start 3rd optimization iteration ...
+    completing 10% with 267 violations
+    elapsed time = 00:00:02, memory = 454.53 (MB)
+    completing 20% with 246 violations
+    elapsed time = 00:00:04, memory = 460.97 (MB)
+    completing 30% with 226 violations
+    elapsed time = 00:00:06, memory = 460.97 (MB)
+    completing 40% with 194 violations
+    elapsed time = 00:00:07, memory = 460.97 (MB)
+  number of violations = 180
+cpu time = 00:00:07, elapsed time = 00:00:07, memory = 460.97 (MB), peak = 460.97 (MB)
+total wire length = 40488 um
+total wire length on LAYER m1 = 825 um
+total wire length on LAYER m2 = 10709 um
+total wire length on LAYER m3 = 14722 um
+total wire length on LAYER m4 = 11336 um
+total wire length on LAYER m5 = 2894 um
+total number of vias = 4705
+up-via summary (total 4705):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     251
+             m2    3141
+             m3    1213
+             m4     100
+-----------------------
+                   4705
+
+
+start 4th optimization iteration ...
+    completing 10% with 180 violations
+    elapsed time = 00:00:00, memory = 460.97 (MB)
+    completing 20% with 145 violations
+    elapsed time = 00:00:01, memory = 460.97 (MB)
+    completing 30% with 132 violations
+    elapsed time = 00:00:04, memory = 460.97 (MB)
+    completing 40% with 113 violations
+    elapsed time = 00:00:06, memory = 461.23 (MB)
+  number of violations = 95
+cpu time = 00:00:06, elapsed time = 00:00:06, memory = 461.23 (MB), peak = 461.23 (MB)
+total wire length = 40468 um
+total wire length on LAYER m1 = 842 um
+total wire length on LAYER m2 = 10500 um
+total wire length on LAYER m3 = 14751 um
+total wire length on LAYER m4 = 11490 um
+total wire length on LAYER m5 = 2883 um
+total number of vias = 4738
+up-via summary (total 4738):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     250
+             m2    3156
+             m3    1232
+             m4     100
+-----------------------
+                   4738
+
+
+start 5th optimization iteration ...
+    completing 10% with 95 violations
+    elapsed time = 00:00:00, memory = 461.23 (MB)
+    completing 20% with 95 violations
+    elapsed time = 00:00:00, memory = 461.23 (MB)
+    completing 30% with 95 violations
+    elapsed time = 00:00:00, memory = 461.23 (MB)
+    completing 40% with 95 violations
+    elapsed time = 00:00:00, memory = 461.23 (MB)
+    completing 50% with 91 violations
+    elapsed time = 00:00:00, memory = 461.23 (MB)
+    completing 60% with 91 violations
+    elapsed time = 00:00:00, memory = 461.23 (MB)
+    completing 70% with 73 violations
+    elapsed time = 00:00:01, memory = 461.23 (MB)
+    completing 80% with 73 violations
+    elapsed time = 00:00:02, memory = 461.23 (MB)
+    completing 90% with 60 violations
+    elapsed time = 00:00:04, memory = 461.23 (MB)
+    completing 100% with 60 violations
+    elapsed time = 00:00:04, memory = 461.23 (MB)
+  number of violations = 60
+cpu time = 00:00:04, elapsed time = 00:00:04, memory = 461.23 (MB), peak = 461.23 (MB)
+total wire length = 40525 um
+total wire length on LAYER m1 = 830 um
+total wire length on LAYER m2 = 10568 um
+total wire length on LAYER m3 = 14795 um
+total wire length on LAYER m4 = 11446 um
+total wire length on LAYER m5 = 2883 um
+total number of vias = 4743
+up-via summary (total 4743):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     254
+             m2    3163
+             m3    1226
+             m4     100
+-----------------------
+                   4743
+
+
+start 6th optimization iteration ...
+    completing 10% with 60 violations
+    elapsed time = 00:00:00, memory = 461.23 (MB)
+    completing 20% with 60 violations
+    elapsed time = 00:00:00, memory = 461.23 (MB)
+    completing 30% with 60 violations
+    elapsed time = 00:00:00, memory = 461.23 (MB)
+    completing 40% with 60 violations
+    elapsed time = 00:00:00, memory = 461.23 (MB)
+    completing 50% with 55 violations
+    elapsed time = 00:00:00, memory = 461.23 (MB)
+    completing 60% with 55 violations
+    elapsed time = 00:00:00, memory = 461.23 (MB)
+    completing 70% with 50 violations
+    elapsed time = 00:00:00, memory = 461.23 (MB)
+    completing 80% with 50 violations
+    elapsed time = 00:00:02, memory = 461.23 (MB)
+    completing 90% with 40 violations
+    elapsed time = 00:00:02, memory = 467.87 (MB)
+    completing 100% with 26 violations
+    elapsed time = 00:00:02, memory = 467.87 (MB)
+  number of violations = 26
+cpu time = 00:00:03, elapsed time = 00:00:02, memory = 467.87 (MB), peak = 467.87 (MB)
+total wire length = 40620 um
+total wire length on LAYER m1 = 820 um
+total wire length on LAYER m2 = 10608 um
+total wire length on LAYER m3 = 14944 um
+total wire length on LAYER m4 = 11389 um
+total wire length on LAYER m5 = 2856 um
+total number of vias = 4767
+up-via summary (total 4767):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     257
+             m2    3188
+             m3    1224
+             m4      98
+-----------------------
+                   4767
+
+
+start 7th optimization iteration ...
+    completing 10% with 26 violations
+    elapsed time = 00:00:00, memory = 467.87 (MB)
+    completing 20% with 26 violations
+    elapsed time = 00:00:00, memory = 467.87 (MB)
+    completing 30% with 26 violations
+    elapsed time = 00:00:00, memory = 467.87 (MB)
+    completing 40% with 26 violations
+    elapsed time = 00:00:00, memory = 467.87 (MB)
+    completing 50% with 15 violations
+    elapsed time = 00:00:00, memory = 467.87 (MB)
+    completing 60% with 15 violations
+    elapsed time = 00:00:00, memory = 467.87 (MB)
+    completing 70% with 14 violations
+    elapsed time = 00:00:00, memory = 467.87 (MB)
+    completing 80% with 14 violations
+    elapsed time = 00:00:01, memory = 467.87 (MB)
+    completing 90% with 13 violations
+    elapsed time = 00:00:01, memory = 467.87 (MB)
+    completing 100% with 13 violations
+    elapsed time = 00:00:01, memory = 467.87 (MB)
+  number of violations = 13
+cpu time = 00:00:02, elapsed time = 00:00:01, memory = 467.87 (MB), peak = 467.87 (MB)
+total wire length = 40594 um
+total wire length on LAYER m1 = 800 um
+total wire length on LAYER m2 = 10594 um
+total wire length on LAYER m3 = 14894 um
+total wire length on LAYER m4 = 11446 um
+total wire length on LAYER m5 = 2856 um
+total number of vias = 4768
+up-via summary (total 4768):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     255
+             m2    3185
+             m3    1230
+             m4      98
+-----------------------
+                   4768
+
+
+start 8th optimization iteration ...
+    completing 10% with 13 violations
+    elapsed time = 00:00:00, memory = 467.87 (MB)
+    completing 20% with 13 violations
+    elapsed time = 00:00:00, memory = 467.87 (MB)
+    completing 30% with 13 violations
+    elapsed time = 00:00:00, memory = 467.87 (MB)
+    completing 40% with 13 violations
+    elapsed time = 00:00:00, memory = 467.87 (MB)
+    completing 50% with 12 violations
+    elapsed time = 00:00:00, memory = 467.87 (MB)
+    completing 60% with 12 violations
+    elapsed time = 00:00:00, memory = 467.87 (MB)
+    completing 70% with 12 violations
+    elapsed time = 00:00:00, memory = 467.87 (MB)
+    completing 80% with 12 violations
+    elapsed time = 00:00:00, memory = 467.87 (MB)
+    completing 90% with 5 violations
+    elapsed time = 00:00:01, memory = 469.67 (MB)
+    completing 100% with 5 violations
+    elapsed time = 00:00:01, memory = 469.67 (MB)
+  number of violations = 5
+cpu time = 00:00:01, elapsed time = 00:00:01, memory = 469.67 (MB), peak = 469.67 (MB)
+total wire length = 40584 um
+total wire length on LAYER m1 = 791 um
+total wire length on LAYER m2 = 10580 um
+total wire length on LAYER m3 = 14894 um
+total wire length on LAYER m4 = 11460 um
+total wire length on LAYER m5 = 2856 um
+total number of vias = 4765
+up-via summary (total 4765):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     251
+             m2    3185
+             m3    1231
+             m4      98
+-----------------------
+                   4765
+
+
+start 9th optimization iteration ...
+    completing 10% with 5 violations
+    elapsed time = 00:00:00, memory = 469.67 (MB)
+    completing 20% with 5 violations
+    elapsed time = 00:00:00, memory = 469.67 (MB)
+    completing 30% with 5 violations
+    elapsed time = 00:00:00, memory = 469.67 (MB)
+    completing 40% with 5 violations
+    elapsed time = 00:00:00, memory = 469.67 (MB)
+    completing 50% with 5 violations
+    elapsed time = 00:00:00, memory = 469.67 (MB)
+    completing 60% with 5 violations
+    elapsed time = 00:00:00, memory = 469.67 (MB)
+    completing 70% with 5 violations
+    elapsed time = 00:00:00, memory = 469.67 (MB)
+    completing 80% with 5 violations
+    elapsed time = 00:00:00, memory = 469.67 (MB)
+    completing 90% with 5 violations
+    elapsed time = 00:00:03, memory = 470.45 (MB)
+    completing 100% with 5 violations
+    elapsed time = 00:00:03, memory = 470.45 (MB)
+  number of violations = 5
+cpu time = 00:00:03, elapsed time = 00:00:03, memory = 470.45 (MB), peak = 470.45 (MB)
+total wire length = 40584 um
+total wire length on LAYER m1 = 791 um
+total wire length on LAYER m2 = 10580 um
+total wire length on LAYER m3 = 14894 um
+total wire length on LAYER m4 = 11460 um
+total wire length on LAYER m5 = 2856 um
+total number of vias = 4765
+up-via summary (total 4765):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     251
+             m2    3185
+             m3    1231
+             m4      98
+-----------------------
+                   4765
+
+
+start 10th optimization iteration ...
+    completing 10% with 5 violations
+    elapsed time = 00:00:00, memory = 470.45 (MB)
+    completing 20% with 4 violations
+    elapsed time = 00:00:01, memory = 470.45 (MB)
+    completing 30% with 4 violations
+    elapsed time = 00:00:02, memory = 470.45 (MB)
+    completing 40% with 4 violations
+    elapsed time = 00:00:02, memory = 470.45 (MB)
+  number of violations = 4
+cpu time = 00:00:02, elapsed time = 00:00:02, memory = 470.45 (MB), peak = 470.45 (MB)
+total wire length = 40597 um
+total wire length on LAYER m1 = 788 um
+total wire length on LAYER m2 = 10589 um
+total wire length on LAYER m3 = 14907 um
+total wire length on LAYER m4 = 11457 um
+total wire length on LAYER m5 = 2854 um
+total number of vias = 4765
+up-via summary (total 4765):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     249
+             m2    3188
+             m3    1230
+             m4      98
+-----------------------
+                   4765
+
+
+start 11th optimization iteration ...
+    completing 10% with 4 violations
+    elapsed time = 00:00:00, memory = 470.45 (MB)
+    completing 20% with 4 violations
+    elapsed time = 00:00:01, memory = 470.45 (MB)
+    completing 30% with 4 violations
+    elapsed time = 00:00:02, memory = 470.45 (MB)
+    completing 40% with 4 violations
+    elapsed time = 00:00:02, memory = 470.45 (MB)
+  number of violations = 4
+cpu time = 00:00:03, elapsed time = 00:00:03, memory = 470.45 (MB), peak = 470.45 (MB)
+total wire length = 40597 um
+total wire length on LAYER m1 = 788 um
+total wire length on LAYER m2 = 10589 um
+total wire length on LAYER m3 = 14907 um
+total wire length on LAYER m4 = 11457 um
+total wire length on LAYER m5 = 2854 um
+total number of vias = 4765
+up-via summary (total 4765):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     249
+             m2    3188
+             m3    1230
+             m4      98
+-----------------------
+                   4765
+
+
+start 12th optimization iteration ...
+    completing 10% with 4 violations
+    elapsed time = 00:00:00, memory = 470.45 (MB)
+    completing 20% with 4 violations
+    elapsed time = 00:00:00, memory = 470.45 (MB)
+    completing 30% with 4 violations
+    elapsed time = 00:00:00, memory = 470.45 (MB)
+    completing 40% with 4 violations
+    elapsed time = 00:00:00, memory = 470.45 (MB)
+    completing 50% with 4 violations
+    elapsed time = 00:00:00, memory = 470.45 (MB)
+    completing 60% with 4 violations
+    elapsed time = 00:00:00, memory = 470.45 (MB)
+    completing 70% with 4 violations
+    elapsed time = 00:00:00, memory = 470.45 (MB)
+    completing 80% with 4 violations
+    elapsed time = 00:00:02, memory = 470.45 (MB)
+    completing 90% with 4 violations
+    elapsed time = 00:00:02, memory = 470.45 (MB)
+    completing 100% with 4 violations
+    elapsed time = 00:00:02, memory = 470.45 (MB)
+  number of violations = 4
+cpu time = 00:00:02, elapsed time = 00:00:02, memory = 470.45 (MB), peak = 479.27 (MB)
+total wire length = 40583 um
+total wire length on LAYER m1 = 788 um
+total wire length on LAYER m2 = 10578 um
+total wire length on LAYER m3 = 14958 um
+total wire length on LAYER m4 = 11414 um
+total wire length on LAYER m5 = 2843 um
+total number of vias = 4762
+up-via summary (total 4762):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     249
+             m2    3186
+             m3    1231
+             m4      96
+-----------------------
+                   4762
+
+
+start 13th optimization iteration ...
+    completing 10% with 4 violations
+    elapsed time = 00:00:00, memory = 470.45 (MB)
+    completing 20% with 4 violations
+    elapsed time = 00:00:00, memory = 470.45 (MB)
+    completing 30% with 4 violations
+    elapsed time = 00:00:00, memory = 470.45 (MB)
+    completing 40% with 4 violations
+    elapsed time = 00:00:00, memory = 470.45 (MB)
+    completing 50% with 4 violations
+    elapsed time = 00:00:00, memory = 470.45 (MB)
+    completing 60% with 4 violations
+    elapsed time = 00:00:00, memory = 470.45 (MB)
+    completing 70% with 4 violations
+    elapsed time = 00:00:00, memory = 470.45 (MB)
+    completing 80% with 4 violations
+    elapsed time = 00:00:01, memory = 470.45 (MB)
+    completing 90% with 4 violations
+    elapsed time = 00:00:01, memory = 473.99 (MB)
+    completing 100% with 4 violations
+    elapsed time = 00:00:01, memory = 473.99 (MB)
+  number of violations = 4
+cpu time = 00:00:02, elapsed time = 00:00:01, memory = 473.99 (MB), peak = 479.27 (MB)
+total wire length = 40596 um
+total wire length on LAYER m1 = 791 um
+total wire length on LAYER m2 = 10574 um
+total wire length on LAYER m3 = 14937 um
+total wire length on LAYER m4 = 11429 um
+total wire length on LAYER m5 = 2862 um
+total number of vias = 4762
+up-via summary (total 4762):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     251
+             m2    3185
+             m3    1228
+             m4      98
+-----------------------
+                   4762
+
+
+start 14th optimization iteration ...
+    completing 10% with 4 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 20% with 4 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 30% with 4 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 40% with 4 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 50% with 4 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 60% with 4 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 70% with 4 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 80% with 4 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 90% with 3 violations
+    elapsed time = 00:00:01, memory = 473.99 (MB)
+    completing 100% with 3 violations
+    elapsed time = 00:00:01, memory = 473.99 (MB)
+  number of violations = 3
+cpu time = 00:00:01, elapsed time = 00:00:01, memory = 473.99 (MB), peak = 479.27 (MB)
+total wire length = 40593 um
+total wire length on LAYER m1 = 788 um
+total wire length on LAYER m2 = 10549 um
+total wire length on LAYER m3 = 14910 um
+total wire length on LAYER m4 = 11481 um
+total wire length on LAYER m5 = 2862 um
+total number of vias = 4761
+up-via summary (total 4761):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     249
+             m2    3184
+             m3    1230
+             m4      98
+-----------------------
+                   4761
+
+
+start 15th optimization iteration ...
+    completing 10% with 3 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 20% with 3 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 30% with 3 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 40% with 3 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 50% with 3 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 60% with 3 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 70% with 3 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 80% with 3 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 90% with 3 violations
+    elapsed time = 00:00:01, memory = 473.99 (MB)
+    completing 100% with 3 violations
+    elapsed time = 00:00:01, memory = 473.99 (MB)
+  number of violations = 3
+cpu time = 00:00:01, elapsed time = 00:00:01, memory = 473.99 (MB), peak = 479.27 (MB)
+total wire length = 40610 um
+total wire length on LAYER m1 = 804 um
+total wire length on LAYER m2 = 10584 um
+total wire length on LAYER m3 = 14916 um
+total wire length on LAYER m4 = 11441 um
+total wire length on LAYER m5 = 2862 um
+total number of vias = 4762
+up-via summary (total 4762):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     251
+             m2    3185
+             m3    1228
+             m4      98
+-----------------------
+                   4762
+
+
+start 16th optimization iteration ...
+    completing 10% with 3 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 20% with 3 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 30% with 3 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 40% with 3 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 50% with 3 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 60% with 3 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 70% with 3 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 80% with 3 violations
+    elapsed time = 00:00:00, memory = 473.99 (MB)
+    completing 90% with 3 violations
+    elapsed time = 00:00:02, memory = 482.94 (MB)
+    completing 100% with 3 violations
+    elapsed time = 00:00:02, memory = 482.94 (MB)
+  number of violations = 3
+cpu time = 00:00:02, elapsed time = 00:00:02, memory = 482.94 (MB), peak = 482.94 (MB)
+total wire length = 40610 um
+total wire length on LAYER m1 = 804 um
+total wire length on LAYER m2 = 10584 um
+total wire length on LAYER m3 = 14916 um
+total wire length on LAYER m4 = 11441 um
+total wire length on LAYER m5 = 2862 um
+total number of vias = 4762
+up-via summary (total 4762):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     251
+             m2    3185
+             m3    1228
+             m4      98
+-----------------------
+                   4762
+
+
+start 17th optimization iteration ...
+    completing 10% with 3 violations
+    elapsed time = 00:00:00, memory = 482.94 (MB)
+    completing 20% with 3 violations
+    elapsed time = 00:00:00, memory = 482.94 (MB)
+    completing 30% with 3 violations
+    elapsed time = 00:00:00, memory = 482.94 (MB)
+    completing 40% with 3 violations
+    elapsed time = 00:00:00, memory = 482.94 (MB)
+    completing 50% with 3 violations
+    elapsed time = 00:00:00, memory = 482.94 (MB)
+    completing 60% with 3 violations
+    elapsed time = 00:00:01, memory = 482.94 (MB)
+    completing 70% with 3 violations
+    elapsed time = 00:00:01, memory = 482.94 (MB)
+    completing 80% with 3 violations
+    elapsed time = 00:00:03, memory = 482.94 (MB)
+    completing 90% with 3 violations
+    elapsed time = 00:00:03, memory = 482.94 (MB)
+    completing 100% with 3 violations
+    elapsed time = 00:00:03, memory = 482.94 (MB)
+  number of violations = 3
+cpu time = 00:00:03, elapsed time = 00:00:03, memory = 482.94 (MB), peak = 482.94 (MB)
+total wire length = 40570 um
+total wire length on LAYER m1 = 796 um
+total wire length on LAYER m2 = 10543 um
+total wire length on LAYER m3 = 14906 um
+total wire length on LAYER m4 = 11462 um
+total wire length on LAYER m5 = 2862 um
+total number of vias = 4749
+up-via summary (total 4749):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     245
+             m2    3179
+             m3    1227
+             m4      98
+-----------------------
+                   4749
+
+
+start 18th optimization iteration ...
+    completing 10% with 3 violations
+    elapsed time = 00:00:00, memory = 482.94 (MB)
+    completing 20% with 3 violations
+    elapsed time = 00:00:00, memory = 482.94 (MB)
+    completing 30% with 3 violations
+    elapsed time = 00:00:02, memory = 482.94 (MB)
+    completing 40% with 3 violations
+    elapsed time = 00:00:02, memory = 482.94 (MB)
+  number of violations = 3
+cpu time = 00:00:02, elapsed time = 00:00:02, memory = 482.94 (MB), peak = 482.94 (MB)
+total wire length = 40557 um
+total wire length on LAYER m1 = 797 um
+total wire length on LAYER m2 = 10520 um
+total wire length on LAYER m3 = 14888 um
+total wire length on LAYER m4 = 11488 um
+total wire length on LAYER m5 = 2862 um
+total number of vias = 4750
+up-via summary (total 4750):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     244
+             m2    3178
+             m3    1230
+             m4      98
+-----------------------
+                   4750
+
+
+start 19th optimization iteration ...
+    completing 10% with 3 violations
+    elapsed time = 00:00:00, memory = 482.94 (MB)
+    completing 20% with 3 violations
+    elapsed time = 00:00:00, memory = 482.94 (MB)
+    completing 30% with 2 violations
+    elapsed time = 00:00:02, memory = 482.94 (MB)
+    completing 40% with 2 violations
+    elapsed time = 00:00:02, memory = 482.94 (MB)
+  number of violations = 2
+cpu time = 00:00:02, elapsed time = 00:00:02, memory = 482.94 (MB), peak = 482.94 (MB)
+total wire length = 40499 um
+total wire length on LAYER m1 = 814 um
+total wire length on LAYER m2 = 10471 um
+total wire length on LAYER m3 = 14763 um
+total wire length on LAYER m4 = 11587 um
+total wire length on LAYER m5 = 2862 um
+total number of vias = 4759
+up-via summary (total 4759):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     245
+             m2    3177
+             m3    1239
+             m4      98
+-----------------------
+                   4759
+
+
+start 20th optimization iteration ...
+    completing 10% with 2 violations
+    elapsed time = 00:00:00, memory = 482.94 (MB)
+    completing 20% with 2 violations
+    elapsed time = 00:00:00, memory = 482.94 (MB)
+    completing 30% with 2 violations
+    elapsed time = 00:00:00, memory = 482.94 (MB)
+    completing 40% with 2 violations
+    elapsed time = 00:00:00, memory = 482.94 (MB)
+    completing 50% with 2 violations
+    elapsed time = 00:00:00, memory = 482.94 (MB)
+    completing 60% with 2 violations
+    elapsed time = 00:00:00, memory = 482.94 (MB)
+    completing 70% with 2 violations
+    elapsed time = 00:00:00, memory = 482.94 (MB)
+    completing 80% with 2 violations
+    elapsed time = 00:00:02, memory = 464.50 (MB)
+    completing 90% with 2 violations
+    elapsed time = 00:00:02, memory = 464.50 (MB)
+    completing 100% with 2 violations
+    elapsed time = 00:00:02, memory = 464.50 (MB)
+  number of violations = 2
+cpu time = 00:00:02, elapsed time = 00:00:02, memory = 464.50 (MB), peak = 482.94 (MB)
+total wire length = 40499 um
+total wire length on LAYER m1 = 814 um
+total wire length on LAYER m2 = 10471 um
+total wire length on LAYER m3 = 14763 um
+total wire length on LAYER m4 = 11587 um
+total wire length on LAYER m5 = 2862 um
+total number of vias = 4759
+up-via summary (total 4759):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     245
+             m2    3177
+             m3    1239
+             m4      98
+-----------------------
+                   4759
+
+
+start 21st optimization iteration ...
+    completing 10% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 20% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 30% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 40% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 50% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 60% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 70% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 80% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 90% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 100% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+  number of violations = 2
+cpu time = 00:00:01, elapsed time = 00:00:00, memory = 464.50 (MB), peak = 482.94 (MB)
+total wire length = 40515 um
+total wire length on LAYER m1 = 814 um
+total wire length on LAYER m2 = 10465 um
+total wire length on LAYER m3 = 14831 um
+total wire length on LAYER m4 = 11541 um
+total wire length on LAYER m5 = 2862 um
+total number of vias = 4756
+up-via summary (total 4756):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     245
+             m2    3176
+             m3    1237
+             m4      98
+-----------------------
+                   4756
+
+
+start 22nd optimization iteration ...
+    completing 10% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 20% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 30% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 40% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 50% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 60% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 70% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 80% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 90% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 100% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+  number of violations = 2
+cpu time = 00:00:00, elapsed time = 00:00:00, memory = 464.50 (MB), peak = 482.94 (MB)
+total wire length = 40517 um
+total wire length on LAYER m1 = 814 um
+total wire length on LAYER m2 = 10469 um
+total wire length on LAYER m3 = 14799 um
+total wire length on LAYER m4 = 11570 um
+total wire length on LAYER m5 = 2862 um
+total number of vias = 4754
+up-via summary (total 4754):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     245
+             m2    3174
+             m3    1237
+             m4      98
+-----------------------
+                   4754
+
+
+start 23rd optimization iteration ...
+    completing 10% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 20% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 30% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 40% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 50% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 60% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 70% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 80% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 90% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 100% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+  number of violations = 2
+cpu time = 00:00:00, elapsed time = 00:00:00, memory = 464.50 (MB), peak = 482.94 (MB)
+total wire length = 40534 um
+total wire length on LAYER m1 = 814 um
+total wire length on LAYER m2 = 10465 um
+total wire length on LAYER m3 = 14825 um
+total wire length on LAYER m4 = 11565 um
+total wire length on LAYER m5 = 2862 um
+total number of vias = 4759
+up-via summary (total 4759):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     245
+             m2    3175
+             m3    1241
+             m4      98
+-----------------------
+                   4759
+
+
+start 24th optimization iteration ...
+    completing 10% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 20% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 30% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 40% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 50% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 60% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 70% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 80% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 90% with 2 violations
+    elapsed time = 00:00:02, memory = 464.50 (MB)
+    completing 100% with 2 violations
+    elapsed time = 00:00:02, memory = 464.50 (MB)
+  number of violations = 2
+cpu time = 00:00:02, elapsed time = 00:00:02, memory = 464.50 (MB), peak = 482.94 (MB)
+total wire length = 40534 um
+total wire length on LAYER m1 = 814 um
+total wire length on LAYER m2 = 10465 um
+total wire length on LAYER m3 = 14825 um
+total wire length on LAYER m4 = 11565 um
+total wire length on LAYER m5 = 2862 um
+total number of vias = 4759
+up-via summary (total 4759):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     245
+             m2    3175
+             m3    1241
+             m4      98
+-----------------------
+                   4759
+
+
+start 25th optimization iteration ...
+    completing 10% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 20% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 30% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 40% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 50% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 60% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 70% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 80% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 90% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+    completing 100% with 2 violations
+    elapsed time = 00:00:00, memory = 464.50 (MB)
+  number of violations = 2
+cpu time = 00:00:01, elapsed time = 00:00:00, memory = 464.50 (MB), peak = 482.94 (MB)
+total wire length = 40540 um
+total wire length on LAYER m1 = 810 um
+total wire length on LAYER m2 = 10468 um
+total wire length on LAYER m3 = 14830 um
+total wire length on LAYER m4 = 11567 um
+total wire length on LAYER m5 = 2862 um
+total number of vias = 4760
+up-via summary (total 4760):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     244
+             m2    3179
+             m3    1239
+             m4      98
+-----------------------
+                   4760
+
+
+start 26th optimization iteration ...
+    completing 10% with 2 violations
+    elapsed time = 00:00:00, memory = 467.53 (MB)
+    completing 20% with 2 violations
+    elapsed time = 00:00:00, memory = 467.53 (MB)
+    completing 30% with 2 violations
+    elapsed time = 00:00:01, memory = 471.59 (MB)
+    completing 40% with 2 violations
+    elapsed time = 00:00:01, memory = 471.59 (MB)
+  number of violations = 2
+cpu time = 00:00:02, elapsed time = 00:00:02, memory = 471.59 (MB), peak = 482.94 (MB)
+total wire length = 40539 um
+total wire length on LAYER m1 = 810 um
+total wire length on LAYER m2 = 10468 um
+total wire length on LAYER m3 = 14830 um
+total wire length on LAYER m4 = 11567 um
+total wire length on LAYER m5 = 2862 um
+total number of vias = 4760
+up-via summary (total 4760):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     244
+             m2    3179
+             m3    1239
+             m4      98
+-----------------------
+                   4760
+
+
+start 27th optimization iteration ...
+    completing 10% with 2 violations
+    elapsed time = 00:00:00, memory = 471.59 (MB)
+    completing 20% with 2 violations
+    elapsed time = 00:00:00, memory = 471.59 (MB)
+    completing 30% with 2 violations
+    elapsed time = 00:00:02, memory = 471.59 (MB)
+    completing 40% with 2 violations
+    elapsed time = 00:00:02, memory = 471.59 (MB)
+  number of violations = 2
+cpu time = 00:00:02, elapsed time = 00:00:02, memory = 471.59 (MB), peak = 482.94 (MB)
+total wire length = 40539 um
+total wire length on LAYER m1 = 810 um
+total wire length on LAYER m2 = 10468 um
+total wire length on LAYER m3 = 14830 um
+total wire length on LAYER m4 = 11567 um
+total wire length on LAYER m5 = 2862 um
+total number of vias = 4760
+up-via summary (total 4760):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     244
+             m2    3179
+             m3    1239
+             m4      98
+-----------------------
+                   4760
+
+
+start 28th optimization iteration ...
+    completing 10% with 2 violations
+    elapsed time = 00:00:00, memory = 471.59 (MB)
+    completing 20% with 2 violations
+    elapsed time = 00:00:00, memory = 471.59 (MB)
+    completing 30% with 2 violations
+    elapsed time = 00:00:00, memory = 471.59 (MB)
+    completing 40% with 2 violations
+    elapsed time = 00:00:00, memory = 471.59 (MB)
+    completing 50% with 2 violations
+    elapsed time = 00:00:00, memory = 471.59 (MB)
+    completing 60% with 2 violations
+    elapsed time = 00:00:00, memory = 471.59 (MB)
+    completing 70% with 2 violations
+    elapsed time = 00:00:00, memory = 471.59 (MB)
+    completing 80% with 2 violations
+    elapsed time = 00:00:02, memory = 471.59 (MB)
+    completing 90% with 2 violations
+    elapsed time = 00:00:02, memory = 471.59 (MB)
+    completing 100% with 2 violations
+    elapsed time = 00:00:02, memory = 471.59 (MB)
+  number of violations = 2
+cpu time = 00:00:02, elapsed time = 00:00:02, memory = 471.59 (MB), peak = 482.94 (MB)
+total wire length = 40539 um
+total wire length on LAYER m1 = 810 um
+total wire length on LAYER m2 = 10468 um
+total wire length on LAYER m3 = 14830 um
+total wire length on LAYER m4 = 11567 um
+total wire length on LAYER m5 = 2862 um
+total number of vias = 4760
+up-via summary (total 4760):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     244
+             m2    3179
+             m3    1239
+             m4      98
+-----------------------
+                   4760
+
+
+start 29th optimization iteration ...
+    completing 10% with 2 violations
+    elapsed time = 00:00:00, memory = 471.59 (MB)
+    completing 20% with 2 violations
+    elapsed time = 00:00:00, memory = 471.59 (MB)
+    completing 30% with 2 violations
+    elapsed time = 00:00:00, memory = 471.59 (MB)
+    completing 40% with 2 violations
+    elapsed time = 00:00:00, memory = 471.59 (MB)
+    completing 50% with 2 violations
+    elapsed time = 00:00:00, memory = 471.59 (MB)
+    completing 60% with 2 violations
+    elapsed time = 00:00:00, memory = 471.59 (MB)
+    completing 70% with 2 violations
+    elapsed time = 00:00:00, memory = 471.59 (MB)
+    completing 80% with 2 violations
+    elapsed time = 00:00:03, memory = 471.59 (MB)
+    completing 90% with 2 violations
+    elapsed time = 00:00:03, memory = 471.59 (MB)
+    completing 100% with 2 violations
+    elapsed time = 00:00:03, memory = 471.59 (MB)
+  number of violations = 2
+cpu time = 00:00:03, elapsed time = 00:00:03, memory = 471.59 (MB), peak = 482.94 (MB)
+total wire length = 40548 um
+total wire length on LAYER m1 = 824 um
+total wire length on LAYER m2 = 10523 um
+total wire length on LAYER m3 = 14840 um
+total wire length on LAYER m4 = 11497 um
+total wire length on LAYER m5 = 2862 um
+total number of vias = 4755
+up-via summary (total 4755):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     247
+             m2    3181
+             m3    1229
+             m4      98
+-----------------------
+                   4755
+
+
+start 30th optimization iteration ...
+    completing 10% with 2 violations
+    elapsed time = 00:00:00, memory = 471.59 (MB)
+    completing 20% with 2 violations
+    elapsed time = 00:00:00, memory = 471.59 (MB)
+    completing 30% with 2 violations
+    elapsed time = 00:00:00, memory = 471.59 (MB)
+    completing 40% with 2 violations
+    elapsed time = 00:00:00, memory = 471.59 (MB)
+    completing 50% with 2 violations
+    elapsed time = 00:00:00, memory = 471.59 (MB)
+    completing 60% with 2 violations
+    elapsed time = 00:00:00, memory = 471.59 (MB)
+    completing 70% with 2 violations
+    elapsed time = 00:00:00, memory = 471.59 (MB)
+    completing 80% with 2 violations
+    elapsed time = 00:00:02, memory = 484.34 (MB)
+    completing 90% with 2 violations
+    elapsed time = 00:00:02, memory = 484.34 (MB)
+    completing 100% with 2 violations
+    elapsed time = 00:00:02, memory = 484.34 (MB)
+  number of violations = 2
+cpu time = 00:00:02, elapsed time = 00:00:02, memory = 484.34 (MB), peak = 484.34 (MB)
+total wire length = 40548 um
+total wire length on LAYER m1 = 824 um
+total wire length on LAYER m2 = 10523 um
+total wire length on LAYER m3 = 14840 um
+total wire length on LAYER m4 = 11497 um
+total wire length on LAYER m5 = 2862 um
+total number of vias = 4755
+up-via summary (total 4755):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     247
+             m2    3181
+             m3    1229
+             m4      98
+-----------------------
+                   4755
+
+
+start 31st optimization iteration ...
+    completing 10% with 2 violations
+    elapsed time = 00:00:00, memory = 484.34 (MB)
+    completing 20% with 2 violations
+    elapsed time = 00:00:00, memory = 484.34 (MB)
+    completing 30% with 2 violations
+    elapsed time = 00:00:00, memory = 484.34 (MB)
+    completing 40% with 2 violations
+    elapsed time = 00:00:00, memory = 484.34 (MB)
+    completing 50% with 2 violations
+    elapsed time = 00:00:00, memory = 484.34 (MB)
+    completing 60% with 2 violations
+    elapsed time = 00:00:00, memory = 484.34 (MB)
+    completing 70% with 2 violations
+    elapsed time = 00:00:00, memory = 484.34 (MB)
+    completing 80% with 2 violations
+    elapsed time = 00:00:00, memory = 484.34 (MB)
+    completing 90% with 2 violations
+    elapsed time = 00:00:00, memory = 484.34 (MB)
+    completing 100% with 2 violations
+    elapsed time = 00:00:00, memory = 484.34 (MB)
+  number of violations = 2
+cpu time = 00:00:00, elapsed time = 00:00:00, memory = 484.34 (MB), peak = 484.34 (MB)
+total wire length = 40534 um
+total wire length on LAYER m1 = 816 um
+total wire length on LAYER m2 = 10520 um
+total wire length on LAYER m3 = 14831 um
+total wire length on LAYER m4 = 11503 um
+total wire length on LAYER m5 = 2862 um
+total number of vias = 4758
+up-via summary (total 4758):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     246
+             m2    3184
+             m3    1230
+             m4      98
+-----------------------
+                   4758
+
+
+start 32nd optimization iteration ...
+    completing 10% with 2 violations
+    elapsed time = 00:00:00, memory = 484.34 (MB)
+    completing 20% with 2 violations
+    elapsed time = 00:00:00, memory = 484.34 (MB)
+    completing 30% with 2 violations
+    elapsed time = 00:00:00, memory = 484.34 (MB)
+    completing 40% with 2 violations
+    elapsed time = 00:00:00, memory = 484.34 (MB)
+    completing 50% with 2 violations
+    elapsed time = 00:00:00, memory = 484.34 (MB)
+    completing 60% with 2 violations
+    elapsed time = 00:00:00, memory = 484.34 (MB)
+    completing 70% with 2 violations
+    elapsed time = 00:00:00, memory = 484.34 (MB)
+    completing 80% with 2 violations
+    elapsed time = 00:00:00, memory = 484.34 (MB)
+    completing 90% with 2 violations
+    elapsed time = 00:00:01, memory = 484.34 (MB)
+    completing 100% with 2 violations
+    elapsed time = 00:00:01, memory = 484.34 (MB)
+  number of violations = 2
+cpu time = 00:00:01, elapsed time = 00:00:01, memory = 484.34 (MB), peak = 484.34 (MB)
+total wire length = 40534 um
+total wire length on LAYER m1 = 816 um
+total wire length on LAYER m2 = 10520 um
+total wire length on LAYER m3 = 14831 um
+total wire length on LAYER m4 = 11503 um
+total wire length on LAYER m5 = 2862 um
+total number of vias = 4758
+up-via summary (total 4758):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     246
+             m2    3184
+             m3    1230
+             m4      98
+-----------------------
+                   4758
+
+
+start 33rd optimization iteration ...
+    completing 10% with 2 violations
+    elapsed time = 00:00:00, memory = 484.34 (MB)
+    completing 20% with 2 violations
+    elapsed time = 00:00:00, memory = 484.34 (MB)
+    completing 30% with 2 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 40% with 3 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 50% with 3 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 60% with 3 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 70% with 3 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 80% with 3 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 90% with 3 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 100% with 3 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+  number of violations = 3
+cpu time = 00:00:00, elapsed time = 00:00:00, memory = 466.32 (MB), peak = 484.34 (MB)
+total wire length = 40555 um
+total wire length on LAYER m1 = 845 um
+total wire length on LAYER m2 = 10560 um
+total wire length on LAYER m3 = 14835 um
+total wire length on LAYER m4 = 11458 um
+total wire length on LAYER m5 = 2855 um
+total number of vias = 4761
+up-via summary (total 4761):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     253
+             m2    3182
+             m3    1229
+             m4      97
+-----------------------
+                   4761
+
+
+start 34th optimization iteration ...
+    completing 10% with 3 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 20% with 3 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 30% with 3 violations
+    elapsed time = 00:00:10, memory = 466.32 (MB)
+    completing 40% with 3 violations
+    elapsed time = 00:00:10, memory = 466.32 (MB)
+  number of violations = 3
+cpu time = 00:00:10, elapsed time = 00:00:10, memory = 466.32 (MB), peak = 484.34 (MB)
+total wire length = 40554 um
+total wire length on LAYER m1 = 846 um
+total wire length on LAYER m2 = 10558 um
+total wire length on LAYER m3 = 14835 um
+total wire length on LAYER m4 = 11458 um
+total wire length on LAYER m5 = 2855 um
+total number of vias = 4763
+up-via summary (total 4763):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     255
+             m2    3182
+             m3    1229
+             m4      97
+-----------------------
+                   4763
+
+
+start 35th optimization iteration ...
+    completing 10% with 3 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 20% with 2 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 30% with 2 violations
+    elapsed time = 00:00:02, memory = 466.32 (MB)
+    completing 40% with 2 violations
+    elapsed time = 00:00:02, memory = 466.32 (MB)
+  number of violations = 2
+cpu time = 00:00:02, elapsed time = 00:00:02, memory = 466.32 (MB), peak = 484.34 (MB)
+total wire length = 40553 um
+total wire length on LAYER m1 = 845 um
+total wire length on LAYER m2 = 10559 um
+total wire length on LAYER m3 = 14835 um
+total wire length on LAYER m4 = 11458 um
+total wire length on LAYER m5 = 2855 um
+total number of vias = 4761
+up-via summary (total 4761):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     253
+             m2    3182
+             m3    1229
+             m4      97
+-----------------------
+                   4761
+
+
+start 36th optimization iteration ...
+    completing 10% with 2 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 20% with 2 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 30% with 2 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 40% with 2 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 50% with 2 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 60% with 2 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 70% with 2 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 80% with 2 violations
+    elapsed time = 00:00:07, memory = 466.32 (MB)
+    completing 90% with 1 violations
+    elapsed time = 00:00:07, memory = 466.32 (MB)
+    completing 100% with 1 violations
+    elapsed time = 00:00:07, memory = 466.32 (MB)
+  number of violations = 1
+cpu time = 00:00:07, elapsed time = 00:00:07, memory = 466.32 (MB), peak = 484.34 (MB)
+total wire length = 40555 um
+total wire length on LAYER m1 = 833 um
+total wire length on LAYER m2 = 10573 um
+total wire length on LAYER m3 = 14893 um
+total wire length on LAYER m4 = 11386 um
+total wire length on LAYER m5 = 2869 um
+total number of vias = 4755
+up-via summary (total 4755):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     252
+             m2    3186
+             m3    1218
+             m4      99
+-----------------------
+                   4755
+
+
+start 37th optimization iteration ...
+    completing 10% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 20% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 30% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 40% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 50% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 60% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 70% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 80% with 1 violations
+    elapsed time = 00:00:02, memory = 466.32 (MB)
+    completing 90% with 1 violations
+    elapsed time = 00:00:02, memory = 466.32 (MB)
+    completing 100% with 1 violations
+    elapsed time = 00:00:02, memory = 466.32 (MB)
+  number of violations = 1
+cpu time = 00:00:02, elapsed time = 00:00:02, memory = 466.32 (MB), peak = 484.34 (MB)
+total wire length = 40555 um
+total wire length on LAYER m1 = 833 um
+total wire length on LAYER m2 = 10573 um
+total wire length on LAYER m3 = 14893 um
+total wire length on LAYER m4 = 11386 um
+total wire length on LAYER m5 = 2869 um
+total number of vias = 4755
+up-via summary (total 4755):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     252
+             m2    3186
+             m3    1218
+             m4      99
+-----------------------
+                   4755
+
+
+start 38th optimization iteration ...
+    completing 10% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 20% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 30% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 40% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 50% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 60% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 70% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 80% with 1 violations
+    elapsed time = 00:00:02, memory = 466.32 (MB)
+    completing 90% with 1 violations
+    elapsed time = 00:00:02, memory = 466.32 (MB)
+    completing 100% with 1 violations
+    elapsed time = 00:00:02, memory = 466.32 (MB)
+  number of violations = 1
+cpu time = 00:00:02, elapsed time = 00:00:02, memory = 466.32 (MB), peak = 484.34 (MB)
+total wire length = 40555 um
+total wire length on LAYER m1 = 833 um
+total wire length on LAYER m2 = 10573 um
+total wire length on LAYER m3 = 14893 um
+total wire length on LAYER m4 = 11386 um
+total wire length on LAYER m5 = 2869 um
+total number of vias = 4755
+up-via summary (total 4755):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     252
+             m2    3186
+             m3    1218
+             m4      99
+-----------------------
+                   4755
+
+
+start 39th optimization iteration ...
+    completing 10% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 20% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 30% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 40% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 50% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 60% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 70% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 80% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 90% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 100% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+  number of violations = 1
+cpu time = 00:00:00, elapsed time = 00:00:00, memory = 466.32 (MB), peak = 484.34 (MB)
+total wire length = 40554 um
+total wire length on LAYER m1 = 826 um
+total wire length on LAYER m2 = 10551 um
+total wire length on LAYER m3 = 14874 um
+total wire length on LAYER m4 = 11433 um
+total wire length on LAYER m5 = 2869 um
+total number of vias = 4756
+up-via summary (total 4756):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     250
+             m2    3186
+             m3    1221
+             m4      99
+-----------------------
+                   4756
+
+
+start 40th optimization iteration ...
+    completing 10% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 20% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 30% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 40% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 50% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 60% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 70% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 80% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 90% with 1 violations
+    elapsed time = 00:00:01, memory = 466.32 (MB)
+    completing 100% with 1 violations
+    elapsed time = 00:00:01, memory = 466.32 (MB)
+  number of violations = 1
+cpu time = 00:00:01, elapsed time = 00:00:01, memory = 466.32 (MB), peak = 484.34 (MB)
+total wire length = 40554 um
+total wire length on LAYER m1 = 826 um
+total wire length on LAYER m2 = 10551 um
+total wire length on LAYER m3 = 14874 um
+total wire length on LAYER m4 = 11433 um
+total wire length on LAYER m5 = 2869 um
+total number of vias = 4756
+up-via summary (total 4756):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     250
+             m2    3186
+             m3    1221
+             m4      99
+-----------------------
+                   4756
+
+
+start 41st optimization iteration ...
+    completing 10% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 20% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 30% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 40% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 50% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 60% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 70% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 80% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 90% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 100% with 5 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+  number of violations = 5
+cpu time = 00:00:00, elapsed time = 00:00:00, memory = 466.32 (MB), peak = 484.34 (MB)
+total wire length = 40549 um
+total wire length on LAYER m1 = 823 um
+total wire length on LAYER m2 = 10556 um
+total wire length on LAYER m3 = 14894 um
+total wire length on LAYER m4 = 11399 um
+total wire length on LAYER m5 = 2874 um
+total number of vias = 4757
+up-via summary (total 4757):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     248
+             m2    3191
+             m3    1216
+             m4     102
+-----------------------
+                   4757
+
+
+start 42nd optimization iteration ...
+    completing 10% with 5 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 20% with 5 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 30% with 5 violations
+    elapsed time = 00:00:24, memory = 466.32 (MB)
+    completing 40% with 1 violations
+    elapsed time = 00:00:24, memory = 466.32 (MB)
+  number of violations = 1
+cpu time = 00:00:24, elapsed time = 00:00:24, memory = 466.32 (MB), peak = 484.34 (MB)
+total wire length = 40570 um
+total wire length on LAYER m1 = 843 um
+total wire length on LAYER m2 = 10577 um
+total wire length on LAYER m3 = 14875 um
+total wire length on LAYER m4 = 11399 um
+total wire length on LAYER m5 = 2874 um
+total number of vias = 4758
+up-via summary (total 4758):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     250
+             m2    3192
+             m3    1214
+             m4     102
+-----------------------
+                   4758
+
+
+start 43rd optimization iteration ...
+    completing 10% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 20% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 30% with 1 violations
+    elapsed time = 00:00:05, memory = 466.32 (MB)
+    completing 40% with 1 violations
+    elapsed time = 00:00:05, memory = 466.32 (MB)
+  number of violations = 1
+cpu time = 00:00:05, elapsed time = 00:00:05, memory = 466.32 (MB), peak = 484.34 (MB)
+total wire length = 40559 um
+total wire length on LAYER m1 = 851 um
+total wire length on LAYER m2 = 10609 um
+total wire length on LAYER m3 = 14841 um
+total wire length on LAYER m4 = 11382 um
+total wire length on LAYER m5 = 2874 um
+total number of vias = 4760
+up-via summary (total 4760):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     251
+             m2    3192
+             m3    1215
+             m4     102
+-----------------------
+                   4760
+
+
+start 44th optimization iteration ...
+    completing 10% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 20% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 30% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 40% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 50% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 60% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 70% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 80% with 1 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 90% with 0 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+    completing 100% with 0 violations
+    elapsed time = 00:00:00, memory = 466.32 (MB)
+  number of violations = 0
+cpu time = 00:00:00, elapsed time = 00:00:00, memory = 466.32 (MB), peak = 484.34 (MB)
+total wire length = 40556 um
+total wire length on LAYER m1 = 837 um
+total wire length on LAYER m2 = 10568 um
+total wire length on LAYER m3 = 14850 um
+total wire length on LAYER m4 = 11425 um
+total wire length on LAYER m5 = 2874 um
+total number of vias = 4759
+up-via summary (total 4759):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     248
+             m2    3190
+             m3    1219
+             m4     102
+-----------------------
+                   4759
+
+
+complete detail routing
+total wire length = 40556 um
+total wire length on LAYER m1 = 837 um
+total wire length on LAYER m2 = 10568 um
+total wire length on LAYER m3 = 14850 um
+total wire length on LAYER m4 = 11425 um
+total wire length on LAYER m5 = 2874 um
+total number of vias = 4759
+up-via summary (total 4759):
+
+-----------------------
+ FR_MASTERSLICE       0
+             m1     248
+             m2    3190
+             m3    1219
+             m4     102
+-----------------------
+                   4759
+
+cpu time = 00:02:39, elapsed time = 00:02:30, memory = 466.32 (MB), peak = 484.34 (MB)
+
+post processing ...
+
+Runtime taken (hrt): 166.485
+
