@@ -1,6 +1,11 @@
+# Pure Magic script: place backprop_core in ring.mag, wire 31 pads + 5 unused pads + 8 power straps
+# Run from newversion/layout/:
+#   cp ../io_ring/ring.mag chip_top.mag
+#   magic -dnull -noconsole -T ../io_ring/g180.tech27 < build_chip_top.tcl
 path search +final_layout
 load chip_top
-box 42 -3384 42 -3384
+# Core cell bbox origin is (79,161); placing at (41,-3385) gives exact transform DX=-38, DY=-3546 (0 lambda pin offset)
+box 41 -3385 41 -3385
 getcell backprop_core
 select clear
 box 568 -147 572 -118
@@ -538,9 +543,21 @@ expand
 drc on
 drc check
 drc catchup
-set errlist [drc listall why]; set top_errs 0
-foreach {msg boxes} $errlist { foreach b $boxes { lassign $b x1 y1 x2 y2; if {$x1 < 42 || $x2 > 3218 || $y1 < -3384 || $y2 > -144} { incr top_errs; puts "TOP_ERR: $msg at $b" } } }
-puts "TOTAL_TOP_DRC $top_errs"
+set errlist [drc listall why]; set full_errs 0; set ring_errs 0
+foreach {msg boxes} $errlist {
+    set n [llength $boxes]
+    incr full_errs $n
+    puts "DRC_RULE $n $msg"
+    foreach b $boxes {
+        lassign $b x1 y1 x2 y2
+        if {$x1 < 42 || $x2 > 3218 || $y1 < -3384 || $y2 > -144} {
+            incr ring_errs
+            puts "RING_ERR: $msg at $b"
+        }
+    }
+}
+puts "FULL_CHIP_UNFILTERED_DRC $full_errs"
+puts "OUTSIDE_CORE_RING_DRC $ring_errs"
 save chip_top
 extract all
 ext2sim alias on
