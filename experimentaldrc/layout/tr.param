@@ -1,0 +1,9 @@
+lef:output.lef
+def:output.def
+guide:output.guide
+output:routed.def
+outputguide:routed.guide
+outputDRC:routed.drc
+outputMaze:maze.log
+threads:4
+verbose:1

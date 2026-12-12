@@ -1,0 +1,2235 @@
+# Full-chip pad-to-pad IRSIM test for literal 0-DRC 11-bit Q2.9 backprop_core inside ring.mag
+# Drives ONLY external bond pads (31 active signals + Vdd/GND) across all 24 tests (606 assertions).
+h Vdd
+l GND
+h bottom_8
+l top_2
+l left_4
+l left_5
+l top_5
+l right_0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+s 100
+assert left_6 0
+assert left_3 0
+assert top_3 0
+l bottom_8
+s 100
+l top_5
+l right_0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+h top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+h left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+h top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 0
+assert bottom_0 0
+assert right_7 0
+assert right_8 0
+assert right_6 0
+assert right_5 0
+assert right_4 0
+assert right_3 0
+assert right_1 1
+assert right_2 0
+assert top_4 0
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+l top_5
+l right_0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+h top_0
+h left_8
+h left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+h left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+h top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 0
+assert bottom_0 0
+assert right_7 0
+assert right_8 0
+assert right_6 0
+assert right_5 0
+assert right_4 0
+assert right_3 0
+assert right_1 0
+assert right_2 0
+assert top_4 0
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+l top_5
+l right_0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+h left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+h top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+l top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 0
+assert bottom_0 0
+assert right_7 0
+assert right_8 0
+assert right_6 0
+assert right_5 0
+assert right_4 0
+assert right_3 0
+assert right_1 1
+assert right_2 0
+assert top_4 0
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+l top_5
+l right_0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+h left_8
+l left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+h top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+h left_8
+h left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+l top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 0
+assert bottom_0 0
+assert right_7 0
+assert right_8 0
+assert right_6 0
+assert right_5 0
+assert right_4 0
+assert right_3 0
+assert right_1 1
+assert right_2 0
+assert top_4 0
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+l top_5
+l right_0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+h top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+h bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+l top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 0
+assert bottom_0 0
+assert right_7 0
+assert right_8 0
+assert right_6 0
+assert right_5 1
+assert right_4 0
+assert right_3 0
+assert right_1 0
+assert right_2 0
+assert top_4 0
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+l top_5
+l right_0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+h bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+h left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+l top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 0
+assert bottom_0 0
+assert right_7 0
+assert right_8 0
+assert right_6 0
+assert right_5 1
+assert right_4 0
+assert right_3 0
+assert right_1 0
+assert right_2 0
+assert top_4 0
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+l top_5
+l right_0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+h left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+h top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+l top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 0
+assert bottom_0 0
+assert right_7 0
+assert right_8 0
+assert right_6 0
+assert right_5 0
+assert right_4 0
+assert right_3 0
+assert right_1 1
+assert right_2 0
+assert top_4 0
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+l top_5
+l right_0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+h left_8
+l left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+h bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+h top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+l top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 0
+assert bottom_0 0
+assert right_7 0
+assert right_8 0
+assert right_6 1
+assert right_5 0
+assert right_4 0
+assert right_3 0
+assert right_1 0
+assert right_2 1
+assert top_4 0
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+l top_5
+l right_0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+h top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+h bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+l top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 0
+assert bottom_0 0
+assert right_7 0
+assert right_8 0
+assert right_6 0
+assert right_5 1
+assert right_4 0
+assert right_3 0
+assert right_1 0
+assert right_2 0
+assert top_4 0
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+l top_5
+l right_0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+h top_0
+l left_8
+l left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+h bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+h left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+l top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 0
+assert bottom_0 0
+assert right_7 0
+assert right_8 0
+assert right_6 0
+assert right_5 1
+assert right_4 0
+assert right_3 0
+assert right_1 1
+assert right_2 0
+assert top_4 0
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+l top_5
+l right_0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+h bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+h bottom_3
+l bottom_2
+l top_1
+h top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+h left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+h top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 0
+assert bottom_0 0
+assert right_7 0
+assert right_8 0
+assert right_6 0
+assert right_5 0
+assert right_4 1
+assert right_3 0
+assert right_1 1
+assert right_2 0
+assert top_4 0
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+l top_5
+l right_0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+h bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+h bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+h left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+h bottom_2
+l top_1
+h top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+h bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+h left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+l top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 0
+assert bottom_0 1
+assert right_7 0
+assert right_8 1
+assert right_6 0
+assert right_5 0
+assert right_4 0
+assert right_3 1
+assert right_1 1
+assert right_2 0
+assert top_4 0
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+l top_5
+l right_0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+h left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+h left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+l top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 1
+assert bottom_0 1
+assert right_7 1
+assert right_8 1
+assert right_6 1
+assert right_5 1
+assert right_4 1
+assert right_3 1
+assert right_1 1
+assert right_2 1
+assert top_4 0
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+l top_5
+l right_0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+h left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+h left_0
+h bottom_7
+h bottom_6
+h bottom_5
+h bottom_4
+h bottom_3
+h bottom_2
+h top_1
+h top_0
+h left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+l top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 0
+assert bottom_0 0
+assert right_7 0
+assert right_8 0
+assert right_6 0
+assert right_5 0
+assert right_4 0
+assert right_3 0
+assert right_1 0
+assert right_2 0
+assert top_4 1
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+l top_5
+l right_0
+l left_0
+l bottom_7
+l bottom_6
+h bottom_5
+l bottom_4
+h bottom_3
+h bottom_2
+h top_1
+h top_0
+h left_8
+l left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+l left_0
+l bottom_7
+l bottom_6
+h bottom_5
+h bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+h left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+h left_8
+h left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+l top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 1
+assert bottom_0 1
+assert right_7 1
+assert right_8 1
+assert right_6 1
+assert right_5 1
+assert right_4 1
+assert right_3 1
+assert right_1 1
+assert right_2 1
+assert top_4 0
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+l top_5
+l right_0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+l left_0
+l bottom_7
+l bottom_6
+h bottom_5
+h bottom_4
+h bottom_3
+h bottom_2
+h top_1
+h top_0
+h left_8
+h left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+h bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+l top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 1
+assert bottom_0 1
+assert right_7 1
+assert right_8 1
+assert right_6 1
+assert right_5 1
+assert right_4 1
+assert right_3 1
+assert right_1 1
+assert right_2 1
+assert top_4 1
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+l top_5
+l right_0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+l left_0
+l bottom_7
+l bottom_6
+h bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+h bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+l top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 1
+assert bottom_0 0
+assert right_7 0
+assert right_8 0
+assert right_6 0
+assert right_5 0
+assert right_4 0
+assert right_3 0
+assert right_1 0
+assert right_2 0
+assert top_4 0
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+l top_5
+l right_0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+h top_1
+h top_0
+h left_8
+h left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 0
+assert bottom_0 0
+assert right_7 0
+assert right_8 0
+assert right_6 0
+assert right_5 0
+assert right_4 0
+assert right_3 0
+assert right_1 0
+assert right_2 0
+assert top_4 0
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+l top_5
+l right_0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+l left_0
+l bottom_7
+h bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+h bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+l top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 1
+assert bottom_0 0
+assert right_7 0
+assert right_8 0
+assert right_6 0
+assert right_5 0
+assert right_4 0
+assert right_3 0
+assert right_1 0
+assert right_2 0
+assert top_4 0
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+l top_5
+l right_0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+l left_0
+l bottom_7
+h bottom_6
+h bottom_5
+h bottom_4
+h bottom_3
+h bottom_2
+h top_1
+h top_0
+h left_8
+h left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+h bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+l top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 0
+assert bottom_0 0
+assert right_7 0
+assert right_8 0
+assert right_6 0
+assert right_5 0
+assert right_4 0
+assert right_3 0
+assert right_1 0
+assert right_2 0
+assert top_4 0
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+l top_5
+l right_0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+h left_0
+h bottom_7
+l bottom_6
+h bottom_5
+h bottom_4
+h bottom_3
+h bottom_2
+h top_1
+h top_0
+h left_8
+h left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+h bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+l top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 1
+assert bottom_0 1
+assert right_7 1
+assert right_8 1
+assert right_6 1
+assert right_5 1
+assert right_4 1
+assert right_3 1
+assert right_1 1
+assert right_2 1
+assert top_4 1
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+l top_5
+l right_0
+h left_0
+h bottom_7
+h bottom_6
+h bottom_5
+h bottom_4
+h bottom_3
+h bottom_2
+h top_1
+h top_0
+h left_8
+l left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+h left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+h top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+l top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 1
+assert bottom_0 1
+assert right_7 1
+assert right_8 1
+assert right_6 1
+assert right_5 1
+assert right_4 1
+assert right_3 1
+assert right_1 1
+assert right_2 1
+assert top_4 0
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+l top_5
+l right_0
+h left_0
+h bottom_7
+h bottom_6
+h bottom_5
+h bottom_4
+h bottom_3
+h bottom_2
+h top_1
+h top_0
+h left_8
+h left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+h left_0
+h bottom_7
+h bottom_6
+h bottom_5
+h bottom_4
+h bottom_3
+h bottom_2
+h top_1
+h top_0
+h left_8
+h left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+h left_0
+h bottom_7
+h bottom_6
+h bottom_5
+h bottom_4
+h bottom_3
+h bottom_2
+h top_1
+h top_0
+h left_8
+h left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+l top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 1
+assert bottom_0 1
+assert right_7 1
+assert right_8 1
+assert right_6 1
+assert right_5 1
+assert right_4 1
+assert right_3 1
+assert right_1 1
+assert right_2 1
+assert top_4 1
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+h bottom_8
+l top_2
+l left_4
+l left_5
+l top_5
+l right_0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+s 100
+assert left_6 0
+assert left_3 0
+assert top_3 0
+l bottom_8
+s 100
+l top_5
+l right_0
+l left_0
+l bottom_7
+h bottom_6
+l bottom_5
+l bottom_4
+h bottom_3
+h bottom_2
+l top_1
+l top_0
+l left_8
+l left_1
+h top_2
+h left_4
+s 150
+assert left_3 1
+assert left_6 1
+l left_4
+l top_2
+s 150
+assert left_3 0
+assert left_6 0
+h top_5
+l right_0
+h top_2
+s 60
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+h top_0
+l left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+l left_0
+l bottom_7
+l bottom_6
+l bottom_5
+l bottom_4
+l bottom_3
+l bottom_2
+l top_1
+l top_0
+h left_8
+l left_1
+h left_4
+s 120
+assert left_3 1
+l left_4
+s 120
+assert left_3 0
+s 3000
+assert left_6 1
+l top_2
+s 60
+assert left_6 0
+l top_5
+h right_0
+h top_2
+s 80
+assert top_3 1
+assert bottom_1 0
+assert bottom_0 0
+assert right_7 1
+assert right_8 0
+assert right_6 0
+assert right_5 1
+assert right_4 1
+assert right_3 0
+assert right_1 1
+assert right_2 0
+assert top_4 0
+h left_5
+s 80
+assert left_6 1
+l top_2
+s 80
+assert top_3 0
+l left_5
+s 80
+assert left_6 0
+t

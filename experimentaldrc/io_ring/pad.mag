@@ -1,0 +1,205 @@
+magic
+tech scmos
+timestamp 1796323727
+<< nwell >>
+rect 85 17 235 69
+<< pwell >>
+rect 85 -15 235 17
+<< ntransistor >>
+rect 97 -9 99 11
+rect 117 -9 119 11
+rect 127 -9 129 11
+rect 136 -9 138 11
+rect 156 -9 158 11
+rect 165 -9 167 11
+rect 174 -9 176 11
+rect 201 -9 203 11
+rect 221 -9 223 11
+<< ptransistor >>
+rect 97 23 99 63
+rect 117 23 119 63
+rect 127 23 129 63
+rect 136 23 138 63
+rect 156 23 158 63
+rect 165 23 167 63
+rect 174 23 176 63
+rect 201 23 203 63
+rect 221 23 223 63
+<< ndiffusion >>
+rect 96 -9 97 11
+rect 99 -9 100 11
+rect 116 -9 117 11
+rect 119 -9 120 11
+rect 126 -9 127 11
+rect 129 -9 130 11
+rect 135 -9 136 11
+rect 138 -9 139 11
+rect 155 -9 156 11
+rect 158 -9 165 11
+rect 167 -9 168 11
+rect 173 -9 174 11
+rect 176 -9 177 11
+rect 200 -9 201 11
+rect 203 -9 204 11
+rect 220 -9 221 11
+rect 223 -9 224 11
+<< pdiffusion >>
+rect 96 23 97 63
+rect 99 23 100 63
+rect 116 23 117 63
+rect 119 23 120 63
+rect 126 23 127 63
+rect 129 23 136 63
+rect 138 23 139 63
+rect 155 23 156 63
+rect 158 23 159 63
+rect 164 23 165 63
+rect 167 23 168 63
+rect 173 23 174 63
+rect 176 23 177 63
+rect 200 23 201 63
+rect 203 23 204 63
+rect 220 23 221 63
+rect 223 23 224 63
+<< ndcontact >>
+rect 100 -9 105 11
+rect 111 -9 116 11
+rect 130 -9 135 11
+rect 150 -9 155 11
+rect 177 -9 182 11
+rect 204 -9 209 11
+rect 224 -9 229 11
+<< pdcontact >>
+rect 100 23 105 63
+rect 111 23 116 63
+rect 139 23 144 63
+rect 159 23 164 63
+rect 177 23 182 63
+rect 204 23 209 63
+rect 224 23 229 63
+<< psubstratepdiff >>
+rect 193 -9 195 11
+<< nsubstratendiff >>
+rect 193 23 195 63
+<< polysilicon >>
+rect 97 63 99 72
+rect 97 11 99 23
+rect 97 -13 99 -9
+rect 117 63 119 66
+rect 117 11 119 23
+rect 117 -13 119 -9
+rect 127 63 129 66
+rect 127 11 129 23
+rect 127 -13 129 -9
+rect 108 -15 129 -13
+rect 136 63 138 66
+rect 136 11 138 23
+rect 136 -13 138 -9
+rect 156 63 158 66
+rect 156 11 158 23
+rect 156 -13 158 -9
+rect 136 -15 158 -13
+rect 143 -19 145 -15
+rect 165 63 167 72
+rect 150 72 167 74
+rect 165 11 167 23
+rect 165 -12 167 -9
+rect 174 63 176 67
+rect 174 20 176 23
+rect 174 11 176 14
+rect 174 -13 176 -9
+rect 201 63 203 67
+rect 197 67 203 69
+rect 201 11 203 23
+rect 201 -12 203 -9
+rect 221 63 223 67
+rect 221 11 223 23
+rect 221 -12 223 -9
+<< polycontact >>
+rect 94 72 99 77
+rect 145 72 150 77
+rect 171 67 176 72
+rect 192 67 197 72
+rect 218 67 223 72
+rect 94 -18 99 -13
+rect 103 -18 108 -13
+rect 171 -18 176 -13
+rect 142 -24 147 -19
+<< metal1 >>
+rect 91 72 94 77
+rect 113 63 116 72
+rect 113 72 145 75
+rect 161 63 164 66
+rect 161 66 171 70
+rect 179 63 182 66
+rect 179 66 192 70
+rect 189 70 192 72
+rect 189 72 197 77
+rect 206 63 209 66
+rect 206 66 218 70
+rect 193 23 195 63
+rect 193 -9 195 11
+rect 102 11 105 23
+rect 113 11 116 23
+rect 132 11 135 16
+rect 132 16 144 19
+rect 141 19 144 23
+rect 152 11 155 16
+rect 152 16 164 19
+rect 161 19 164 23
+rect 179 11 182 23
+rect 206 11 209 23
+rect 226 11 229 23
+rect 102 -13 108 -9
+rect 132 -12 135 -9
+rect 132 -15 152 -12
+rect 152 -16 171 -12
+rect 226 -18 229 -9
+rect 212 -25 229 -18
+rect 90 -25 99 -18
+rect 140 -25 149 -24
+rect 140 -24 142 -19
+rect 147 -24 149 -19
+rect 140 -19 149 -18
+<< pdm12contact >>
+rect 91 23 96 63
+rect 120 23 126 63
+rect 150 23 155 63
+rect 168 23 173 63
+rect 195 23 200 63
+rect 215 23 220 63
+<< psm12contact >>
+rect 188 -9 193 11
+<< ndm12contact >>
+rect 91 -9 96 11
+rect 120 -9 126 11
+rect 139 -9 144 11
+rect 168 -9 173 11
+rect 195 -9 200 11
+rect 215 -9 220 11
+<< nsm12contact >>
+rect 188 23 193 63
+<< metal2 >>
+rect 96 23 120 63
+rect 126 23 150 63
+rect 155 23 168 63
+rect 173 23 188 63
+rect 193 23 195 63
+rect 200 23 215 63
+rect 220 23 229 63
+rect 96 -9 120 11
+rect 126 -9 139 11
+rect 144 -9 168 11
+rect 173 -9 188 11
+rect 193 -9 195 11
+rect 200 -9 215 11
+rect 220 -9 229 11
+<< labels >>
+rlabel metal1 140 -25 149 -18 5 out
+rlabel metal1 212 -25 221 -18 5 in
+rlabel metal1 189 71 197 77 1 inout
+rlabel metal2 109 23 221 63 1 Vdd
+rlabel metal2 109 -9 221 11 1 GND
+rlabel metal1 90 -25 99 -18 5 oe
+rlabel metal1 91 72 99 77 1 oe
+<< end >>

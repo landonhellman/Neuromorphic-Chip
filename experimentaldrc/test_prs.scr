@@ -1,0 +1,24 @@
+# Use realistic randomized gate delays (8 to 12 units)
+random 8 12
+
+# Phase 1: Reset all latches and C-elements, and initialize testbench drivers
+mode reset
+set Reset 1
+cycle
+mode run
+cycle
+status X
+
+# Phase 2: Release Reset and run all 22 full-chip Q2.9 checks
+set Reset 0
+cycle
+status X
+
+# Phase 3: Pulse Reset again after completion to confirm clean recovery
+mode reset
+set Reset 1
+cycle
+mode run
+set Reset 0
+cycle
+status X

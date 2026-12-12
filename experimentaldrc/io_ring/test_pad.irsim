@@ -1,0 +1,57 @@
+ana oe out inout in
+h Vdd
+l GND
+| output mode (oe = Vdd): inout follows out
+h oe
+h out
+s
+assert inout 1
+assert in 1
+
+l out
+s
+assert inout 0
+assert in 0
+
+| input mode (oe = GND): the driver must release inout (high-Z, no contention),
+| so inout keeps its stored value even when out changes
+l oe
+s
+assert inout 0
+assert in 0
+
+h out
+s
+assert inout 0
+assert in 0
+
+| an external driver on inout reaches in
+h inout
+s
+assert in 1
+
+l inout
+s
+assert in 0
+
+h inout
+s
+assert in 1
+
+| release inout: with out low the driver must not pull it down either
+x inout
+l out
+s
+assert inout 1
+assert in 1
+
+| back to output mode: the driver takes over again
+h oe
+s
+assert inout 0
+assert in 0
+
+h out
+s
+assert inout 1
+assert in 1

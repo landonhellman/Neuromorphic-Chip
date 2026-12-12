@@ -1,0 +1,65 @@
+magic
+tech scmos
+timestamp 1796950000
+<< nwell >>
+rect 24 72 3136 216
+rect 24 306 3136 468
+rect 24 558 3136 693
+rect 24 783 3136 918
+rect 24 1008 3136 1152
+rect 24 1260 3136 1422
+rect 24 1512 3136 1674
+rect 24 1764 3136 1872
+rect 24 1962 3136 2106
+rect 24 2196 3136 2340
+rect 24 2430 3136 2583
+rect 24 2673 3136 2790
+rect 24 2880 3136 3006
+rect 24 3096 3136 3186
+<< pwell >>
+rect 24 0 3136 72
+rect 24 216 3136 306
+rect 24 468 3136 558
+rect 24 693 3136 783
+rect 24 918 3136 1008
+rect 24 1152 3136 1260
+rect 24 1422 3136 1512
+rect 24 1674 3136 1764
+rect 24 1872 3136 1962
+rect 24 2106 3136 2196
+rect 24 2340 3136 2430
+rect 24 2583 3136 2673
+rect 24 2790 3136 2880
+rect 24 3006 3136 3096
+rect 24 3186 3136 3240
+<< labels >>
+rlabel nwell 25 73 25 73 3 Vdd
+rlabel nwell 25 307 25 307 3 Vdd
+rlabel nwell 25 559 25 559 3 Vdd
+rlabel nwell 25 784 25 784 3 Vdd
+rlabel nwell 25 1009 25 1009 3 Vdd
+rlabel nwell 25 1261 25 1261 3 Vdd
+rlabel nwell 25 1513 25 1513 3 Vdd
+rlabel nwell 25 1765 25 1765 3 Vdd
+rlabel nwell 25 1963 25 1963 3 Vdd
+rlabel nwell 25 2197 25 2197 3 Vdd
+rlabel nwell 25 2431 25 2431 3 Vdd
+rlabel nwell 25 2674 25 2674 3 Vdd
+rlabel nwell 25 2881 25 2881 3 Vdd
+rlabel nwell 25 3097 25 3097 3 Vdd
+rlabel pwell 25 1 25 1 3 GND
+rlabel pwell 25 217 25 217 3 GND
+rlabel pwell 25 469 25 469 3 GND
+rlabel pwell 25 694 25 694 3 GND
+rlabel pwell 25 919 25 919 3 GND
+rlabel pwell 25 1153 25 1153 3 GND
+rlabel pwell 25 1423 25 1423 3 GND
+rlabel pwell 25 1675 25 1675 3 GND
+rlabel pwell 25 1873 25 1873 3 GND
+rlabel pwell 25 2107 25 2107 3 GND
+rlabel pwell 25 2341 25 2341 3 GND
+rlabel pwell 25 2584 25 2584 3 GND
+rlabel pwell 25 2791 25 2791 3 GND
+rlabel pwell 25 3007 25 3007 3 GND
+rlabel pwell 25 3187 25 3187 3 GND
+<< end >>

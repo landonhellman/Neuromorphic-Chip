@@ -1,0 +1,127 @@
+import globals;
+import std::channel;
+import "backprop_core.act";
+
+open std::channel;
+
+defproc bd_send_op (chan?(int<2>) C; bool! r; bool? a; bool! d[2])
+{
+  int<2> op;
+  chp {
+    r-; (; i : 2 : d[i]-); [~Reset];
+    *[ C?op; (; i : 2 : [ ((op >> i) & 1) = 1 -> d[i]+ [] else -> d[i]- ]); r+; [a]; r-; [~a] ]
+  }
+}
+
+defproc bd_send11 (chan?(int<11>) C; bool! r; bool? a; bool! d[11])
+{
+  int<11> w;
+  chp {
+    r-; (; i : 11 : d[i]-); [~Reset];
+    *[ C?w; (; i : 11 : [ ((w >> i) & 1) = 1 -> d[i]+ [] else -> d[i]- ]); r+; [a]; r-; [~a] ]
+  }
+}
+
+defproc bd_recv11 (bool? r; bool! a; bool? d[11]; chan!(int<11>) C)
+{
+  int<11> w;
+  chp {
+    a-; [~Reset];
+    *[ w := 0; [r]; (; i : 11 : [ d[i] -> w := w | (1 << i) [] else -> skip ]); a+; [~r]; a-; C!w ]
+  }
+}
+
+// 22 bit-exact Q2.9 checks (1.0 = 512, +256 round-half-up).
+defproc test_prs ()
+{
+  pint OP_PRELOAD = 0; pint OP_MAC = 1; pint OP_EMIT = 2; pint OP_EMIT_RELU = 3;
+
+  chan(int<2>)  OP_C;
+  chan(int<11>) WR, RD;
+  bd<2>  OP;
+  bd<11> IN, OUT;
+
+  bd_send_op    s_op (OP_C, OP.r, OP.a, OP.d);
+  bd_send11     s_in (WR,   IN.r, IN.a, IN.d);
+  bd_recv11     r_out(OUT.r, OUT.a, OUT.d, RD);
+  backprop_core dut  (OP, IN, OUT);
+
+  int<11> r, a0, a1, p, e, d0, v0, w0, b0, c0, bo, errs;
+
+  chp {
+    errs := 0;
+    [~Reset];
+
+    // Group 1: 2-hidden-neuron forward, error, backprop, weight updates, re-eval
+    OP_C!OP_PRELOAD; WR!0;     OP_C!OP_MAC; WR!256;   WR!512;   OP_C!OP_EMIT_RELU; RD?a0;
+    [ a0 != 256 -> log("FAIL T1a=", a0); errs := errs + 1 [] else -> skip ];
+
+    OP_C!OP_PRELOAD; WR!0;     OP_C!OP_MAC; WR!0x700; WR!512;   OP_C!OP_EMIT_RELU; RD?a1;
+    [ a1 != 0 -> log("FAIL T1b=", a1); errs := errs + 1 [] else -> skip ];
+
+    OP_C!OP_PRELOAD; WR!0;     OP_C!OP_MAC; WR!512;   WR!a0;    OP_C!OP_EMIT; RD?p;
+    [ p != 256 -> log("FAIL T1c=", p); errs := errs + 1 [] else -> skip ];
+
+    OP_C!OP_PRELOAD; WR!512;   OP_C!OP_MAC; WR!p;     WR!0x600; OP_C!OP_EMIT; RD?e;
+    [ e != 256 -> log("FAIL T1d=", e); errs := errs + 1 [] else -> skip ];
+
+    OP_C!OP_PRELOAD; WR!0;     OP_C!OP_MAC; WR!e;     WR!64;    OP_C!OP_EMIT; RD?bo;
+    [ bo != 32 -> log("FAIL T1e=", bo); errs := errs + 1 [] else -> skip ];
+
+    OP_C!OP_PRELOAD; WR!0;     OP_C!OP_MAC; WR!bo;    WR!512;   OP_C!OP_EMIT; RD?c0;
+    [ c0 != 32 -> log("FAIL T1f=", c0); errs := errs + 1 [] else -> skip ];
+
+    OP_C!OP_PRELOAD; WR!0;     OP_C!OP_MAC; WR!512;   WR!e;     OP_C!OP_EMIT; RD?d0;
+    [ d0 != 256 -> log("FAIL T1g=", d0); errs := errs + 1 [] else -> skip ];
+
+    OP_C!OP_PRELOAD; WR!512;   OP_C!OP_MAC; WR!bo;    WR!a0;    OP_C!OP_EMIT; RD?v0;
+    [ v0 != 528 -> log("FAIL T1h=", v0); errs := errs + 1 [] else -> skip ];
+
+    OP_C!OP_PRELOAD; WR!0;     OP_C!OP_MAC; WR!d0;    WR!64;    OP_C!OP_EMIT; RD?b0;
+    [ b0 != 32 -> log("FAIL T1i=", b0); errs := errs + 1 [] else -> skip ];
+
+    OP_C!OP_PRELOAD; WR!256;   OP_C!OP_MAC; WR!b0;    WR!512;   OP_C!OP_EMIT; RD?w0;
+    [ w0 != 288 -> log("FAIL T1j=", w0); errs := errs + 1 [] else -> skip ];
+
+    OP_C!OP_PRELOAD; WR!b0;    OP_C!OP_MAC; WR!w0;    WR!512;   OP_C!OP_EMIT_RELU; RD?a0;
+    [ a0 != 320 -> log("FAIL T1k=", a0); errs := errs + 1 [] else -> skip ];
+
+    OP_C!OP_PRELOAD; WR!bo;    OP_C!OP_MAC; WR!v0; WR!a0; OP_C!OP_MAC; WR!c0; WR!512; OP_C!OP_EMIT; RD?p;
+    [ p != 394 -> log("FAIL T1l=", p); errs := errs + 1 [] else -> skip ];
+
+    // Group 2: signed saturation, ReLU clamp, and +256 round-half-up edges
+    OP_C!OP_PRELOAD; WR!0;     OP_C!OP_MAC; WR!0x400; WR!0x400; OP_C!OP_EMIT; RD?r;
+    [ r != 0x3FF -> log("FAIL T2a=", r); errs := errs + 1 [] else -> skip ];
+
+    OP_C!OP_PRELOAD; WR!0;     OP_C!OP_MAC; WR!0x400; WR!0x3FF; OP_C!OP_EMIT; RD?r;
+    [ r != 0x400 -> log("FAIL T2b=", r); errs := errs + 1 [] else -> skip ];
+
+    OP_C!OP_PRELOAD; WR!1000;  OP_C!OP_MAC; WR!0x418; WR!0x600; OP_C!OP_EMIT; RD?r;
+    [ r != 0x3FF -> log("FAIL T2c=", r); errs := errs + 1 [] else -> skip ];
+
+    OP_C!OP_PRELOAD; WR!0;     OP_C!OP_MAC; WR!0x7F8; WR!64;    OP_C!OP_EMIT; RD?r;
+    [ r != 0x7FF -> log("FAIL T2d=", r); errs := errs + 1 [] else -> skip ];
+
+    OP_C!OP_PRELOAD; WR!0;     OP_C!OP_MAC; WR!8;     WR!64;    OP_C!OP_EMIT; RD?r;
+    [ r != 1 -> log("FAIL T2e=", r); errs := errs + 1 [] else -> skip ];
+
+    OP_C!OP_PRELOAD; WR!0x780; OP_C!OP_EMIT_RELU; RD?r;
+    [ r != 0 -> log("FAIL T2f=", r); errs := errs + 1 [] else -> skip ];
+
+    OP_C!OP_PRELOAD; WR!0;     OP_C!OP_MAC; WR!4;     WR!64;    OP_C!OP_EMIT; RD?r;
+    [ r != 1 -> log("FAIL T2g=", r); errs := errs + 1 [] else -> skip ];
+
+    OP_C!OP_PRELOAD; WR!0;     OP_C!OP_MAC; WR!0x7FC; WR!64;    OP_C!OP_EMIT; RD?r;
+    [ r != 0 -> log("FAIL T2h=", r); errs := errs + 1 [] else -> skip ];
+
+    OP_C!OP_PRELOAD; WR!0;     OP_C!OP_MAC; WR!0x7FB; WR!64;    OP_C!OP_EMIT; RD?r;
+    [ r != 0x7FF -> log("FAIL T2i=", r); errs := errs + 1 [] else -> skip ];
+
+    OP_C!OP_PRELOAD; WR!0x3FF; OP_C!OP_MAC; WR!1;     WR!256;   OP_C!OP_EMIT; RD?r;
+    [ r != 0x3FF -> log("FAIL T2j=", r); errs := errs + 1 [] else -> skip ];
+
+    [ errs = 0 -> log("PRS_ALL_PASS: 22/22 checks passed (p_new=394/512)")
+    [] else    -> log("PRS_FAILED errs=", errs)
+    ]
+  }
+}

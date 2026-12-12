@@ -1,0 +1,33 @@
+import globals;
+import std::channel;
+import "datapath.act";
+import "control.act";
+
+open std::channel;
+
+// 31-pin Q2.9 MAC engine: OP (0=PRELOAD, 1=MAC, 2=EMIT, 3=EMIT_RELU), IN<11>, OUT<11>, Reset.
+export defproc backprop_core (bd?<2> OP; bd?<11> IN; bd!<11> OUT)
+{
+  bool  nReset, b_lsb;
+  bool  acc_from_in, a_from_in, b_from_in, add_sub;
+  a1of1 wr_acc, wr_a, wr_b;
+
+  INVX1 invert_reset(Reset, nReset);
+
+  datapath dp(
+    nReset, IN.d, OUT.d,
+    acc_from_in, a_from_in, b_from_in, add_sub, OP.d[0],
+    wr_acc, wr_a, wr_b,
+    b_lsb
+  );
+
+  control ctrl(
+    nReset,
+    OP.r, OP.a, OP.d,
+    IN.r, IN.a,
+    OUT.r, OUT.a,
+    b_lsb,
+    acc_from_in, a_from_in, b_from_in, add_sub,
+    wr_acc, wr_a, wr_b
+  );
+}
