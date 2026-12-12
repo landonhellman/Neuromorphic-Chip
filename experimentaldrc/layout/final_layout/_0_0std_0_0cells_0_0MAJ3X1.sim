@@ -1,0 +1,24 @@
+| units: 9 tech: scmos format: MIT
+p B _Y a_51_51# 2 20 49 51
+p A a_51_51# Vdd 2 20 55 51
+n B #6 GND 2 10 22 29
+n C #6 _Y 2 10 40 29
+p B #9 Vdd 2 20 22 51
+p C #9 _Y 2 20 40 51
+n _Y GND Y 2 10 64 29
+p _Y Vdd Y 2 20 64 51
+n A GND #6 2 10 31 29
+n B _Y a_51_29# 2 10 49 29
+n A a_51_29# GND 2 10 55 29
+p A Vdd #9 2 20 31 51
+R Y 39
+R C 219
+R B 457
+R A 446
+R a_51_29# 17
+R GND 45
+R #6 44
+R a_51_51# 39
+R Vdd 67
+R #9 69
+R _Y 252

@@ -1,0 +1,21 @@
+| units: 9 tech: scmos format: MIT
+p D #7 Vdd 2 20 22 55
+p CLK _q a_53_55# 2 10 51 55
+p _clk #7 _q 2 20 80 55
+n CLK a_24_24# _q 2 10 31 24
+n q GND #10 2 10 60 24
+p CLK Vdd _clk 2 20 31 55
+n D GND a_24_24# 2 10 22 24
+p q a_53_55# Vdd 2 10 60 55
+n CLK _clk GND 2 10 51 24
+n _clk _q #10 2 10 80 24
+R _q 108
+R q 207
+R CLK 423
+R D 247
+R #10 45
+R GND 46
+R a_53_55# 11
+R Vdd 59
+R #7 74
+R _clk 262
