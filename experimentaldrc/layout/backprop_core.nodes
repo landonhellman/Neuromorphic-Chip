@@ -2703,5 +2703,5 @@
 94 dp_aemit__out_achk20_apick1/A 21888 29988 pdif;
 94 dp_aemit__out_achk20_apick0/B 21456 29988 pdif;
 94 dp_aalu22_afa_520_6/A 18000 25956 pc;
-94 npwells/Vdd 936 4212 nw;
-94 GND 936 9720 pw;
+94 npwells/Vdd 936 2106 nw;
+94 GND 936 1458 pw;

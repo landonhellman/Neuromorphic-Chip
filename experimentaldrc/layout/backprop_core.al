@@ -1909,14 +1909,9 @@
 = dp_aalu22_afa_520_6/A dp_areg__acc_as__hi_abit_59_6_acell__latch/q
 = dp_aalu22_afa_520_6/A dp_areg__acc_as__hi_abit_59_6_areset__inv/Y
 = dp_aalu22_afa_520_6/A dp_aemit__out_achk20_apick0/A
-= npwells/Vdd __well_tap__7/Vdd
-= npwells/Vdd __well_tap__6/Vdd
-= npwells/Vdd __well_tap__5/Vdd
-= npwells/Vdd __well_tap__4/Vdd
-= npwells/Vdd __well_tap__31/Vdd
-= npwells/Vdd __well_tap__29/Vdd
-= npwells/Vdd __well_tap__30/Vdd
-= npwells/Vdd __well_tap__28/Vdd
+= npwells/Vdd __well_tap__55/Vdd
+= npwells/Vdd __well_tap__54/Vdd
+= npwells/Vdd __well_tap__53/Vdd
 = npwells/Vdd dp_areg__acc_apm_apw_aiv_54_6/Vdd
 = npwells/Vdd dp_areg__acc_aps_apw_aiv_55_6/Vdd
 = npwells/Vdd dp_areg__acc_apm_apw_aiv_53_6/Vdd
@@ -1980,9 +1975,11 @@
 = npwells/Vdd ctrl_aalu__delay_aiv_525_6/Vdd
 = npwells/Vdd ctrl_aalu__delay_aiv_524_6/Vdd
 = npwells/Vdd ctrl_aalu__delay_aiv_523_6/Vdd
+= npwells/Vdd __well_tap__52/Vdd
 = npwells/Vdd ctrl_aalu__delay_aiv_522_6/Vdd
 = npwells/Vdd ctrl_aalu__delay_aiv_521_6/Vdd
 = npwells/Vdd ctrl_aalu__delay_aiv_520_6/Vdd
+= npwells/Vdd __well_tap__51/Vdd
 = npwells/Vdd dp_areg__acc_apm_apw_aiv_56_6/Vdd
 = npwells/Vdd dp_areg__acc_apm_apw_aiv_57_6/Vdd
 = npwells/Vdd dp_areg__acc_apm_apw_aiv_51_6/Vdd
@@ -2015,9 +2012,11 @@
 = npwells/Vdd ctrl_aalu__delay_aiv_518_6/Vdd
 = npwells/Vdd ctrl_aalu__delay_aiv_514_6/Vdd
 = npwells/Vdd ctrl_aalu__delay_aiv_513_6/Vdd
+= npwells/Vdd __well_tap__50/Vdd
 = npwells/Vdd ctrl_aalu__delay_aiv_517_6/Vdd
 = npwells/Vdd ctrl_aalu__delay_aiv_516_6/Vdd
 = npwells/Vdd ctrl_aalu__delay_aiv_515_6/Vdd
+= npwells/Vdd __well_tap__49/Vdd
 = npwells/Vdd dp_areg__acc_apm_apw_aiv_58_6/Vdd
 = npwells/Vdd dp_areg__acc_aps_akp__end/Vdd
 = npwells/Vdd dp_areg__acc_aps_arg__end_amajority/Vdd
@@ -2061,6 +2060,7 @@
 = npwells/Vdd ctrl_aalu__delay_aiv_59_6/Vdd
 = npwells/Vdd ctrl_aalu__delay_aiv_58_6/Vdd
 = npwells/Vdd ctrl_aalu__delay_aiv_57_6/Vdd
+= npwells/Vdd __well_tap__48/Vdd
 = npwells/Vdd __well_tap__47/Vdd
 = npwells/Vdd dp_areg__acc_apm_ahgap_aiv_53_6/Vdd
 = npwells/Vdd dp_areg__acc_apm_ahgap_aiv_55_6/Vdd
@@ -2382,6 +2382,8 @@
 = npwells/Vdd ctrl_amac__counter_areg__cnt_apm_apw_aiv_53_6/Vdd
 = npwells/Vdd ctrl_amac__counter_areg__cnt_apm_apw_aiv_52_6/Vdd
 = npwells/Vdd ctrl_amac__counter_areg__cnt_apm_apw_aiv_51_6/Vdd
+= npwells/Vdd __well_tap__31/Vdd
+= npwells/Vdd __well_tap__29/Vdd
 = npwells/Vdd dp_aacc__pick_apick1_57_6/Vdd
 = npwells/Vdd dp_areg__acc_apm_ab__lo/Vdd
 = npwells/Vdd dp_areg__acc_aps_ab__lo/Vdd
@@ -2413,6 +2415,8 @@
 = npwells/Vdd ctrl_amac__counter_areg__cnt_aps_ahgap_aiv_53_6/Vdd
 = npwells/Vdd ctrl_amac__counter_areg__cnt_aps_ahgap_aiv_52_6/Vdd
 = npwells/Vdd ctrl_amac__counter_areg__cnt_apm_ahgap_aiv_54_6/Vdd
+= npwells/Vdd __well_tap__30/Vdd
+= npwells/Vdd __well_tap__28/Vdd
 = npwells/Vdd ctrl_amac__counter_areg__cnt_apm_apw_aiv_56_6/Vdd
 = npwells/Vdd ctrl_amac__counter_areg__cnt_apm_apw_aiv_55_6/Vdd
 = npwells/Vdd ctrl_amac__counter_areg__cnt_apm_apw_aiv_54_6/Vdd
@@ -2823,6 +2827,7 @@
 = npwells/Vdd __well_tap__8/Vdd
 = npwells/Vdd dp_areg__b_aps_ainv__e/Vdd
 = npwells/Vdd dp_areg__b_apm_ainv__e/Vdd
+= npwells/Vdd __well_tap__7/Vdd
 = npwells/Vdd dp_areg__acc_am__lo_abit_54_6_areset__inv/Vdd
 = npwells/Vdd dp_areg__acc_am__lo_abit_54_6_acell__latch/Vdd
 = npwells/Vdd dp_areg__acc_as__lo_abit_54_6_areset__inv/Vdd
@@ -2848,7 +2853,9 @@
 = npwells/Vdd dp_areg__b_apm_ahgap_aiv_51_6/Vdd
 = npwells/Vdd dp_areg__b_apm_apw_aiv_59_6/Vdd
 = npwells/Vdd dp_areg__b_aps_arg__end_amajority/Vdd
+= npwells/Vdd __well_tap__6/Vdd
 = npwells/Vdd dp_areg__b_aps_ainv__in/Vdd
+= npwells/Vdd __well_tap__5/Vdd
 = npwells/Vdd dp_aacc__pick_apick1_53_6/Vdd
 = npwells/Vdd dp_aacc__pick_apick1_51_6/Vdd
 = npwells/Vdd dp_aacc__pick_amerge_51_6/Vdd
@@ -2882,6 +2889,7 @@
 = npwells/Vdd dp_areg__b_aps_apw_aiv_50_6/Vdd
 = npwells/Vdd dp_areg__b_apm_apw_aiv_57_6/Vdd
 = npwells/Vdd dp_areg__b_apm_apw_aiv_55_6/Vdd
+= npwells/Vdd __well_tap__4/Vdd
 = npwells/Vdd dp_areg__b_aps_apw_aiv_51_6/Vdd
 = npwells/Vdd dp_areg__b_apm_apw_aiv_56_6/Vdd
 = npwells/Vdd dp_areg__b_aps_akp__end/Vdd
@@ -2981,11 +2989,3 @@
 = npwells/Vdd dp_areg__b_aps_apw_aiv_56_6/Vdd
 = npwells/Vdd dp_areg__b_aps_apw_aiv_55_6/Vdd
 = npwells/Vdd dp_areg__b_aps_apw_aiv_54_6/Vdd
-= npwells/Vdd __well_tap__51/Vdd
-= npwells/Vdd __well_tap__50/Vdd
-= npwells/Vdd __well_tap__49/Vdd
-= npwells/Vdd __well_tap__48/Vdd
-= npwells/Vdd __well_tap__55/Vdd
-= npwells/Vdd __well_tap__54/Vdd
-= npwells/Vdd __well_tap__53/Vdd
-= npwells/Vdd __well_tap__52/Vdd

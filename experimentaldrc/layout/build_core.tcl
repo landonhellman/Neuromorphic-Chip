@@ -11332,6 +11332,25 @@ box 1178 1440 1183 1445; paint m3contact
 box 1178 1440 1183 1445; paint m4contact
 box 1403 1440 1408 1445; paint m4contact
 box 1403 1404 1408 1409; paint m3contact
+# Well-tap ties: metal1 from tap stubs to adjacent cell power metal,
+# tying 8 well strips that were otherwise floating (no FAX1 substrate contact)
+box 3182 2019 3212 2022; paint metal1
+box 111 2958 136 2961; paint metal1
+box 111 1086 136 1089; paint metal1
+box 3184 1086 3212 1089; paint metal1
+box 111 3160 140 3163; paint metal1
+box 111 2026 140 2029; paint metal1
+box 3160 3362 3212 3365; paint metal1
+box 111 3244 138 3247; paint metal1
+box 3160 3241 3212 3244; paint metal1
+box 111 3174 136 3177; paint metal1
+box 3160 3182 3212 3185; paint metal1
+box 3128 3025 3212 3028; paint metal1
+box 3160 2966 3212 2969; paint metal1
+box 111 1156 194 1159; paint metal1
+box 111 3261 140 3264; paint metal1
+box 111 1929 140 1932; paint metal1
+box 111 471 140 474; paint metal1
 # Top-level Vdd and GND labels on m5 power trunks
 box 98 200 102 204; label Vdd free metal5
 box 86 200 90 204; label GND free metal5
